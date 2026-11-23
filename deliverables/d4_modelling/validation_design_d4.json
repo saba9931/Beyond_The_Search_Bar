@@ -1,0 +1,31 @@
+{
+ "group_column": "base_id",
+ "test_questions": [
+  "B03",
+  "B04",
+  "B09",
+  "B11",
+  "B14",
+  "B17"
+ ],
+ "seed": 42,
+ "tries_for_min_10_positives": 1,
+ "validation": "StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42) on the other 12 questions",
+ "fold_of_question": {
+  "B15": 1,
+  "B18": 1,
+  "B02": 1,
+  "B08": 2,
+  "B05": 2,
+  "B12": 2,
+  "B07": 3,
+  "B01": 3,
+  "B06": 3,
+  "B13": 4,
+  "B10": 4,
+  "B16": 4
+ },
+ "main_metric": "pooled out-of-fold PR-AUC (average precision)",
+ "test_rule": "scored once per final model, after tuning",
+ "time_aware": false
+}

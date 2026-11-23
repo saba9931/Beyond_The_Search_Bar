@@ -1,0 +1,1022 @@
+{
+ "n_data": 671,
+ "n_pos": 77,
+ "prevalence": 0.1148,
+ "n_questions": 18,
+ "n_train": 450,
+ "n_train_q": 12,
+ "n_train_pos": 55,
+ "n_test": 221,
+ "n_test_q": 6,
+ "n_test_pos": 22,
+ "prevalence_test": 0.0995,
+ "test_questions": [
+  "B03",
+  "B04",
+  "B09",
+  "B11",
+  "B14",
+  "B17"
+ ],
+ "settings": {
+  "Prior": {},
+  "Rate by app": {},
+  "Logistic regression": {
+   "C": 1.0
+  },
+  "Gradient boosting": {
+   "learning_rate": 0.1,
+   "max_depth": 2,
+   "n_estimators": 150
+  }
+ },
+ "table4": {
+  "Prior": {
+   "pr_auc": 0.09954751131221719,
+   "roc_auc": 0.5,
+   "brier": 0.09015194681861351,
+   "precision20": 0.0995475113122172,
+   "recall20": 0.20361990950226244
+  },
+  "Rate by app": {
+   "pr_auc": 0.12380597677468662,
+   "roc_auc": 0.5881681132937414,
+   "brier": 0.08986582424783608,
+   "precision20": 0.13157894736842105,
+   "recall20": 0.26913875598086123
+  },
+  "Logistic regression": {
+   "pr_auc": 0.3931321927254606,
+   "roc_auc": 0.7801507537688442,
+   "brier": 0.0723577177855559,
+   "precision20": 0.35555555555555557,
+   "recall20": 0.7272727272727273
+  },
+  "Gradient boosting": {
+   "pr_auc": 0.26951538317497564,
+   "roc_auc": 0.7681361352215624,
+   "brier": 0.08575858698088046,
+   "precision20": 0.26666666666666666,
+   "recall20": 0.5454545454545454
+  }
+ },
+ "ci": {
+  "Prior": {
+   "pr_auc": [
+    0.022,
+    0.25
+   ],
+   "roc_auc": [
+    0.5,
+    0.5
+   ],
+   "brier": [
+    0.032,
+    0.204
+   ],
+   "precision20": [
+    0.022,
+    0.25
+   ],
+   "recall20": [
+    0.2,
+    0.204
+   ]
+  },
+  "Rate by app": {
+   "pr_auc": [
+    0.042,
+    0.283
+   ],
+   "roc_auc": [
+    0.535,
+    0.747
+   ],
+   "brier": [
+    0.032,
+    0.202
+   ],
+   "precision20": [
+    0.04,
+    0.296
+   ],
+   "recall20": [
+    0.236,
+    0.37
+   ]
+  },
+  "Logistic regression": {
+   "pr_auc": [
+    0.02,
+    0.48
+   ],
+   "roc_auc": [
+    0.118,
+    0.953
+   ],
+   "brier": [
+    0.023,
+    0.159
+   ],
+   "precision20": [
+    0.0,
+    0.491
+   ],
+   "recall20": [
+    0.0,
+    1.0
+   ]
+  },
+  "Gradient boosting": {
+   "pr_auc": [
+    0.027,
+    0.4
+   ],
+   "roc_auc": [
+    0.368,
+    0.886
+   ],
+   "brier": [
+    0.032,
+    0.177
+   ],
+   "precision20": [
+    0.0,
+    0.455
+   ],
+   "recall20": [
+    0.0,
+    0.912
+   ]
+  }
+ },
+ "paired": {
+  "Logistic regression vs Prior": {
+   "diff": 0.294,
+   "ci_lo": -0.003,
+   "ci_hi": 0.403,
+   "share_better": 0.883
+  },
+  "Logistic regression vs Rate by app": {
+   "diff": 0.269,
+   "ci_lo": -0.041,
+   "ci_hi": 0.391,
+   "share_better": 0.724
+  },
+  "Gradient boosting vs Prior": {
+   "diff": 0.17,
+   "ci_lo": 0.004,
+   "ci_hi": 0.266,
+   "share_better": 1.0
+  },
+  "Gradient boosting vs Rate by app": {
+   "diff": 0.146,
+   "ci_lo": -0.018,
+   "ci_hi": 0.25,
+   "share_better": 0.827
+  }
+ },
+ "boot_valid": 1816,
+ "boot_total": 2000,
+ "gb_seed_sd": 0.0005,
+ "lift20": {
+  "Prior": 1.0,
+  "Rate by app": 1.32,
+  "Logistic regression": 3.57,
+  "Gradient boosting": 2.68
+ },
+ "null": {
+  "Prior": {
+   "mean": 0.1,
+   "p95": 0.1,
+   "max": 0.1
+  },
+  "Rate by app": {
+   "mean": 0.104,
+   "p95": 0.128,
+   "max": 0.131
+  },
+  "Logistic regression": {
+   "mean": 0.147,
+   "p95": 0.329,
+   "max": 0.448
+  },
+  "Gradient boosting": {
+   "mean": 0.146,
+   "p95": 0.301,
+   "max": 0.357
+  }
+ },
+ "pvals": {
+  "Logistic regression": 0.01,
+  "Gradient boosting": 0.119
+ },
+ "n_null": 200,
+ "chance": {
+  "mean": 0.137,
+  "p95": 0.239
+ },
+ "draws": {
+  "total": 729,
+  "skipped": 76,
+  "kept": 653,
+  "models": {
+   "Prior": {
+    "median": 0.117,
+    "p05": 0.059,
+    "p95": 0.21,
+    "beats_prior": 0.0,
+    "beats_rate": 0.009,
+    "median_precision20": 0.117
+   },
+   "Rate by app": {
+    "median": 0.159,
+    "p05": 0.083,
+    "p95": 0.265,
+    "beats_prior": 0.991,
+    "beats_rate": 0.0,
+    "median_precision20": 0.165
+   },
+   "Logistic regression": {
+    "median": 0.257,
+    "p05": 0.075,
+    "p95": 0.465,
+    "beats_prior": 0.92,
+    "beats_rate": 0.775,
+    "median_precision20": 0.267
+   },
+   "Gradient boosting": {
+    "median": 0.23,
+    "p05": 0.069,
+    "p95": 0.451,
+    "beats_prior": 0.847,
+    "beats_rate": 0.671,
+    "median_precision20": 0.228
+   }
+  },
+  "gb_beats_lr": 0.283
+ },
+ "confusion": [
+  {
+   "Model": "Logistic regression",
+   "Cut-off": 0.407,
+   "TP": 14,
+   "FP": 17,
+   "FN": 8,
+   "TN": 182,
+   "Flagged as named": 31,
+   "Precision": 0.452,
+   "Recall": 0.636
+  },
+  {
+   "Model": "Gradient boosting",
+   "Cut-off": 0.828,
+   "TP": 0,
+   "FP": 0,
+   "FN": 22,
+   "TN": 199,
+   "Flagged as named": 0,
+   "Precision": 0.0,
+   "Recall": 0.0
+  }
+ ],
+ "cost": [
+  {
+   "Case": "A: gap 1, fix 3",
+   "Say nobody is named": 29.9,
+   "Say everybody is named": 90.0,
+   "Logistic regression": 23.5,
+   "Logistic regression (cut-off)": 0.581,
+   "Gradient boosting": 29.9,
+   "Gradient boosting (cut-off)": 0.828
+  },
+  {
+   "Case": "B: gap 1, fix 1",
+   "Say nobody is named": 10.0,
+   "Say everybody is named": 90.0,
+   "Logistic regression": 10.0,
+   "Logistic regression (cut-off)": 0.581,
+   "Gradient boosting": 10.0,
+   "Gradient boosting (cut-off)": 0.879
+  },
+  {
+   "Case": "C: gap 3, fix 1",
+   "Say nobody is named": 10.0,
+   "Say everybody is named": 270.1,
+   "Logistic regression": 10.0,
+   "Logistic regression (cut-off)": "never",
+   "Gradient boosting": 10.0,
+   "Gradient boosting (cut-off)": 0.909
+  },
+  {
+   "Case": "D: gap 10, fix 1",
+   "Say nobody is named": 10.0,
+   "Say everybody is named": 900.5,
+   "Logistic regression": 10.0,
+   "Logistic regression (cut-off)": "never",
+   "Gradient boosting": 10.0,
+   "Gradient boosting (cut-off)": "never"
+  }
+ ],
+ "best_by_ratio": {
+  "A: gap 1, fix 3": "Logistic regression",
+  "B: gap 1, fix 1": "Say nobody is named",
+  "C: gap 3, fix 1": "Say nobody is named",
+  "D: gap 10, fix 1": "Say nobody is named"
+ },
+ "loq": {
+  "Logistic regression": {
+   "pr_auc": 0.251,
+   "roc_auc": 0.669,
+   "brier": 0.099,
+   "precision20": 0.237,
+   "recall20": 0.416
+  },
+  "Gradient boosting": {
+   "pr_auc": 0.159,
+   "roc_auc": 0.577,
+   "brier": 0.114,
+   "precision20": 0.207,
+   "recall20": 0.364
+  }
+ },
+ "worst_under": [
+  {
+   "base_id": "B12",
+   "category": "lipstick",
+   "actual": 0.368,
+   "predicted_gb": 0.01
+  },
+  {
+   "base_id": "B07",
+   "category": "foundation",
+   "actual": 0.308,
+   "predicted_gb": 0.046
+  },
+  {
+   "base_id": "B15",
+   "category": "fragrance",
+   "actual": 0.432,
+   "predicted_gb": 0.176
+  }
+ ],
+ "worst_over": [
+  {
+   "base_id": "B08",
+   "category": "foundation",
+   "actual": 0.026,
+   "predicted_gb": 0.28
+  },
+  {
+   "base_id": "B14",
+   "category": "fragrance",
+   "actual": 0.0,
+   "predicted_gb": 0.239
+  },
+  {
+   "base_id": "B03",
+   "category": "sunscreen",
+   "actual": 0.0,
+   "predicted_gb": 0.213
+  }
+ ],
+ "within_category": [
+  {
+   "category": "acne_skincare",
+   "lowest": 0.0,
+   "highest": 0.028,
+   "predicted_range_gb": "0.00 to 0.15"
+  },
+  {
+   "category": "foundation",
+   "lowest": 0.026,
+   "highest": 0.447,
+   "predicted_range_gb": "0.05 to 0.28"
+  },
+  {
+   "category": "fragrance",
+   "lowest": 0.0,
+   "highest": 0.432,
+   "predicted_range_gb": "0.06 to 0.24"
+  },
+  {
+   "category": "haircare",
+   "lowest": 0.027,
+   "highest": 0.128,
+   "predicted_range_gb": "0.00 to 0.23"
+  },
+  {
+   "category": "lipstick",
+   "lowest": 0.0,
+   "highest": 0.368,
+   "predicted_range_gb": "0.01 to 0.08"
+  },
+  {
+   "category": "sunscreen",
+   "lowest": 0.0,
+   "highest": 0.027,
+   "predicted_range_gb": "0.01 to 0.21"
+  }
+ ],
+ "subgroups": [
+  {
+   "Group": "engine",
+   "Value": "chatgpt",
+   "Answers": 240,
+   "Yes answers": 40,
+   "Actual %": 16.7,
+   "Predicted % (gradient boosting)": 15.4,
+   "Predicted % (logistic)": 16.3,
+   "Gap (points)": -1.3
+  },
+  {
+   "Group": "engine",
+   "Value": "claude",
+   "Answers": 97,
+   "Yes answers": 13,
+   "Actual %": 13.4,
+   "Predicted % (gradient boosting)": 10.5,
+   "Predicted % (logistic)": 12.9,
+   "Gap (points)": -2.9
+  },
+  {
+   "Group": "engine",
+   "Value": "gemini",
+   "Answers": 133,
+   "Yes answers": 10,
+   "Actual %": 7.5,
+   "Predicted % (gradient boosting)": 7.3,
+   "Predicted % (logistic)": 7.4,
+   "Gap (points)": -0.2
+  },
+  {
+   "Group": "engine",
+   "Value": "google_ai_mode",
+   "Answers": 161,
+   "Yes answers": 13,
+   "Actual %": 8.1,
+   "Predicted % (gradient boosting)": 7.1,
+   "Predicted % (logistic)": 8.2,
+   "Gap (points)": -1.0
+  },
+  {
+   "Group": "engine",
+   "Value": "perplexity",
+   "Answers": 40,
+   "Yes answers": 1,
+   "Actual %": 2.5,
+   "Predicted % (gradient boosting)": 2.2,
+   "Predicted % (logistic)": 4.5,
+   "Gap (points)": -0.3
+  },
+  {
+   "Group": "language",
+   "Value": "en",
+   "Answers": 483,
+   "Yes answers": 53,
+   "Actual %": 11.0,
+   "Predicted % (gradient boosting)": 9.5,
+   "Predicted % (logistic)": 10.9,
+   "Gap (points)": -1.5
+  },
+  {
+   "Group": "language",
+   "Value": "hinglish",
+   "Answers": 188,
+   "Yes answers": 24,
+   "Actual %": 12.8,
+   "Predicted % (gradient boosting)": 12.3,
+   "Predicted % (logistic)": 12.7,
+   "Gap (points)": -0.5
+  },
+  {
+   "Group": "category",
+   "Value": "acne_skincare",
+   "Answers": 114,
+   "Yes answers": 1,
+   "Actual %": 0.9,
+   "Predicted % (gradient boosting)": 5.6,
+   "Predicted % (logistic)": 4.7,
+   "Gap (points)": 4.7
+  },
+  {
+   "Group": "category",
+   "Value": "foundation",
+   "Answers": 115,
+   "Yes answers": 30,
+   "Actual %": 26.1,
+   "Predicted % (gradient boosting)": 19.3,
+   "Predicted % (logistic)": 23.5,
+   "Gap (points)": -6.8
+  },
+  {
+   "Group": "category",
+   "Value": "fragrance",
+   "Answers": 111,
+   "Yes answers": 21,
+   "Actual %": 18.9,
+   "Predicted % (gradient boosting)": 15.6,
+   "Predicted % (logistic)": 14.4,
+   "Gap (points)": -3.3
+  },
+  {
+   "Group": "category",
+   "Value": "haircare",
+   "Answers": 111,
+   "Yes answers": 9,
+   "Actual %": 8.1,
+   "Predicted % (gradient boosting)": 9.6,
+   "Predicted % (logistic)": 12.2,
+   "Gap (points)": 1.5
+  },
+  {
+   "Group": "category",
+   "Value": "lipstick",
+   "Answers": 110,
+   "Yes answers": 14,
+   "Actual %": 12.7,
+   "Predicted % (gradient boosting)": 4.4,
+   "Predicted % (logistic)": 7.8,
+   "Gap (points)": -8.3
+  },
+  {
+   "Group": "category",
+   "Value": "sunscreen",
+   "Answers": 110,
+   "Yes answers": 2,
+   "Actual %": 1.8,
+   "Predicted % (gradient boosting)": 7.0,
+   "Predicted % (logistic)": 5.3,
+   "Gap (points)": 5.2
+  },
+  {
+   "Group": "question_type",
+   "Value": "budget",
+   "Answers": 226,
+   "Yes answers": 8,
+   "Actual %": 3.5,
+   "Predicted % (gradient boosting)": 9.5,
+   "Predicted % (logistic)": 5.6,
+   "Gap (points)": 6.0
+  },
+  {
+   "Group": "question_type",
+   "Value": "need",
+   "Answers": 224,
+   "Yes answers": 19,
+   "Actual %": 8.5,
+   "Predicted % (gradient boosting)": 4.5,
+   "Predicted % (logistic)": 7.8,
+   "Gap (points)": -4.0
+  },
+  {
+   "Group": "question_type",
+   "Value": "shortlist",
+   "Answers": 221,
+   "Yes answers": 50,
+   "Actual %": 22.6,
+   "Predicted % (gradient boosting)": 17.0,
+   "Predicted % (logistic)": 20.9,
+   "Gap (points)": -5.6
+  }
+ ],
+ "by_question": [
+  {
+   "base_id": "B01",
+   "category": "sunscreen",
+   "rows": 37,
+   "yes": 1,
+   "actual": 0.027,
+   "predicted_gb": 0.0114,
+   "predicted_lr": 0.0185,
+   "locked_test": false,
+   "gap_gb": -0.0156
+  },
+  {
+   "base_id": "B02",
+   "category": "sunscreen",
+   "rows": 40,
+   "yes": 1,
+   "actual": 0.025,
+   "predicted_gb": 0.0052,
+   "predicted_lr": 0.0062,
+   "locked_test": false,
+   "gap_gb": -0.0198
+  },
+  {
+   "base_id": "B03",
+   "category": "sunscreen",
+   "rows": 33,
+   "yes": 0,
+   "actual": 0.0,
+   "predicted_gb": 0.2134,
+   "predicted_lr": 0.1473,
+   "locked_test": true,
+   "gap_gb": 0.2134
+  },
+  {
+   "base_id": "B04",
+   "category": "acne_skincare",
+   "rows": 38,
+   "yes": 0,
+   "actual": 0.0,
+   "predicted_gb": 0.0139,
+   "predicted_lr": 0.0163,
+   "locked_test": true,
+   "gap_gb": 0.0139
+  },
+  {
+   "base_id": "B05",
+   "category": "acne_skincare",
+   "rows": 36,
+   "yes": 1,
+   "actual": 0.0278,
+   "predicted_gb": 0.0018,
+   "predicted_lr": 0.0041,
+   "locked_test": false,
+   "gap_gb": -0.026
+  },
+  {
+   "base_id": "B06",
+   "category": "acne_skincare",
+   "rows": 40,
+   "yes": 0,
+   "actual": 0.0,
+   "predicted_gb": 0.1461,
+   "predicted_lr": 0.116,
+   "locked_test": false,
+   "gap_gb": 0.1461
+  },
+  {
+   "base_id": "B07",
+   "category": "foundation",
+   "rows": 39,
+   "yes": 12,
+   "actual": 0.3077,
+   "predicted_gb": 0.0461,
+   "predicted_lr": 0.0891,
+   "locked_test": false,
+   "gap_gb": -0.2616
+  },
+  {
+   "base_id": "B08",
+   "category": "foundation",
+   "rows": 38,
+   "yes": 1,
+   "actual": 0.0263,
+   "predicted_gb": 0.2801,
+   "predicted_lr": 0.1684,
+   "locked_test": false,
+   "gap_gb": 0.2537
+  },
+  {
+   "base_id": "B09",
+   "category": "foundation",
+   "rows": 38,
+   "yes": 17,
+   "actual": 0.4474,
+   "predicted_gb": 0.2556,
+   "predicted_lr": 0.4525,
+   "locked_test": true,
+   "gap_gb": -0.1918
+  },
+  {
+   "base_id": "B10",
+   "category": "lipstick",
+   "rows": 35,
+   "yes": 0,
+   "actual": 0.0,
+   "predicted_gb": 0.0751,
+   "predicted_lr": 0.1398,
+   "locked_test": false,
+   "gap_gb": 0.0751
+  },
+  {
+   "base_id": "B11",
+   "category": "lipstick",
+   "rows": 37,
+   "yes": 0,
+   "actual": 0.0,
+   "predicted_gb": 0.0495,
+   "predicted_lr": 0.0525,
+   "locked_test": true,
+   "gap_gb": 0.0495
+  },
+  {
+   "base_id": "B12",
+   "category": "lipstick",
+   "rows": 38,
+   "yes": 14,
+   "actual": 0.3684,
+   "predicted_gb": 0.0102,
+   "predicted_lr": 0.0467,
+   "locked_test": false,
+   "gap_gb": -0.3582
+  },
+  {
+   "base_id": "B13",
+   "category": "fragrance",
+   "rows": 38,
+   "yes": 5,
+   "actual": 0.1316,
+   "predicted_gb": 0.0591,
+   "predicted_lr": 0.1381,
+   "locked_test": false,
+   "gap_gb": -0.0725
+  },
+  {
+   "base_id": "B14",
+   "category": "fragrance",
+   "rows": 36,
+   "yes": 0,
+   "actual": 0.0,
+   "predicted_gb": 0.2391,
+   "predicted_lr": 0.1003,
+   "locked_test": true,
+   "gap_gb": 0.2391
+  },
+  {
+   "base_id": "B15",
+   "category": "fragrance",
+   "rows": 37,
+   "yes": 16,
+   "actual": 0.4324,
+   "predicted_gb": 0.176,
+   "predicted_lr": 0.1932,
+   "locked_test": false,
+   "gap_gb": -0.2564
+  },
+  {
+   "base_id": "B16",
+   "category": "haircare",
+   "rows": 37,
+   "yes": 1,
+   "actual": 0.027,
+   "predicted_gb": 0.0666,
+   "predicted_lr": 0.0715,
+   "locked_test": false,
+   "gap_gb": 0.0396
+  },
+  {
+   "base_id": "B17",
+   "category": "haircare",
+   "rows": 39,
+   "yes": 5,
+   "actual": 0.1282,
+   "predicted_gb": 0.0047,
+   "predicted_lr": 0.007,
+   "locked_test": true,
+   "gap_gb": -0.1235
+  },
+  {
+   "base_id": "B18",
+   "category": "haircare",
+   "rows": 35,
+   "yes": 3,
+   "actual": 0.0857,
+   "predicted_gb": 0.2287,
+   "predicted_lr": 0.305,
+   "locked_test": false,
+   "gap_gb": 0.143
+  }
+ ],
+ "locked_by_question": [
+  {
+   "base_id": "B03",
+   "category": "sunscreen",
+   "rows": 33,
+   "yes": 0,
+   "flagged": 0,
+   "caught_yes": 0
+  },
+  {
+   "base_id": "B04",
+   "category": "acne_skincare",
+   "rows": 38,
+   "yes": 0,
+   "flagged": 0,
+   "caught_yes": 0
+  },
+  {
+   "base_id": "B09",
+   "category": "foundation",
+   "rows": 38,
+   "yes": 17,
+   "flagged": 0,
+   "caught_yes": 0
+  },
+  {
+   "base_id": "B11",
+   "category": "lipstick",
+   "rows": 37,
+   "yes": 0,
+   "flagged": 0,
+   "caught_yes": 0
+  },
+  {
+   "base_id": "B14",
+   "category": "fragrance",
+   "rows": 36,
+   "yes": 0,
+   "flagged": 0,
+   "caught_yes": 0
+  },
+  {
+   "base_id": "B17",
+   "category": "haircare",
+   "rows": 39,
+   "yes": 5,
+   "flagged": 0,
+   "caught_yes": 0
+  }
+ ],
+ "robust": [
+  {
+   "Variant": "As in D4 (reference)",
+   "Train answers": 450,
+   "Test answers": 221,
+   "Test yes": 22,
+   "Prior": 0.0995,
+   "Rate by app": 0.1238,
+   "Logistic regression": 0.3931,
+   "Gradient boosting": 0.2697
+  },
+  {
+   "Variant": "Strict set only",
+   "Train answers": 403,
+   "Test answers": 205,
+   "Test yes": 21,
+   "Prior": 0.1024,
+   "Rate by app": 0.1252,
+   "Logistic regression": 0.3632,
+   "Gradient boosting": 0.1951
+  },
+  {
+   "Variant": "English only",
+   "Train answers": 323,
+   "Test answers": 160,
+   "Test yes": 11,
+   "Prior": 0.0688,
+   "Rate by app": 0.0791,
+   "Logistic regression": 0.4501,
+   "Gradient boosting": 0.2046
+  },
+  {
+   "Variant": "Hinglish only",
+   "Train answers": 127,
+   "Test answers": 61,
+   "Test yes": 11,
+   "Prior": 0.1803,
+   "Rate by app": 0.2518,
+   "Logistic regression": 0.3434,
+   "Gradient boosting": 0.4711
+  },
+  {
+   "Variant": "No API answers",
+   "Train answers": 427,
+   "Test answers": 208,
+   "Test yes": 22,
+   "Prior": 0.1058,
+   "Rate by app": 0.1263,
+   "Logistic regression": 0.3994,
+   "Gradient boosting": 0.282
+  },
+  {
+   "Variant": "Drop question B15 from training",
+   "Train answers": 413,
+   "Test answers": 221,
+   "Test yes": 22,
+   "Prior": 0.0995,
+   "Rate by app": 0.1257,
+   "Logistic regression": 0.3997,
+   "Gradient boosting": 0.2437
+  },
+  {
+   "Variant": "Flip 10% of training labels",
+   "Train answers": 450,
+   "Test answers": 221,
+   "Test yes": 22,
+   "Prior": 0.0995,
+   "Rate by app": 0.1229,
+   "Logistic regression": 0.3414,
+   "Gradient boosting": 0.2541
+  },
+  {
+   "Variant": "Shuffle training labels (200 repeats)",
+   "Train answers": 450,
+   "Test answers": 221,
+   "Test yes": 22,
+   "Prior": 0.0995,
+   "Rate by app": 0.104,
+   "Logistic regression": 0.1465,
+   "Gradient boosting": 0.1463
+  }
+ ],
+ "robust_ranges": {
+  "Flip 10% of training labels": {
+   "Prior": [
+    0.1,
+    0.1
+   ],
+   "Rate by app": [
+    0.113,
+    0.128
+   ],
+   "Logistic regression": [
+    0.208,
+    0.399
+   ],
+   "Gradient boosting": [
+    0.143,
+    0.374
+   ]
+  },
+  "Shuffle training labels (200 repeats)": {
+   "Prior": [
+    0.1,
+    0.1
+   ],
+   "Rate by app": [
+    0.082,
+    0.131
+   ],
+   "Logistic regression": [
+    0.061,
+    0.448
+   ],
+   "Gradient boosting": [
+    0.062,
+    0.357
+   ]
+  }
+ },
+ "checklist": [
+  {
+   "#": "1",
+   "Check": "No question is in both the training part and the test part",
+   "Result": "Pass",
+   "Evidence": "0 questions shared. Split by question (base_id), so English and Hinglish versions and all repeat runs stay together."
+  },
+  {
+   "#": "2",
+   "Check": "No column that comes from the answer is used as an input",
+   "Result": "Pass",
+   "Evidence": "Inputs are only: engine, language, question_type, category. No Nykaa flag, link count, answer length, answer text or answer position."
+  },
+  {
+   "#": "3",
+   "Check": "Encoding and model learn from the training rows only",
+   "Result": "Pass",
+   "Evidence": "Encoding sits inside a scikit-learn Pipeline, so it is refitted on the training rows of each fit."
+  },
+  {
+   "#": "4",
+   "Check": "The test set did not choose any model or setting in D4",
+   "Result": "Pass",
+   "Evidence": "D4 log: all 34 tuning runs were scored on validation folds only. The test set was scored in 13 final runs, after the choices were made."
+  },
+  {
+   "#": "5",
+   "Check": "Every repeated or re-drawn test keeps each question on one side",
+   "Result": "Pass",
+   "Evidence": "653 repeated tests in Stage 5. The code asserts that no question is on both sides in every one."
+  },
+  {
+   "#": "6",
+   "Check": "The cut-off score and the cost choices were made without the test set",
+   "Result": "Pass",
+   "Evidence": "Cut-offs come from the validation folds only (Stage 6). Cut-offs used: Logistic regression 0.407, Gradient boosting 0.828."
+  },
+  {
+   "#": "7",
+   "Check": "Identical answer text appears on both sides of the split",
+   "Result": "Pass",
+   "Evidence": "0 answer texts are shared. Answer text is not an input, so a shared text could not leak into the model by itself."
+  },
+  {
+   "#": "8",
+   "Check": "Sanity check: the model learns nothing when the training labels are shuffled",
+   "Result": "Pass",
+   "Evidence": "With shuffled labels, test PR-AUC averages 0.146 (gradient boosting) and 0.147 (logistic) over 200 repeats. Random scores on this test set give 0.137 on average (95th percentile 0.239). A leak would push shuffled scores far above that."
+  },
+  {
+   "#": "9",
+   "Check": "Future information: the split respects time order",
+   "Result": "N/A",
+   "Evidence": "The design is not time-aware, because 223 of 775 rows have no run date and the waves overlap. No date is used as an input (checked). Change over time is untested (D6)."
+  },
+  {
+   "#": "10",
+   "Check": "The model chosen by the declared rule was picked without the test set",
+   "Result": "Pass",
+   "Evidence": "Rule fixed in D4: the best validation score wins. That is Gradient boosting."
+  },
+  {
+   "#": "11",
+   "Check": "Logistic regression was kept for D5 without seeing the test score",
+   "Result": "Fail (minor)",
+   "Evidence": "Logistic regression was NOT the validation winner. It was kept for D5 because it had the highest test score in D4 (0.393). So its test score is not a clean, pre-declared result. It does not change the chosen model."
+  }
+ ],
+ "sha256": "dbf48d86f759665e37560bb7db0d45a02e89685d77bb2514679991ee1a3a3f23"
+}

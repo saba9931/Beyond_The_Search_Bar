@@ -1,0 +1,9 @@
+# secrets and private files
+.env
+*.key
+XIME_Gain.xlsx
+# python / notebook clutter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pyc

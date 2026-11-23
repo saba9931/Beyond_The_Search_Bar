@@ -1,0 +1,297 @@
+{
+ "E1": {
+  "a": [
+   78,
+   510
+  ],
+  "b": [
+   32,
+   196
+  ],
+  "p": 0.7292565410134653
+ },
+ "E2": {
+  "a": [
+   8,
+   89
+  ],
+  "b": [
+   102,
+   617
+  ],
+  "p": 0.08405994391924934
+ },
+ "H1": {
+  "ahead": 5,
+  "gap": 26.9,
+  "gap_ci": [
+   19.1,
+   34.2
+  ],
+  "only_n": 221,
+  "only_s": 31,
+  "p": 1.5810859389793927e-36
+ },
+ "H2": {
+  "by_type": {
+   "budget": [
+    8,
+    226
+   ],
+   "need": [
+    19,
+    224
+   ],
+   "shortlist": [
+    50,
+    221
+   ],
+   "where_to_buy": [
+    33,
+    35
+   ]
+  },
+  "p": 1.072871767893786e-26,
+  "product": [
+   77,
+   671
+  ],
+  "retailer": [
+   33,
+   35
+  ]
+ },
+ "H3": {
+  "chi2": 16.2,
+  "min_expected": 6.4,
+  "p": 0.002736000968666369,
+  "p_perm": 0.0022997700229977,
+  "rates": {
+   "ChatGPT": 21.9,
+   "Claude": 17.5,
+   "Gemini": 10.9,
+   "Google AI Mode": 11.3,
+   "Perplexity": 4.9
+  }
+ },
+ "H4": {
+  "chi2": 54.3,
+  "fragrance": [
+   21,
+   111
+  ],
+  "haircare": [
+   9,
+   111
+  ],
+  "p": 1.7883158653718173e-10,
+  "p_frag": 0.01475301252916638,
+  "p_perm": 9.999000099990002e-05,
+  "rates": {
+   "acne_skincare": 0.9,
+   "foundation": 26.1,
+   "fragrance": 18.9,
+   "haircare": 8.1,
+   "lipstick": 12.7,
+   "sunscreen": 1.8
+  }
+ },
+ "H5": {
+  "by_engine": {
+   "ChatGPT": 45.7,
+   "Claude": 49.5,
+   "Gemini": 8.7,
+   "Google AI Mode": 3.6,
+   "Perplexity": 46.3
+  },
+  "links": {
+   "amazon": 11,
+   "myntra": 4,
+   "nykaa": 88,
+   "purplle": 8,
+   "sephora": 35,
+   "tira": 19
+  },
+  "n_with_links": 205,
+  "only_n": 73,
+  "only_s": 20,
+  "p": 2.9201448769714557e-08,
+  "share_with_links": 29.0
+ },
+ "H6": {
+  "ci": [
+   0.26,
+   0.4
+  ],
+  "groups": 43,
+  "mean": 0.32,
+  "pairs": 181,
+  "share_lt1": 89.0
+ },
+ "n_all": 775,
+ "n_fresh": 89,
+ "n_model": 706,
+ "n_strict": 640,
+ "rates": {
+  "nykaa": {
+   "high": 46.2,
+   "k": 300,
+   "low": 38.9,
+   "n": 706,
+   "pct": 42.5
+  },
+  "purplle": {
+   "high": 6.5,
+   "k": 33,
+   "low": 3.3,
+   "n": 706,
+   "pct": 4.7
+  },
+  "sephora": {
+   "high": 18.4,
+   "k": 110,
+   "low": 13.1,
+   "n": 706,
+   "pct": 15.6
+  },
+  "tira": {
+   "high": 16.9,
+   "k": 100,
+   "low": 11.8,
+   "n": 706,
+   "pct": 14.2
+  }
+ },
+ "rep": {
+  "batched_pct": 87.5,
+  "hinglish_pct": 27.8,
+  "hinglish_planned_pct": 40,
+  "perplexity_questions": 29,
+  "rows_by_engine": {
+   "ChatGPT": 256,
+   "Claude": 103,
+   "Gemini": 138,
+   "Google AI Mode": 168,
+   "Perplexity": 41
+  },
+  "top_collector": "Saba",
+  "top_collector_pct": 61.2
+ },
+ "robust": [
+  {
+   "Nykaa %": 42.5,
+   "Nykaa minus Sephora (points)": 26.9,
+   "Sephora %": 15.6,
+   "Tira %": 14.2,
+   "rows": 706,
+   "subset": "Analysis set"
+  },
+  {
+   "Nykaa %": 43.0,
+   "Nykaa minus Sephora (points)": 28.0,
+   "Sephora %": 15.0,
+   "Tira %": 15.0,
+   "rows": 640,
+   "subset": "Strict set"
+  },
+  {
+   "Nykaa %": 38.2,
+   "Nykaa minus Sephora (points)": 29.2,
+   "Sephora %": 9.0,
+   "Tira %": 12.4,
+   "rows": 89,
+   "subset": "Fresh chat or API only"
+  },
+  {
+   "Nykaa %": 43.1,
+   "Nykaa minus Sephora (points)": 27.8,
+   "Sephora %": 15.3,
+   "Tira %": 13.3,
+   "rows": 510,
+   "subset": "English only"
+  },
+  {
+   "Nykaa %": 40.8,
+   "Nykaa minus Sephora (points)": 24.5,
+   "Sephora %": 16.3,
+   "Tira %": 16.3,
+   "rows": 196,
+   "subset": "Hinglish only"
+  }
+ ],
+ "sha256": "dbf48d86f759665e37560bb7db0d45a02e89685d77bb2514679991ee1a3a3f23",
+ "tests": [
+  {
+   "effect": "gap 26.9 points",
+   "id": "H1",
+   "p_holm_text": "< 0.001",
+   "p_text": "< 0.001",
+   "statistic": "221 Nykaa-only vs 31 Sephora-only",
+   "test": "Paired McNemar",
+   "verdict": "supported"
+  },
+  {
+   "effect": "94% vs 12%",
+   "id": "H2",
+   "p_holm_text": "< 0.001",
+   "p_text": "< 0.001",
+   "statistic": "odds ratio 127 (retailer vs product)",
+   "test": "Fisher exact",
+   "verdict": "supported"
+  },
+  {
+   "effect": "5% to 22%",
+   "id": "H3",
+   "p_holm_text": "0.003",
+   "p_text": "0.003",
+   "statistic": "chi2 = 16.2",
+   "test": "Chi-square (4 df)",
+   "verdict": "supported"
+  },
+  {
+   "effect": "1% to 26%",
+   "id": "H4",
+   "p_holm_text": "< 0.001",
+   "p_text": "< 0.001",
+   "statistic": "chi2 = 54.3; Fisher p 0.015",
+   "test": "Chi-square (5 df) + Fisher",
+   "verdict": "supported"
+  },
+  {
+   "effect": "43% vs 17%",
+   "id": "H5",
+   "p_holm_text": "< 0.001",
+   "p_text": "< 0.001",
+   "statistic": "73 Nykaa-only vs 20 Sephora-only",
+   "test": "Paired McNemar on links",
+   "verdict": "supported"
+  },
+  {
+   "effect": "89% of pairs differ",
+   "id": "H6",
+   "p_holm_text": "n/a",
+   "p_text": "n/a",
+   "statistic": "mean 0.32",
+   "test": "Jaccard overlap + bootstrap CI",
+   "verdict": "supported"
+  },
+  {
+   "effect": "15.3% vs 16.3%",
+   "id": "E1",
+   "p_holm_text": "n/a",
+   "p_text": "0.729",
+   "statistic": "odds ratio 0.93",
+   "test": "Fisher exact",
+   "verdict": "no difference found"
+  },
+  {
+   "effect": "9.0% vs 16.5%",
+   "id": "E2",
+   "p_holm_text": "n/a",
+   "p_text": "0.084",
+   "statistic": "odds ratio 0.50",
+   "test": "Fisher exact",
+   "verdict": "no clear difference"
+  }
+ ]
+}

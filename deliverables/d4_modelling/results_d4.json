@@ -1,0 +1,242 @@
+{
+ "sha256": "dbf48d86f759665e37560bb7db0d45a02e89685d77bb2514679991ee1a3a3f23",
+ "n_model_set": 706,
+ "n_data": 671,
+ "n_pos": 77,
+ "prevalence": 0.1148,
+ "n_groups": 18,
+ "funnel": {
+  "all": 775,
+  "off_panel": 30,
+  "names_brand": 39,
+  "analysis_set": 706,
+  "retailer_rows": 35,
+  "retailer_named": 33,
+  "retailer_question": "B19",
+  "modelled": 671
+ },
+ "top4_positive_share": 77.0,
+ "split": [
+  {
+   "part": "Train + validation",
+   "questions": 12,
+   "rows": 450,
+   "positives": 55,
+   "positive rate %": 12.2
+  },
+  {
+   "part": "Test (locked)",
+   "questions": 6,
+   "rows": 221,
+   "positives": 22,
+   "positive rate %": 10.0
+  }
+ ],
+ "test_questions": [
+  "B03",
+  "B04",
+  "B09",
+  "B11",
+  "B14",
+  "B17"
+ ],
+ "tries": 1,
+ "prevalence_val": 0.122,
+ "val_best": {
+  "Prior": 0.1,
+  "Rate by app": 0.139,
+  "Logistic reg.": 0.181,
+  "Random forest": 0.153,
+  "Gradient boosting": 0.292
+ },
+ "test": {
+  "Prior": {
+   "pr_auc": 0.1,
+   "sd": 0.0,
+   "roc_auc": 0.5,
+   "log_loss": 0.327,
+   "brier": 0.09,
+   "feature_set": "FS1"
+  },
+  "Rate by app": {
+   "pr_auc": 0.124,
+   "sd": 0.0,
+   "roc_auc": 0.588,
+   "log_loss": 0.368,
+   "brier": 0.09,
+   "feature_set": "FS1"
+  },
+  "Logistic reg.": {
+   "pr_auc": 0.393,
+   "sd": 0.0,
+   "roc_auc": 0.78,
+   "log_loss": 0.27,
+   "brier": 0.072,
+   "feature_set": "FS1"
+  },
+  "Random forest": {
+   "pr_auc": 0.235,
+   "sd": 0.033,
+   "roc_auc": 0.758,
+   "log_loss": 0.285,
+   "brier": 0.084,
+   "feature_set": "FS1"
+  },
+  "Gradient boosting": {
+   "pr_auc": 0.27,
+   "sd": 0.001,
+   "roc_auc": 0.768,
+   "log_loss": 0.298,
+   "brier": 0.086,
+   "feature_set": "FS1"
+  }
+ },
+ "prevalence_test": 0.1,
+ "n_test": 221,
+ "n_test_pos": 22,
+ "finalists": {
+  "Prior": {
+   "feature_set": "FS1",
+   "params": {}
+  },
+  "Rate by app": {
+   "feature_set": "FS1",
+   "params": {}
+  },
+  "Logistic reg.": {
+   "feature_set": "FS1",
+   "params": {
+    "C": 1.0
+   }
+  },
+  "Random forest": {
+   "feature_set": "FS1",
+   "params": {
+    "max_depth": null,
+    "min_samples_leaf": 1,
+    "n_estimators": 300
+   }
+  },
+  "Gradient boosting": {
+   "feature_set": "FS1",
+   "params": {
+    "learning_rate": 0.1,
+    "max_depth": 2,
+    "n_estimators": 150
+   }
+  }
+ },
+ "n_runs": 51,
+ "n_tuning_runs": 34,
+ "val_table": [
+  {
+   "model": "prior",
+   "feature_set": "FS1",
+   "pr_auc": 0.1,
+   "pr_auc_fold_mean": 0.122,
+   "pr_auc_fold_sd": 0.052,
+   "roc_auc": 0.383,
+   "log_loss": 0.379,
+   "brier": 0.109
+  },
+  {
+   "model": "rate_by_app",
+   "feature_set": "FS1",
+   "pr_auc": 0.139,
+   "pr_auc_fold_mean": 0.174,
+   "pr_auc_fold_sd": 0.058,
+   "roc_auc": 0.528,
+   "log_loss": 0.391,
+   "brier": 0.11
+  },
+  {
+   "model": "logistic",
+   "feature_set": "FS1",
+   "pr_auc": 0.181,
+   "pr_auc_fold_mean": 0.304,
+   "pr_auc_fold_sd": 0.227,
+   "roc_auc": 0.527,
+   "log_loss": 0.47,
+   "brier": 0.133
+  },
+  {
+   "model": "logistic",
+   "feature_set": "FS2",
+   "pr_auc": 0.169,
+   "pr_auc_fold_mean": 0.279,
+   "pr_auc_fold_sd": 0.256,
+   "roc_auc": 0.558,
+   "log_loss": 0.454,
+   "brier": 0.131
+  }
+ ],
+ "grids": {
+  "random_forest": {
+   "n_estimators": [
+    "300"
+   ],
+   "max_depth": [
+    "3",
+    "5",
+    "None"
+   ],
+   "min_samples_leaf": [
+    "1",
+    "5",
+    "10"
+   ]
+  },
+  "gradient_boosting": {
+   "n_estimators": [
+    "50",
+    "150"
+   ],
+   "learning_rate": [
+    "0.05",
+    "0.1"
+   ],
+   "max_depth": [
+    "2",
+    "3"
+   ]
+  }
+ },
+ "val_winner": "Gradient boosting",
+ "leader": "Logistic reg.",
+ "beats_guessing_test": {
+  "Rate by app": true,
+  "Logistic reg.": true,
+  "Random forest": true,
+  "Gradient boosting": true
+ },
+ "leakage_checks": [
+  {
+   "check": "No question is in both the training part and the test part",
+   "passed": true
+  },
+  {
+   "check": "No question is in both the training side and the validation side of any fold",
+   "passed": true
+  },
+  {
+   "check": "No column that comes from the answer is used as an input",
+   "passed": true
+  },
+  {
+   "check": "Encoding is learned from the training rows of each fold only",
+   "passed": true
+  },
+  {
+   "check": "The split design file was saved before any model ran",
+   "passed": true
+  },
+  {
+   "check": "The test set was scored only at the end, once per final model",
+   "passed": true
+  },
+  {
+   "check": "Each final model is the best on validation, so the test set did not choose it",
+   "passed": true
+  }
+ ]
+}

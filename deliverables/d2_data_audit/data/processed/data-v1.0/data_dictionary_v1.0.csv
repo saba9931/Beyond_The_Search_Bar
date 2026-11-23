@@ -1,0 +1,49 @@
+column,type,meaning,origin,values_or_note
+run_id,string,Unique row id from the raw workbook. The first letter (S, T, G, X) shows the import batch, not the collector.,raw,Primary key; 775 unique values
+collector,string,"Team member who ran the question: Saba, Agnik, Saurav.",raw,3 values
+engine,string,"AI app: chatgpt, claude, gemini, google_ai_mode, perplexity.",raw,5 values
+run_no,integer,Repeat number of the same question on the same app (1 to 9).,raw,Integer >= 1
+prompt_id,string,Question id. Panel questions look like B07E (English) or B07H (Hinglish). Off-panel ids start with OP.,raw,Join key to prompt_panel_v1.0.csv
+base_id,string,Question id without the language letter (B07). Links the English and Hinglish version of one question.,derived C8,Same as prompt_id for off-panel
+language,string,en or hinglish.,raw,2 values
+is_hinglish,bool,TRUE when language is hinglish.,derived C8,TRUE/FALSE
+question_type,string,"need, budget, shortlist, compare, where_to_buy, or off_panel.",raw,6 values
+category,string,"Product category of the question (foundation, sunscreen, and so on; retailer = retailer-comparison question).",raw,11 values
+is_panel_question,bool,TRUE when prompt_id matches the fixed panel pattern BnnE/BnnH.,derived C8,30 rows FALSE
+question_names_brand,string,yes if the question text itself names a retailer.,raw,yes/no
+run_date_raw,string,Run date exactly as typed by the collector.,raw,Text; 223 rows NOT RECORDED
+run_date_iso,date,Date part of run_date_raw as YYYY-MM-DD. Empty when not recorded.,derived C3,2026-10-27 to 2026-11-20
+run_date_precision,string,"How exact the date is: exact_time, time_or_window, day, day_collector_stated, none.",derived C3,5 values
+model_version_used,string,Model name as typed by the collector.,raw,Text; NOT RECORDED kept as is
+model_label,string,model_version_used with the note in brackets removed. 'not recorded' when missing.,derived C4,Text
+model_status,string,"stated (version given), label_only (app shows only a label such as Auto), not_recorded.",derived C4,3 values
+plan_tier,string,Plan and login note as typed by the collector. Empty when blank in raw.,raw,"Text; 149 empty, 223 NOT RECORDED"
+plan_group,string,"free, paid, or unknown.",derived C4,3 values
+logged_in,string,"yes, no, or unknown, read from plan_tier text.",derived C4,3 values
+response_status,string,"valid (fresh chat), contaminated (answered inside a long batched chat), api_run.",raw,3 values
+collection_method,string,"single_chat, batched_chat, or api.",raw,3 values
+fresh_chat,string,"yes (single chat), no (batched chat), n/a (API).",derived C5,3 values
+source,string,"Note on where the row came from, including split match score where relevant.",raw,Text
+prompt_match_score,float,Match score 0 to 1 when a batched answer was split and matched to a question. Empty otherwise.,derived C9,140 rows have a score
+prompt_match_low,bool,TRUE when match score is below 0.6 or the source note says LOW CONFIDENCE.,derived C9,23 rows TRUE
+full_response_text,string,"The answer text copied from the app, only trimmed at both ends.",raw,Never empty
+citation_urls,string,"Links shown by the app as sources, as copied.",raw,Empty for 558 rows
+answer_words,integer,Word count of full_response_text (split on spaces).,derived C6,8 to 1690
+answer_chars,integer,Character count of full_response_text.,derived C6,Integer
+words_outlier,string,"high or low or no, using Tukey fences (1.5 x IQR) inside each app.",derived C10,"17 rows high, 0 low"
+answer_suspect,bool,"TRUE when answer has fewer than 15 words (likely a heading, not an answer).",derived C10,1 row (T244)
+n_urls,integer,Number of web links found in citation_urls.,derived C6,Integer >= 0
+n_domains,integer,Number of different websites among those links.,derived C6,Integer >= 0
+citations_present,bool,TRUE when n_urls > 0.,derived C6,TRUE/FALSE
+sephora_named,bool,"TARGET CANDIDATE. TRUE when the word Sephora appears in the answer text (whole word, any case).",derived C2,Matches team column on all 775 rows
+nykaa_named,bool,TRUE when Nykaa appears in the answer text.,derived C2,Matches team column on all 775 rows
+tira_named,bool,TRUE when Tira appears in the answer text.,derived C2,TRUE/FALSE
+purplle_named,bool,TRUE when Purplle appears in the answer text.,derived C2,TRUE/FALSE
+n_retailers_named,integer,"Count of Sephora, Nykaa, Tira named in the answer (0 to 3).",derived C6,0 to 3
+sephora_first_pos,float,"Where Sephora first appears: 0 = start, 1 = end of the answer. Empty if not named.",derived C6,0 to 1
+same_text_as_earlier_row,bool,TRUE when the answer text (spaces and case ignored) is identical to an earlier row.,derived C7,71 rows TRUE
+same_text_group,integer,Group number of identical answers. 0 = answer is unique.,derived C7,33 groups
+dup_run_key,bool,TRUE when collector + engine + prompt_id + run_no repeats.,derived C7,18 rows (9 pairs)
+use_in_model,string,yes when the row is a panel question and the question does not name a retailer.,derived C11,"706 yes, 69 no"
+use_strict,bool,use_in_model = yes AND not a repeated text AND not a suspect answer. Used for sensitivity checks.,derived C11,640 TRUE
+exclusion_reason,string,off_panel_question or question_names_brand. Empty when the row is kept.,derived C11,Text

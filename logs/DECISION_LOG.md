@@ -14,3 +14,6 @@
 | 31 Oct 2026 | New data plan workbook with 120 questions (20 existing + 100 new draft) | Machine learning needs many different questions; the 100 new ones need team review |
 | 3 Nov 2026 | Code refactored into a tested package `src/beyondsearch` (config-driven, CRISP-DM layout); one-off scripts retired; only refactored code stays in the repository | Faculty instruction: traceability, reliability, reproducibility, observability |
 | 3 Nov 2026 | Refactored output must match the original D3 insight log (checked by a golden-file test) | Refactor must not change results; only the H1 wording changed to "about 3.0 times" |
+| 21 Nov 2026 | data-v1.0 fixed from raw file FINAL_Data_v14 (775 answers); no rows deleted, weak rows flagged | Keeps every answer traceable; analysis sets are chosen with flags |
+| 21 Nov 2026 | D4 modelling set is 671 product-question answers; split by question, test questions locked before tuning | Repeats of one question must not sit in both train and test |
+| 23 Nov 2026 | Repository reorganised: one folder per deliverable (D1 to D5); the earlier v0.9 pipeline and first D3 submission moved to `archive/` | Easier to find each deliverable; current notebooks keep all code in one file per deliverable |

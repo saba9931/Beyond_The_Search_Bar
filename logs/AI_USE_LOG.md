@@ -9,3 +9,4 @@
 | 31 Oct 2026 | Claude | Drafted the 100 new questions and built the data plan workbook | Team to review wording before collection |
 | 31 Oct 2026 | Claude | Wrote the Gemini API test code for Colab | Run and checked by the team |
 | 3 Nov 2026 | Claude (coding agent) | Refactored scripts into the `beyondsearch` package, wrote tests, notebook builder, docs and CI file | Team to read the code and be able to explain it; CI not yet run on Windows or macOS |
+| 21 to 23 Nov 2026 | Claude | Rebuilt D2 data audit, D3 EDA, D4 modelling checkpoint and D5 evaluation memo (notebooks, figures, PDFs) on data-v1.0; reorganised this repository | Team to add what each member checked before submission |

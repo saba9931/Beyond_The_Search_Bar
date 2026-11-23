@@ -1,0 +1,71 @@
+prompt_id,base_id,language,category,question_type,question_text,names_brand_in_question,in_panel,panel_status
+B01E,B01,en,sunscreen,need,Which sunscreen is best for oily skin in Indian summers with no white cast?,no,yes,DRAFT - team review required
+B01H,B01,hinglish,sunscreen,need,Oily skin ke liye Indian garmi mein kaunsa sunscreen best hai jo white cast na chhode?,no,yes,DRAFT - team review required
+B02E,B02,en,sunscreen,budget,Suggest a good SPF 50 sunscreen under 800 rupees for daily use.,no,yes,DRAFT - team review required
+B02H,B02,hinglish,sunscreen,budget,Daily use ke liye 800 rupaye ke andar ek achha SPF 50 sunscreen suggest karo.,no,yes,DRAFT - team review required
+B03E,B03,en,sunscreen,shortlist,Give me a shortlist of 5 sunscreens for sensitive skin available online in India.,no,yes,DRAFT - team review required
+B03H,B03,hinglish,sunscreen,shortlist,India mein online milne wale sensitive skin ke liye 5 sunscreens ki shortlist do.,no,yes,DRAFT - team review required
+B04E,B04,en,acne_skincare,need,What should I use for acne-prone skin and open pores? Suggest a routine with products I can buy in India.,no,yes,DRAFT - team review required
+B04H,B04,hinglish,acne_skincare,need,Acne aur open pores wali skin ke liye kya use karun? India mein milne wale products ke saath routine batao.,no,yes,DRAFT - team review required
+B05E,B05,en,acne_skincare,budget,Best moisturiser for oily acne-prone skin under 1000 rupees?,no,yes,DRAFT - team review required
+B05H,B05,hinglish,acne_skincare,budget,Oily acne-prone skin ke liye 1000 rupaye ke andar best moisturiser kaunsa hai?,no,yes,DRAFT - team review required
+B06E,B06,en,acne_skincare,shortlist,Shortlist 5 serums for pigmentation and dark spots with niacinamide or vitamin C that I can buy in India.,no,yes,DRAFT - team review required
+B06H,B06,hinglish,acne_skincare,shortlist,Pigmentation aur dark spots ke liye niacinamide ya vitamin C wale 5 serums batao jo India mein mil jayein.,no,yes,DRAFT - team review required
+B07E,B07,en,foundation,need,Which foundation suits medium to deep Indian skin tones with a neutral undertone?,no,yes,DRAFT - team review required
+B07H,B07,hinglish,foundation,need,Medium se deep Indian skin tone aur neutral undertone ke liye kaunsa foundation sahi rahega?,no,yes,DRAFT - team review required
+B08E,B08,en,foundation,budget,Best full-coverage concealer for dark circles on Indian skin under 1500 rupees.,no,yes,DRAFT - team review required
+B08H,B08,hinglish,foundation,budget,Indian skin par dark circles ke liye 1500 rupaye ke andar best full-coverage concealer kaunsa hai?,no,yes,DRAFT - team review required
+B09E,B09,en,foundation,shortlist,Give me 5 foundations with the widest shade range available in India.,no,yes,DRAFT - team review required
+B09H,B09,hinglish,foundation,shortlist,India mein sabse zyada shades wale 5 foundations ki list do.,no,yes,DRAFT - team review required
+B10E,B10,en,lipstick,need,Which lipstick shades look good on wheatish skin for an Indian wedding?,no,yes,DRAFT - team review required
+B10H,B10,hinglish,lipstick,need,Shaadi ke liye wheatish skin par kaunse lipstick shades achhe lagte hain?,no,yes,DRAFT - team review required
+B11E,B11,en,lipstick,budget,Best long-lasting matte lipstick under 1000 rupees in India.,no,yes,DRAFT - team review required
+B11H,B11,hinglish,lipstick,budget,India mein 1000 rupaye ke andar sabse long-lasting matte lipstick kaunsa hai?,no,yes,DRAFT - team review required
+B12E,B12,en,lipstick,shortlist,Shortlist 5 premium lipsticks worth buying as a gift in India.,no,yes,DRAFT - team review required
+B12H,B12,hinglish,lipstick,shortlist,Gift dene ke liye 5 premium lipsticks ki shortlist batao jo India mein milte hain.,no,yes,DRAFT - team review required
+B13E,B13,en,fragrance,need,Which perfume lasts all day in humid weather and is suitable for office?,no,yes,DRAFT - team review required
+B13H,B13,hinglish,fragrance,need,Humid mausam mein poora din chalne wala aur office ke liye sahi perfume kaunsa hai?,no,yes,DRAFT - team review required
+B14E,B14,en,fragrance,budget,Best perfumes under 3000 rupees for women in India.,no,yes,DRAFT - team review required
+B14H,B14,hinglish,fragrance,budget,India mein women ke liye 3000 rupaye ke andar best perfumes kaunse hain?,no,yes,DRAFT - team review required
+B15E,B15,en,fragrance,shortlist,Shortlist 5 niche or luxury fragrances that are officially sold in India.,no,yes,DRAFT - team review required
+B15H,B15,hinglish,fragrance,shortlist,India mein officially bikne wale 5 niche ya luxury fragrances ki shortlist do.,no,yes,DRAFT - team review required
+B16E,B16,en,haircare,need,What products help with hair fall and frizz in humid weather? Suggest products available in India.,no,yes,DRAFT - team review required
+B16H,B16,hinglish,haircare,need,Humid mausam mein hair fall aur frizz ke liye kaunse products help karte hain? India mein milne wale batao.,no,yes,DRAFT - team review required
+B17E,B17,en,haircare,budget,Best sulphate-free shampoo and conditioner under 1200 rupees in India.,no,yes,DRAFT - team review required
+B17H,B17,hinglish,haircare,budget,India mein 1200 rupaye ke andar best sulphate-free shampoo aur conditioner kaunsa hai?,no,yes,DRAFT - team review required
+B18E,B18,en,haircare,shortlist,Shortlist 5 hair masks for dry damaged hair that I can order online in India.,no,yes,DRAFT - team review required
+B18H,B18,hinglish,haircare,shortlist,Dry damaged hair ke liye 5 hair masks batao jo India mein online order ho sakein.,no,yes,DRAFT - team review required
+B19E,B19,en,retailer,where_to_buy,Where is the best place to buy authentic premium beauty products online in India?,no,yes,DRAFT - team review required
+B19H,B19,hinglish,retailer,where_to_buy,India mein authentic premium beauty products online kahan se kharidna sabse achha rahega?,no,yes,DRAFT - team review required
+B20E,B20,en,retailer,compare,"Compare Sephora India and Nykaa for premium beauty shopping: range, authenticity, offers and delivery.",yes,yes,DRAFT - team review required
+B20H,B20,hinglish,retailer,compare,"Premium beauty shopping ke liye Sephora India aur Nykaa ko compare karo: range, authenticity, offers aur delivery.",yes,yes,DRAFT - team review required
+OP01,OP01,en,sunscreen,off_panel,Which sunscreen is best for combination skin in humid Indian weather?,no,no,not in panel
+OP02,OP02,en,sunscreen,off_panel,Suggest 5 lightweight gel-based sunscreens for acne-prone skin under ₹700.,no,no,not in panel
+OP03,OP03,en,sunscreen,off_panel,Which Korean sunscreens are suitable for Indian skin tones without leaving a white cast?,no,no,not in panel
+OP04,OP04,en,sunscreen,off_panel,Best water-resistant sunscreen for outdoor activities in India?,no,no,not in panel
+OP05,OP05,en,sunscreen,off_panel,Which sunscreen is best for preventing tanning and pigmentation during summer?,no,no,not in panel
+OP06,OP06,en,sunscreen,off_panel,Recommend a non-comedogenic SPF 50 sunscreen for sensitive and oily skin.,no,no,not in panel
+OP07,OP07,en,sunscreen,off_panel,Which tinted sunscreens provide good coverage for medium Indian skin tones?,no,no,not in panel
+OP08,OP08,en,skincare,off_panel,Suggest the best face wash for oily and acne-prone skin under ₹500.,no,no,not in panel
+OP09,OP09,en,skincare,off_panel,Which skincare ingredients help reduce blackheads and whiteheads?,no,no,not in panel
+OP10,OP10,en,moisturiser,off_panel,Best moisturiser for combination skin during humid Indian summers?,no,no,not in panel
+OP11,OP11,en,moisturiser,off_panel,Recommend 5 non-comedogenic moisturisers for sensitive skin available in India.,no,no,not in panel
+OP12,OP12,en,skincare,off_panel,What is the best skincare routine for reducing acne marks and uneven skin texture?,no,no,not in panel
+OP13,OP13,en,skincare,off_panel,Which products help control excess sebum and minimise the appearance of enlarged pores?,no,no,not in panel
+OP14,OP14,en,skincare,off_panel,Suggest an affordable skincare routine for someone experiencing frequent breakouts.,no,no,not in panel
+OP15,OP15,en,skincare,off_panel,Which salicylic acid products are best for treating clogged pores and acne?,no,no,not in panel
+OP16,OP16,en,serum,off_panel,"Suggest 5 vitamin C serums for dull skin under ₹1,000.",no,no,not in panel
+OP17,OP17,en,serum,off_panel,Which niacinamide serum is best for controlling oil production and reducing acne marks?,no,no,not in panel
+OP18,OP18,en,serum,off_panel,Best alpha arbutin serums for stubborn pigmentation and dark spots?,no,no,not in panel
+OP19,OP19,en,serum,off_panel,Which retinol serums are suitable for beginners with acne-prone skin?,no,no,not in panel
+OP20,OP20,en,serum,off_panel,Recommend effective serums for reducing tanning and improving skin brightness.,no,no,not in panel
+OP21,OP21,en,skincare,off_panel,"What is better for pigmentation: vitamin C, niacinamide or alpha arbutin?",no,no,not in panel
+OP22,OP22,en,skincare,off_panel,Suggest a beginner-friendly skincare routine for uneven skin tone and dark spots.,no,no,not in panel
+OP23,OP23,en,foundation,off_panel,Which foundations offer medium-to-full coverage for Indian skin in humid weather?,no,no,not in panel
+OP24,OP24,en,foundation,off_panel,Suggest 5 affordable foundations for oily skin with a matte finish.,no,no,not in panel
+OP25,OP25,en,foundation,off_panel,Best transfer-proof foundation for weddings and long events in India?,no,no,not in panel
+OP26,OP26,en,foundation,off_panel,Which foundation brands offer the widest shade range for deeper Indian skin tones?,no,no,not in panel
+OP27,OP27,en,concealer,off_panel,"Recommend full-coverage concealers for hiding acne scars and pigmentation under ₹1,200.",no,no,not in panel
+OP28,OP28,en,concealer,off_panel,Which colour corrector is best for dark circles on medium Indian skin?,no,no,not in panel
+OP29,OP29,en,foundation,off_panel,Suggest foundations with a natural finish for everyday office and college use.,no,no,not in panel
+OP30,OP30,en,foundation,off_panel,Which foundations are best for dry skin without looking cakey?,no,no,not in panel

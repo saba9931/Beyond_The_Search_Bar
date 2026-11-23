@@ -1,0 +1,332 @@
+{
+ "checks": {
+  "nykaa_mismatch": 0,
+  "same_text_flag_mismatch": 0,
+  "same_text_recomputed": 71,
+  "same_text_team_flag": 71,
+  "sephora_mismatch": 0,
+  "use_in_model_mismatch": 0
+ },
+ "citations_empty_by_engine": {
+  "chatgpt": 0.549,
+  "claude": 0.619,
+  "gemini": 0.911,
+  "google_ai_mode": 0.95,
+  "perplexity": 0.512
+ },
+ "date_range": [
+  "2026-10-27",
+  "2026-11-20"
+ ],
+ "dups": {
+  "dup_run_key_also_same_text": 9,
+  "dup_run_key_extra": 9,
+  "dup_run_key_rows": 18,
+  "run_id_dup": 0,
+  "same_text_by_collector_engine": {
+   "Agnik|gemini": 22,
+   "Saurav|chatgpt": 46,
+   "Saurav|google_ai_mode": 3
+  },
+  "same_text_groups": 33,
+  "same_text_rows_beyond_first": 71,
+  "same_text_rows_involved": 104
+ },
+ "log": [
+  [
+   "C0 load Final_Data",
+   775,
+   775,
+   "raw rows read, no row removed in any step"
+  ],
+  [
+   "C1 trim spaces, set types",
+   775,
+   775,
+   "answer text only stripped at both ends"
+  ],
+  [
+   "C2 brand word search",
+   775,
+   775,
+   "recomputed; matches the team columns on all rows; tira and purplle added"
+  ],
+  [
+   "C3 dates to ISO",
+   775,
+   775,
+   "original text kept in run_date_raw"
+  ],
+  [
+   "C4 model, plan, login labels",
+   775,
+   775,
+   "original text kept; coded NOT RECORDED values are not guessed"
+  ],
+  [
+   "C6 text and citation features",
+   775,
+   775,
+   "words, chars, urls, domains, retailers named, first position"
+  ],
+  [
+   "C7 duplicates flagged",
+   775,
+   775,
+   "same text and repeated run key are flags, nothing dropped"
+  ],
+  [
+   "C11 model-use rule",
+   775,
+   775,
+   "use_in_model = panel question and question does not name a brand; use_strict also drops repeats and non-answers"
+  ]
+ ],
+ "match": {
+  "low": 23,
+  "low_ids": [
+   "G05",
+   "G06",
+   "G14",
+   "G15",
+   "G16",
+   "G18",
+   "G23",
+   "T190",
+   "T210",
+   "T166",
+   "T169",
+   "T175",
+   "T298",
+   "T301",
+   "T308",
+   "T360",
+   "T341",
+   "T361",
+   "T334",
+   "T338",
+   "T345",
+   "T362",
+   "T339"
+  ],
+  "rows_with_score": 140
+ },
+ "missing": {
+  "answer_empty": 0,
+  "citation_cell_empty": 558,
+  "citations_empty": 558,
+  "logged_in_unknown": 431,
+  "model_label_only": 307,
+  "model_stated": 125,
+  "model_version_not_recorded": 343,
+  "plan_tier_empty_cell": 149,
+  "plan_unknown": 372,
+  "run_date_none": 223
+ },
+ "model_set": {
+  "by_collector": {
+   "Agnik": 141,
+   "Saba": 448,
+   "Saurav": 117
+  },
+  "by_engine": {
+   "chatgpt": 256,
+   "claude": 103,
+   "gemini": 138,
+   "google_ai_mode": 168,
+   "perplexity": 41
+  },
+  "by_language": {
+   "en": 510,
+   "hinglish": 196
+  },
+  "by_status": {
+   "api_run": 36,
+   "contaminated": 617,
+   "valid": 53
+  },
+  "nykaa": 300,
+  "purplle": 33,
+  "rows": 706,
+  "sephora": 110,
+  "tira": 100
+ },
+ "outliers": {
+  "by_engine": {
+   "chatgpt": {
+    "high": 2,
+    "low": 0
+   },
+   "claude": {
+    "high": 2,
+    "low": 0
+   },
+   "gemini": {
+    "high": 4,
+    "low": 0
+   },
+   "google_ai_mode": {
+    "high": 5,
+    "low": 0
+   },
+   "perplexity": {
+    "high": 4,
+    "low": 0
+   }
+  },
+  "fences": {
+   "chatgpt": [
+    -198.8,
+    681.2
+   ],
+   "claude": [
+    -87.8,
+    274.2
+   ],
+   "gemini": [
+    -70.1,
+    308.9
+   ],
+   "google_ai_mode": [
+    18.8,
+    276.8
+   ],
+   "perplexity": [
+    9.8,
+    263.8
+   ]
+  },
+  "max_words": 1690,
+  "median_words_by_engine": {
+   "chatgpt": 245.0,
+   "claude": 110.0,
+   "gemini": 106.5,
+   "google_ai_mode": 147.0,
+   "perplexity": 121.0
+  },
+  "min_words": 8,
+  "suspect_rows": [
+   "T244"
+  ]
+ },
+ "panel": {
+  "by_engine": {
+   "chatgpt": 268,
+   "claude": 109,
+   "gemini": 146,
+   "google_ai_mode": 179,
+   "perplexity": 43
+  },
+  "by_language": {
+   "en": 539,
+   "hinglish": 206
+  },
+  "questions_covered": 40,
+  "rows": 745
+ },
+ "pii_scan": {
+  "emails": 0,
+  "emails_in_other_text_cols": 0,
+  "indian_mobile": 0
+ },
+ "questions": {
+  "n_off_panel": 30,
+  "n_panel": 40,
+  "panel_status": {
+   "DRAFT - team review required": 40
+  }
+ },
+ "rows": 775,
+ "rows_by": {
+  "category": {
+   "acne_skincare": 114,
+   "concealer": 2,
+   "foundation": 121,
+   "fragrance": 111,
+   "haircare": 111,
+   "lipstick": 110,
+   "moisturiser": 2,
+   "retailer": 74,
+   "serum": 5,
+   "skincare": 8,
+   "sunscreen": 117
+  },
+  "collection_method": {
+   "api": 40,
+   "batched_chat": 678,
+   "single_chat": 57
+  },
+  "collector": {
+   "Agnik": 148,
+   "Saba": 474,
+   "Saurav": 153
+  },
+  "engine": {
+   "chatgpt": 268,
+   "claude": 139,
+   "gemini": 146,
+   "google_ai_mode": 179,
+   "perplexity": 43
+  },
+  "language": {
+   "en": 569,
+   "hinglish": 206
+  },
+  "logged_in": {
+   "no": 10,
+   "unknown": 431,
+   "yes": 334
+  },
+  "model_status": {
+   "label_only": 307,
+   "not_recorded": 343,
+   "stated": 125
+  },
+  "plan_group": {
+   "free": 158,
+   "paid": 245,
+   "unknown": 372
+  },
+  "question_type": {
+   "budget": 226,
+   "compare": 39,
+   "need": 224,
+   "off_panel": 30,
+   "shortlist": 221,
+   "where_to_buy": 35
+  },
+  "response_status": {
+   "api_run": 40,
+   "contaminated": 678,
+   "valid": 57
+  },
+  "run_date_precision": {
+   "day": 102,
+   "day_collector_stated": 314,
+   "exact_time": 40,
+   "none": 223,
+   "time_or_window": 96
+  },
+  "use_in_model": {
+   "no": 69,
+   "yes": 706
+  },
+  "words_outlier": {
+   "high": 17,
+   "no": 758
+  }
+ },
+ "sha256": {
+  "clean": "dbf48d86f759665e37560bb7db0d45a02e89685d77bb2514679991ee1a3a3f23",
+  "panel": "401ad4a2101803dd18b10d116146867471d82ee697808c1827248d9c3d3dacc9",
+  "raw": "9ce56f724534d51804d3afd0c26a2e3890b44371b5ebe49c047120ef0771adce"
+ },
+ "use": {
+  "names_brand": 39,
+  "off_panel": 30,
+  "same_text_inside_model_set": 66,
+  "use_in_model": 706,
+  "use_strict": 640
+ },
+ "version": "data-v1.0"
+}
