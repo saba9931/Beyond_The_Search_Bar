@@ -20,3 +20,6 @@ Run it from this folder. It reads the data from `../d2_data_audit/data/processed
 ## Notes
 - The model is trained when the app starts, on the 671 product-question answers used in D4 (inputs: app, language, question type, category; C = 1; seed 42).
 - It is a triage score. On unseen questions (D4 test) it scored PR-AUC 0.393 against 0.100 for guessing.
+
+## Web version (no installation)
+`web/index.html` is the same prototype as one self-contained web page. It holds the rates and the model weights from data-v1.0 inside the page, so it opens in any browser (or on any static host) with no Python. The Streamlit app (`app.py`) is the version that trains the model itself.

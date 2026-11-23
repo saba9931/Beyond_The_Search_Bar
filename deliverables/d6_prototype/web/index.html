@@ -1,0 +1,198 @@
+<title>Beyond the Search Bar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one calm column. Stat row, three tabs, grouped bars and a scoring box. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#14181f; --muted:#5b6472; --line:#e1e5ea;
+  --sephora:#1f3fa8; --nykaa:#d1306f; --tira:#b9770e;
+  --good:#1a7f4b; --warn:#a15c00; --bad:#b42318; --accent:var(--sephora); --chip:#eef1f6;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1319; --surface:#171c24; --fg:#e8ecf2; --muted:#9aa5b5; --line:#262e3a;
+  --sephora:#8fb0ff; --nykaa:#ff7fae; --tira:#f2b84b; --good:#4cc38a; --warn:#f0a93c; --bad:#ff7b6e; --chip:#212936; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1319; --surface:#171c24; --fg:#e8ecf2; --muted:#9aa5b5; --line:#262e3a;
+  --sephora:#8fb0ff; --nykaa:#ff7fae; --tira:#f2b84b; --good:#4cc38a; --warn:#f0a93c; --bad:#ff7b6e; --chip:#212936; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);margin:0;
+  padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{font:600 30px/1.15 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 19px/1.25 var(--display);margin:0 0 4px;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--muted);max-width:68ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.stat{padding:14px 18px;min-width:0;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:600 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{font:500 14px var(--body);background:none;border:0;color:var(--muted);padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.panel{display:flex;flex-direction:column;gap:22px;min-width:0}
+.panel[hidden]{display:none}
+.wrap>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:6px 0 12px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center}
+.row .lab{font-size:14px}
+.row .lab small{display:block;color:var(--muted);font-size:12px}
+.bars{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bar{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center}
+.track{height:9px;background:var(--chip);border-radius:5px;overflow:hidden}
+.fill{height:100%;border-radius:5px}
+.val{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:12.5px}
+td.n,th.n{text-align:right}
+.picker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+select{font:15px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0;width:100%}
+.result{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.big{font:600 52px/1 var(--display);font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:14px;background:var(--chip);border-radius:7px}
+.gauge .f{height:100%;border-radius:7px;background:var(--accent)}
+.gauge .m{position:absolute;top:-5px;width:2px;height:24px;background:var(--fg)}
+.gl{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--chip)}
+.High{color:var(--good)}.Medium{color:var(--warn)}.Low{color:var(--bad)}
+.note{color:var(--muted);font-size:13.5px;max-width:78ch}
+ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .picker{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr;gap:4px}
+  .result{grid-template-columns:1fr;gap:12px}
+  h1{font-size:25px}
+}
+@media (prefers-reduced-motion:no-preference){.fill,.gauge .f{transition:width .35s ease}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+
+<div class="wrap">
+  <header>
+    <h1>Beyond the Search Bar</h1>
+    <p class="sub">How often do AI shopping answers name Sephora India, Nykaa and Tira when shoppers ask about beauty and skincare in India? Team O prototype, built on data-v1.0.</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <nav role="tablist" aria-label="Prototype sections">
+    <button role="tab" id="t-dashboard" aria-selected="true" aria-controls="p-dashboard">1. Visibility dashboard</button>
+    <button role="tab" id="t-score" aria-selected="false" aria-controls="p-score">2. Score a question</button>
+    <button role="tab" id="t-fix" aria-selected="false" aria-controls="p-fix">3. What to fix first</button>
+  </nav>
+
+  <section class="panel" id="p-dashboard" role="tabpanel" aria-labelledby="t-dashboard">
+    <div class="card"><h2>Who gets named, by AI app</h2><div class="legend" data-legend></div><div class="rows" id="r-app"></div></div>
+    <div class="card"><h2>Who gets named, by product category</h2><div class="legend" data-legend></div><div class="rows" id="r-cat"></div></div>
+    <div class="card"><h2>Sephora vs Nykaa by question type</h2>
+      <div class="tablewrap"><table><thead><tr><th>Question type</th><th class="n">Answers</th><th class="n">Sephora %</th><th class="n">Nykaa %</th></tr></thead><tbody id="tb-q"></tbody></table></div></div>
+    <p class="note">Share of answers that name each retailer. Source: data-v1.0, the 706 answers in the D3 analysis set. Small groups give wide uncertainty; the D3 notebook has the confidence intervals.</p>
+  </section>
+
+  <section class="panel" id="p-score" role="tabpanel" aria-labelledby="t-score" hidden>
+    <div class="card">
+      <h2>How likely is Sephora to be named?</h2>
+      <p class="note" style="margin-bottom:14px">Pick a question set-up. The model from D4 (logistic regression) returns the chance that the AI answer names Sephora India. It uses only what is known before the answer: app, language, question type and category.</p>
+      <div class="picker">
+        <label for="s-app">AI app<select id="s-app"></select></label>
+        <label for="s-lang">Language<select id="s-lang"></select></label>
+        <label for="s-q">Question type<select id="s-q"></select></label>
+        <label for="s-cat">Category<select id="s-cat"></select></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="result">
+        <div><div class="big" id="p-val">0%</div><div class="note">chance Sephora is named</div></div>
+        <div>
+          <div style="margin-bottom:12px"><span class="chip" id="p-rate">Low</span> <span class="note" id="p-delta"></span></div>
+          <div class="gauge" aria-hidden="true"><div class="f" id="g-f"></div><div class="m" id="g-m"></div></div>
+          <div class="gl"><span>0%</span><span id="g-base"></span><span>50%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><h2>Same set-up across every category</h2><p class="note" style="margin-bottom:12px">App, language and question type stay as chosen above.</p><div class="rows" id="r-grid"></div></div>
+    <p class="note">Rating: High is 25% or more, Medium is 12% to 25%, Low is below 12%. Treat the score as a way to rank where to look first. On questions the model had never seen (D4 test) it scored PR-AUC 0.393 against 0.100 for guessing, so it ranks better than chance, but single questions vary a lot (D5).</p>
+  </section>
+
+  <section class="panel" id="p-fix" role="tabpanel" aria-labelledby="t-fix" hidden>
+    <div class="card">
+      <h2>Where Sephora loses most ground to Nykaa</h2>
+      <p class="note" style="margin-bottom:12px">Each row is an app and category with at least 10 answers. Gap is the Nykaa named % minus the Sephora named %, largest first.</p>
+      <div class="tablewrap"><table><thead><tr><th>Category</th><th>AI app</th><th class="n">Answers</th><th class="n">Sephora %</th><th class="n">Nykaa %</th><th class="n">Gap (points)</th></tr></thead><tbody id="tb-cells"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Who should act, and what to do first</h2>
+      <p><b>Who:</b> Sephora India's digital marketing, product-content and e-commerce SEO team.</p>
+      <ol>
+        <li>Start with the top rows above. Improve product pages, product feeds and reviews for those categories, and check how those apps describe Sephora.</li>
+        <li>Focus on product questions (need, budget, shortlist). Sephora is named in almost every "where to buy" answer, but in only about one in ten product answers.</li>
+        <li>Re-run the same fixed question set after each change and compare, with several runs per question, because cited websites change between repeats.</li>
+      </ol>
+    </div>
+    <p class="note">Some cells hold only 10 to about 25 answers. Use this list to choose where to look first, not as proof.</p>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const D = {"n":706,"s":15.6,"k":42.5,"t":14.2,"app":[{"key":"chatgpt","n":256,"s":21.9,"k":48.4,"t":20.3},{"key":"claude","n":103,"s":17.5,"k":41.7,"t":9.7},{"key":"gemini","n":138,"s":10.9,"k":24.6,"t":8.0},{"key":"google_ai_mode","n":168,"s":11.3,"k":47.0,"t":16.1},{"key":"perplexity","n":41,"s":4.9,"k":48.8,"t":0.0}],"cat":[{"key":"acne_skincare","n":114,"s":0.9,"k":26.3,"t":7.0},{"key":"foundation","n":115,"s":26.1,"k":40.9,"t":18.3},{"key":"fragrance","n":111,"s":18.9,"k":36.0,"t":11.7},{"key":"haircare","n":111,"s":8.1,"k":54.1,"t":13.5},{"key":"lipstick","n":110,"s":12.7,"k":51.8,"t":9.1},{"key":"sunscreen","n":110,"s":1.8,"k":28.2,"t":1.8}],"qt":[{"key":"budget","n":226,"s":3.5,"k":41.2,"t":10.6},{"key":"need","n":224,"s":8.5,"k":29.5,"t":3.6},{"key":"shortlist","n":221,"s":22.6,"k":48.0,"t":16.7},{"key":"where_to_buy","n":35,"s":94.3,"k":100.0,"t":88.6}],"cells":[{"cat":"haircare","app":"chatgpt","n":40,"s":10.0,"k":80.0,"gap":70.0},{"cat":"fragrance","app":"google_ai_mode","n":26,"s":0.0,"k":53.8,"gap":53.8},{"cat":"sunscreen","app":"google_ai_mode","n":26,"s":0.0,"k":46.2,"gap":46.2},{"cat":"lipstick","app":"google_ai_mode","n":29,"s":20.7,"k":62.1,"gap":41.4},{"cat":"haircare","app":"claude","n":15,"s":20.0,"k":60.0,"gap":40.0},{"cat":"haircare","app":"google_ai_mode","n":26,"s":0.0,"k":38.5,"gap":38.5},{"cat":"lipstick","app":"gemini","n":24,"s":0.0,"k":37.5,"gap":37.5},{"cat":"lipstick","app":"chatgpt","n":35,"s":14.3,"k":51.4,"gap":37.1},{"cat":"sunscreen","app":"claude","n":15,"s":0.0,"k":33.3,"gap":33.3},{"cat":"acne_skincare","app":"google_ai_mode","n":27,"s":0.0,"k":29.6,"gap":29.6}],"W":{"engine_chatgpt":0.759773,"engine_claude":0.414581,"engine_gemini":-0.234377,"engine_google_ai_mode":-0.191133,"engine_perplexity":-0.749672,"language_en":-0.118438,"language_hinglish":0.11761,"question_type_budget":-0.970984,"question_type_need":-0.146188,"question_type_shortlist":1.116344,"category_acne_skincare":-1.530093,"category_foundation":1.381784,"category_fragrance":0.925896,"category_haircare":-0.031266,"category_lipstick":0.43962,"category_sunscreen":-1.186769},"B":-2.88248,"base":0.1148,"ntrain":671,"rows":775,"sha":"dbf48d86f759"};
+const APP={chatgpt:"ChatGPT",claude:"Claude",gemini:"Gemini",google_ai_mode:"Google AI Mode",perplexity:"Perplexity"};
+const LANG={en:"English",hinglish:"Hinglish"};
+const QT={need:"Need (what suits me?)",budget:"Budget (best under a price)",shortlist:"Shortlist (top picks)",where_to_buy:"Where to buy (retailer question)"};
+const CAT={acne_skincare:"Acne skincare",foundation:"Foundation",fragrance:"Fragrance",haircare:"Haircare",lipstick:"Lipstick",sunscreen:"Sunscreen"};
+const $=id=>document.getElementById(id);
+const BRAND=[["s","Sephora","--sephora"],["k","Nykaa","--nykaa"],["t","Tira","--tira"]];
+
+// stat row
+$("stats").innerHTML=[["Answers analysed",D.n,null],["Sephora named",D.s+"%","--sephora"],["Nykaa named",D.k+"%","--nykaa"],["Tira named",D.t+"%","--tira"]]
+  .map(([l,v,c])=>`<div class="stat"><b>${v}</b><span>${c?`<i class="dot" style="background:var(${c})"></i>`:""}${l}</span></div>`).join("");
+document.querySelectorAll("[data-legend]").forEach(el=>el.innerHTML=BRAND.map(([,n,c])=>`<span><i class="dot" style="background:var(${c})"></i>${n}</span>`).join(""));
+
+// grouped bars: one scale per chart, from 0 to the largest value shown
+function groups(el,rows,names){
+  const max=Math.max(10,...rows.flatMap(r=>BRAND.map(([k])=>r[k])))*1.08;
+  el.innerHTML=rows.map(r=>`<div class="row"><div class="lab">${names[r.key]||r.key}<small>${r.n} answers</small></div><div class="bars">${
+    BRAND.map(([k,n,c])=>`<div class="bar" title="${n}: ${r[k]}%"><div class="track"><div class="fill" style="width:${r[k]/max*100}%;background:var(${c})"></div></div><div class="val">${r[k].toFixed(1)}%</div></div>`).join("")}</div></div>`).join("");
+}
+groups($("r-app"),D.app,APP); groups($("r-cat"),D.cat,CAT);
+$("tb-q").innerHTML=D.qt.map(r=>`<tr><td>${QT[r.key]}</td><td class="n">${r.n}</td><td class="n">${r.s.toFixed(1)}</td><td class="n">${r.k.toFixed(1)}</td></tr>`).join("");
+$("tb-cells").innerHTML=D.cells.map(r=>`<tr><td>${CAT[r.cat]}</td><td>${APP[r.app]}</td><td class="n">${r.n}</td><td class="n">${r.s.toFixed(1)}</td><td class="n">${r.k.toFixed(1)}</td><td class="n"><b>${r.gap.toFixed(1)}</b></td></tr>`).join("");
+
+// scoring: same maths as the trained logistic regression (intercept plus one weight per chosen value)
+const prob=(a,l,q,c)=>1/(1+Math.exp(-(D.B+D.W["engine_"+a]+D.W["language_"+l]+D.W["question_type_"+q]+D.W["category_"+c])));
+const fill=(id,o)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+fill("s-app",APP);fill("s-lang",LANG);fill("s-q",{need:QT.need,budget:QT.budget,shortlist:QT.shortlist});fill("s-cat",CAT);
+$("s-cat").value="foundation";
+function update(){
+  const a=$("s-app").value,l=$("s-lang").value,q=$("s-q").value,c=$("s-cat").value;
+  const p=prob(a,l,q,c)*100, b=D.base*100;
+  $("p-val").textContent=p.toFixed(1)+"%";
+  const r=p>=25?"High":p>=12?"Medium":"Low"; const chip=$("p-rate"); chip.textContent=r; chip.className="chip "+r;
+  $("p-delta").textContent=`${p-b>=0?"+":""}${(p-b).toFixed(1)} points against the average of ${b.toFixed(1)}%`;
+  $("g-f").style.width=Math.min(p,50)/50*100+"%"; $("g-m").style.left=b/50*100+"%"; $("g-base").textContent="average "+b.toFixed(1)+"%";
+  const rows=Object.keys(CAT).map(k=>({k,v:prob(a,l,q,k)*100}));
+  const mx=Math.max(10,...rows.map(x=>x.v))*1.08;
+  $("r-grid").innerHTML=rows.map(x=>`<div class="row"><div class="lab">${CAT[x.k]}</div><div class="bar"><div class="track"><div class="fill" style="width:${x.v/mx*100}%;background:var(--sephora);${x.k===c?"":"opacity:.55"}"></div></div><div class="val">${x.v.toFixed(1)}%</div></div></div>`).join("");
+}
+["s-app","s-lang","s-q","s-cat"].forEach(id=>$(id).addEventListener("change",update)); update();
+
+// tabs, routed by the page hash
+const TABS=["dashboard","score","fix"];
+function show(name){ if(!TABS.includes(name)) name="dashboard";
+  TABS.forEach(t=>{ $("p-"+t).hidden=t!==name; $("t-"+t).setAttribute("aria-selected",t===name); }); }
+TABS.forEach(t=>$("t-"+t).addEventListener("click",()=>{ location.hash=t; show(t); }));
+addEventListener("hashchange",()=>show(location.hash.slice(1))); show(location.hash.slice(1));
+
+$("foot").textContent=`Data version data-v1.0 (file checksum ${D.sha}...) | ${D.rows} rows collected, ${D.n} analysed | model trained on ${D.ntrain} product-question answers, seed 42 | Team O, ANCP, XIME Bangalore`;
+</script>
