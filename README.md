@@ -9,11 +9,11 @@ Team: Saba Gul (BA05051), Saurav Kumar (BA05053), Agnik Majumder (BA05006).
 
 | Folder | What is inside |
 |---|---|
-| `deliverables/` | The five submissions, one folder each (below) |
+| `deliverables/` | The submissions and the prototype, one folder each (below) |
 | `docs/` | Supporting documents: data dictionary, hypotheses, business problem, literature review, how to reproduce, traceability and reuse, and the data plan |
 | `logs/` | AI-use log, decision log, meeting log |
 
-## The five deliverables (in order)
+## The deliverables (in order)
 
 | Folder | Deliverable | Open this first |
 |---|---|---|
@@ -22,6 +22,7 @@ Team: Saba Gul (BA05051), Saurav Kumar (BA05053), Agnik Majumder (BA05006).
 | `deliverables/d3_eda/` | D3 EDA notebook and insight summary | `ANCP_TO_D3_summary.pdf`, then `ANCP_TO_D3_eda.ipynb` |
 | `deliverables/d4_modelling/` | D4 Modelling checkpoint (51 logged runs) | `ANCP_TO_D4_v1.pdf`, then `ANCP_TO_D4_modelling.ipynb` |
 | `deliverables/d5_evaluation/` | D5 Evaluation memo | `ANCP_TO_D5_v1.pdf`, then `ANCP_TO_D5_evaluation.ipynb` |
+| `deliverables/d6_prototype/` | D6 Prototype (Streamlit app) | `README.md`, then `app.py` |
 
 Each folder has its own `README.md` listing its files.
 
