@@ -1,0 +1,7 @@
+{"time": "2026-11-23T17:52:42+00:00", "run_id": "RUN-20261123-175242", "stage": "MEASURE", "message": "706 answers analysed from 775. Sephora named 15.6% (95% range 13.1 to 18.4), Nykaa 42.5%."}
+{"time": "2026-11-23T17:52:42+00:00", "run_id": "RUN-20261123-175242", "stage": "DIAGNOSE", "message": "24 app-and-category cells with at least 10 answers. 13 have a gap whose range stays above zero."}
+{"time": "2026-11-23T17:52:42+00:00", "run_id": "RUN-20261123-175242", "stage": "RECOMMEND", "message": "5 recommendations ranked by gap. Reliable ones: 5."}
+{"time": "2026-11-23T17:52:42+00:00", "run_id": "RUN-20261123-175242", "stage": "DRAFT", "message": "10 content drafts written for 5 recommendations (template-based; a person must edit)."}
+{"time": "2026-11-23T17:52:42+00:00", "run_id": "RUN-20261123-175242", "stage": "APPROVAL", "message": "Human approved ['R1', 'R2', 'R3', 'R4', 'R5']. Note: auto-approved for demo run."}
+{"time": "2026-11-23T17:52:42+00:00", "run_id": "RUN-20261123-175242", "stage": "PLAN", "message": "Baseline frozen for 5 approved fixes. Publishing is done by the brand, not by the agent."}
+{"time": "2026-11-23T17:52:42+00:00", "run_id": "RUN-20261123-175242", "stage": "RE-TEST", "message": "DRIFT CHECK: runs up to 2026-11-18 against later runs (no new collection yet; this is not an uplift measure). 6 comparisons."}

@@ -22,7 +22,7 @@ Team: Saba Gul (BA05051), Saurav Kumar (BA05053), Agnik Majumder (BA05006).
 | `deliverables/d3_eda/` | D3 EDA notebook and insight summary | `ANCP_TO_D3_summary.pdf`, then `ANCP_TO_D3_eda.ipynb` |
 | `deliverables/d4_modelling/` | D4 Modelling checkpoint (51 logged runs) | `ANCP_TO_D4_v1.pdf`, then `ANCP_TO_D4_modelling.ipynb` |
 | `deliverables/d5_evaluation/` | D5 Evaluation memo | `ANCP_TO_D5_v1.pdf`, then `ANCP_TO_D5_evaluation.ipynb` |
-| `deliverables/d6_prototype/` | D6 Prototype (Streamlit app) | `README.md`, then `app.py` |
+| `deliverables/d6_prototype/` | D6 Prototype: Streamlit app + working agent | `agent/README.md`, `app.py` |
 
 Each folder has its own `README.md` listing its files.
 

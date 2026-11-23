@@ -1,0 +1,818 @@
+{
+ "run_id": "RUN-20261123-175242",
+ "data_sha": "dbf48d86f759665e37560bb7db0d45a02e89685d77bb2514679991ee1a3a3f23",
+ "data_ok": true,
+ "n_rows": 775,
+ "n_analysed": 706,
+ "model_coverage": {
+  "not_recorded": 343,
+  "label_only": 307,
+  "stated": 125
+ },
+ "measure": {
+  "overall": {
+   "n": 706,
+   "sephora": 15.6,
+   "nykaa": 42.5,
+   "tira": 14.2
+  },
+  "by_app": {
+   "ChatGPT": {
+    "n": 256,
+    "sephora": 21.9,
+    "nykaa": 48.4,
+    "tira": 20.3
+   },
+   "Claude": {
+    "n": 103,
+    "sephora": 17.5,
+    "nykaa": 41.7,
+    "tira": 9.7
+   },
+   "Gemini": {
+    "n": 138,
+    "sephora": 10.9,
+    "nykaa": 24.6,
+    "tira": 8.0
+   },
+   "Google AI Mode": {
+    "n": 168,
+    "sephora": 11.3,
+    "nykaa": 47.0,
+    "tira": 16.1
+   },
+   "Perplexity": {
+    "n": 41,
+    "sephora": 4.9,
+    "nykaa": 48.8,
+    "tira": 0.0
+   }
+  },
+  "by_category": {
+   "Acne skincare": {
+    "n": 114,
+    "sephora": 0.9,
+    "nykaa": 26.3,
+    "tira": 7.0
+   },
+   "Foundation": {
+    "n": 115,
+    "sephora": 26.1,
+    "nykaa": 40.9,
+    "tira": 18.3
+   },
+   "Fragrance": {
+    "n": 111,
+    "sephora": 18.9,
+    "nykaa": 36.0,
+    "tira": 11.7
+   },
+   "Haircare": {
+    "n": 111,
+    "sephora": 8.1,
+    "nykaa": 54.1,
+    "tira": 13.5
+   },
+   "Lipstick": {
+    "n": 110,
+    "sephora": 12.7,
+    "nykaa": 51.8,
+    "tira": 9.1
+   },
+   "Sunscreen": {
+    "n": 110,
+    "sephora": 1.8,
+    "nykaa": 28.2,
+    "tira": 1.8
+   }
+  },
+  "by_question_type": {
+   "budget": {
+    "n": 226,
+    "sephora": 3.5,
+    "nykaa": 41.2,
+    "tira": 10.6
+   },
+   "need": {
+    "n": 224,
+    "sephora": 8.5,
+    "nykaa": 29.5,
+    "tira": 3.6
+   },
+   "shortlist": {
+    "n": 221,
+    "sephora": 22.6,
+    "nykaa": 48.0,
+    "tira": 16.7
+   },
+   "where_to_buy": {
+    "n": 35,
+    "sephora": 94.3,
+    "nykaa": 100.0,
+    "tira": 88.6
+   }
+  },
+  "sephora_ci95": [
+   13.1,
+   18.4
+  ]
+ },
+ "diagnosis": [
+  {
+   "cell_id": "haircare|chatgpt",
+   "category": "Haircare",
+   "app": "ChatGPT",
+   "answers": 40,
+   "questions": 3,
+   "sephora_pct": 10.0,
+   "nykaa_pct": 80.0,
+   "gap_pts": 70.0,
+   "gap_lo": 60.0,
+   "gap_hi": 91.7,
+   "reliable": true,
+   "model_expected_pct": 13.2
+  },
+  {
+   "cell_id": "fragrance|google_ai_mode",
+   "category": "Fragrance",
+   "app": "Google AI Mode",
+   "answers": 26,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 53.8,
+   "gap_pts": 53.8,
+   "gap_lo": 33.3,
+   "gap_hi": 66.7,
+   "reliable": true,
+   "model_expected_pct": 13.3
+  },
+  {
+   "cell_id": "sunscreen|google_ai_mode",
+   "category": "Sunscreen",
+   "app": "Google AI Mode",
+   "answers": 26,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 46.2,
+   "gap_pts": 46.2,
+   "gap_lo": 33.3,
+   "gap_hi": 55.6,
+   "reliable": true,
+   "model_expected_pct": 2.0
+  },
+  {
+   "cell_id": "lipstick|google_ai_mode",
+   "category": "Lipstick",
+   "app": "Google AI Mode",
+   "answers": 29,
+   "questions": 3,
+   "sephora_pct": 20.7,
+   "nykaa_pct": 62.1,
+   "gap_pts": 41.4,
+   "gap_lo": 30.0,
+   "gap_hi": 66.7,
+   "reliable": true,
+   "model_expected_pct": 8.9
+  },
+  {
+   "cell_id": "haircare|claude",
+   "category": "Haircare",
+   "app": "Claude",
+   "answers": 15,
+   "questions": 3,
+   "sephora_pct": 20.0,
+   "nykaa_pct": 60.0,
+   "gap_pts": 40.0,
+   "gap_lo": 20.0,
+   "gap_hi": 60.0,
+   "reliable": true,
+   "model_expected_pct": 9.9
+  },
+  {
+   "cell_id": "haircare|google_ai_mode",
+   "category": "Haircare",
+   "app": "Google AI Mode",
+   "answers": 26,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 38.5,
+   "gap_pts": 38.5,
+   "gap_lo": 25.0,
+   "gap_hi": 44.4,
+   "reliable": true,
+   "model_expected_pct": 5.8
+  },
+  {
+   "cell_id": "lipstick|gemini",
+   "category": "Lipstick",
+   "app": "Gemini",
+   "answers": 24,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 37.5,
+   "gap_pts": 37.5,
+   "gap_lo": 12.5,
+   "gap_hi": 55.6,
+   "reliable": true,
+   "model_expected_pct": 8.5
+  },
+  {
+   "cell_id": "lipstick|chatgpt",
+   "category": "Lipstick",
+   "app": "ChatGPT",
+   "answers": 35,
+   "questions": 3,
+   "sephora_pct": 14.3,
+   "nykaa_pct": 51.4,
+   "gap_pts": 37.1,
+   "gap_lo": 8.3,
+   "gap_hi": 81.8,
+   "reliable": true,
+   "model_expected_pct": 18.9
+  },
+  {
+   "cell_id": "sunscreen|claude",
+   "category": "Sunscreen",
+   "app": "Claude",
+   "answers": 15,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 33.3,
+   "gap_pts": 33.3,
+   "gap_lo": 20.0,
+   "gap_hi": 50.0,
+   "reliable": true,
+   "model_expected_pct": 3.5
+  },
+  {
+   "cell_id": "acne_skincare|google_ai_mode",
+   "category": "Acne skincare",
+   "app": "Google AI Mode",
+   "answers": 27,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 29.6,
+   "gap_pts": 29.6,
+   "gap_lo": 0.0,
+   "gap_hi": 50.0,
+   "reliable": false,
+   "model_expected_pct": 1.4
+  },
+  {
+   "cell_id": "acne_skincare|chatgpt",
+   "category": "Acne skincare",
+   "app": "ChatGPT",
+   "answers": 41,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 29.3,
+   "gap_pts": 29.3,
+   "gap_lo": 12.5,
+   "gap_hi": 41.7,
+   "reliable": true,
+   "model_expected_pct": 3.5
+  },
+  {
+   "cell_id": "lipstick|claude",
+   "category": "Lipstick",
+   "app": "Claude",
+   "answers": 15,
+   "questions": 3,
+   "sephora_pct": 20.0,
+   "nykaa_pct": 46.7,
+   "gap_pts": 26.7,
+   "gap_lo": 0.0,
+   "gap_hi": 50.0,
+   "reliable": false,
+   "model_expected_pct": 14.6
+  },
+  {
+   "cell_id": "acne_skincare|gemini",
+   "category": "Acne skincare",
+   "app": "Gemini",
+   "answers": 20,
+   "questions": 3,
+   "sephora_pct": 5.0,
+   "nykaa_pct": 25.0,
+   "gap_pts": 20.0,
+   "gap_lo": 12.5,
+   "gap_hi": 33.3,
+   "reliable": true,
+   "model_expected_pct": 1.4
+  },
+  {
+   "cell_id": "foundation|claude",
+   "category": "Foundation",
+   "app": "Claude",
+   "answers": 16,
+   "questions": 3,
+   "sephora_pct": 37.5,
+   "nykaa_pct": 56.2,
+   "gap_pts": 18.8,
+   "gap_lo": 16.7,
+   "gap_hi": 20.0,
+   "reliable": true,
+   "model_expected_pct": 28.3
+  },
+  {
+   "cell_id": "acne_skincare|claude",
+   "category": "Acne skincare",
+   "app": "Claude",
+   "answers": 18,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 16.7,
+   "gap_pts": 16.7,
+   "gap_lo": 0.0,
+   "gap_hi": 33.3,
+   "reliable": false,
+   "model_expected_pct": 2.5
+  },
+  {
+   "cell_id": "fragrance|claude",
+   "category": "Fragrance",
+   "app": "Claude",
+   "answers": 18,
+   "questions": 3,
+   "sephora_pct": 5.6,
+   "nykaa_pct": 22.2,
+   "gap_pts": 16.7,
+   "gap_lo": 0.0,
+   "gap_hi": 40.0,
+   "reliable": false,
+   "model_expected_pct": 20.9
+  },
+  {
+   "cell_id": "sunscreen|chatgpt",
+   "category": "Sunscreen",
+   "app": "ChatGPT",
+   "answers": 42,
+   "questions": 3,
+   "sephora_pct": 4.8,
+   "nykaa_pct": 21.4,
+   "gap_pts": 16.7,
+   "gap_lo": 0.0,
+   "gap_hi": 41.7,
+   "reliable": false,
+   "model_expected_pct": 4.8
+  },
+  {
+   "cell_id": "sunscreen|gemini",
+   "category": "Sunscreen",
+   "app": "Gemini",
+   "answers": 20,
+   "questions": 3,
+   "sephora_pct": 0.0,
+   "nykaa_pct": 15.0,
+   "gap_pts": 15.0,
+   "gap_lo": 11.1,
+   "gap_hi": 20.0,
+   "reliable": true,
+   "model_expected_pct": 1.9
+  },
+  {
+   "cell_id": "foundation|chatgpt",
+   "category": "Foundation",
+   "app": "ChatGPT",
+   "answers": 44,
+   "questions": 3,
+   "sephora_pct": 29.5,
+   "nykaa_pct": 43.2,
+   "gap_pts": 13.6,
+   "gap_lo": -14.3,
+   "gap_hi": 64.3,
+   "reliable": false,
+   "model_expected_pct": 34.6
+  },
+  {
+   "cell_id": "haircare|gemini",
+   "category": "Haircare",
+   "app": "Gemini",
+   "answers": 23,
+   "questions": 3,
+   "sephora_pct": 8.7,
+   "nykaa_pct": 21.7,
+   "gap_pts": 13.0,
+   "gap_lo": 0.0,
+   "gap_hi": 22.2,
+   "reliable": false,
+   "model_expected_pct": 5.6
+  },
+  {
+   "cell_id": "foundation|google_ai_mode",
+   "category": "Foundation",
+   "app": "Google AI Mode",
+   "answers": 27,
+   "questions": 3,
+   "sephora_pct": 25.9,
+   "nykaa_pct": 37.0,
+   "gap_pts": 11.1,
+   "gap_lo": -22.2,
+   "gap_hi": 44.4,
+   "reliable": false,
+   "model_expected_pct": 18.8
+  },
+  {
+   "cell_id": "fragrance|chatgpt",
+   "category": "Fragrance",
+   "app": "ChatGPT",
+   "answers": 38,
+   "questions": 3,
+   "sephora_pct": 42.1,
+   "nykaa_pct": 47.4,
+   "gap_pts": 5.3,
+   "gap_lo": -35.7,
+   "gap_hi": 58.3,
+   "reliable": false,
+   "model_expected_pct": 26.4
+  },
+  {
+   "cell_id": "foundation|gemini",
+   "category": "Foundation",
+   "app": "Gemini",
+   "answers": 23,
+   "questions": 3,
+   "sephora_pct": 13.0,
+   "nykaa_pct": 17.4,
+   "gap_pts": 4.3,
+   "gap_lo": -14.3,
+   "gap_hi": 12.5,
+   "reliable": false,
+   "model_expected_pct": 18.2
+  },
+  {
+   "cell_id": "fragrance|gemini",
+   "category": "Fragrance",
+   "app": "Gemini",
+   "answers": 23,
+   "questions": 3,
+   "sephora_pct": 17.4,
+   "nykaa_pct": 13.0,
+   "gap_pts": -4.3,
+   "gap_lo": -28.6,
+   "gap_hi": 14.3,
+   "reliable": false,
+   "model_expected_pct": 12.8
+  }
+ ],
+ "recs": [
+  {
+   "rec_id": "R1",
+   "cell_id": "haircare|chatgpt",
+   "category": "Haircare",
+   "app": "ChatGPT",
+   "priority": 1,
+   "problem": "Named, but far behind",
+   "evidence": "Sephora 10.0% vs Nykaa 80.0% over 40 answers to 3 questions (gap 70.0 points; 95% range 60.0 to 91.7)",
+   "confidence": "Reliable (range above zero)",
+   "actions": [
+    "Strengthen reviews and comparison content for the top products",
+    "Compare Sephora's and Nykaa's pages for the same products as ChatGPT sees them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on ChatGPT and check that Sephora's named % in Haircare moves above 10.0%"
+  },
+  {
+   "rec_id": "R2",
+   "cell_id": "fragrance|google_ai_mode",
+   "category": "Fragrance",
+   "app": "Google AI Mode",
+   "priority": 2,
+   "problem": "Not named at all",
+   "evidence": "Sephora 0.0% vs Nykaa 53.8% over 26 answers to 3 questions (gap 53.8 points; 95% range 33.3 to 66.7)",
+   "confidence": "Reliable (range above zero)",
+   "actions": [
+    "Publish an answer-ready buying guide for this category (plain questions and direct answers)",
+    "Check product pages and product feed for the best-selling items here: title, ingredients, price, availability, reviews",
+    "Find which websites Google AI Mode cites for these questions and work out how Sephora appears on them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Google AI Mode and check that Sephora's named % in Fragrance moves above 0.0%"
+  },
+  {
+   "rec_id": "R3",
+   "cell_id": "sunscreen|google_ai_mode",
+   "category": "Sunscreen",
+   "app": "Google AI Mode",
+   "priority": 3,
+   "problem": "Not named at all",
+   "evidence": "Sephora 0.0% vs Nykaa 46.2% over 26 answers to 3 questions (gap 46.2 points; 95% range 33.3 to 55.6)",
+   "confidence": "Reliable (range above zero)",
+   "actions": [
+    "Publish an answer-ready buying guide for this category (plain questions and direct answers)",
+    "Check product pages and product feed for the best-selling items here: title, ingredients, price, availability, reviews",
+    "Find which websites Google AI Mode cites for these questions and work out how Sephora appears on them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Google AI Mode and check that Sephora's named % in Sunscreen moves above 0.0%"
+  },
+  {
+   "rec_id": "R4",
+   "cell_id": "lipstick|google_ai_mode",
+   "category": "Lipstick",
+   "app": "Google AI Mode",
+   "priority": 4,
+   "problem": "Named, but far behind",
+   "evidence": "Sephora 20.7% vs Nykaa 62.1% over 29 answers to 3 questions (gap 41.4 points; 95% range 30.0 to 66.7)",
+   "confidence": "Reliable (range above zero)",
+   "actions": [
+    "Strengthen reviews and comparison content for the top products",
+    "Compare Sephora's and Nykaa's pages for the same products as Google AI Mode sees them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Google AI Mode and check that Sephora's named % in Lipstick moves above 20.7%"
+  },
+  {
+   "rec_id": "R5",
+   "cell_id": "haircare|claude",
+   "category": "Haircare",
+   "app": "Claude",
+   "priority": 5,
+   "problem": "Named, but far behind",
+   "evidence": "Sephora 20.0% vs Nykaa 60.0% over 15 answers to 3 questions (gap 40.0 points; 95% range 20.0 to 60.0)",
+   "confidence": "Reliable (range above zero)",
+   "actions": [
+    "Strengthen reviews and comparison content for the top products",
+    "Compare Sephora's and Nykaa's pages for the same products as Claude sees them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Claude and check that Sephora's named % in Haircare moves above 20.0%"
+  }
+ ],
+ "drafts": [
+  {
+   "variant_id": "RUN-20261123-175242-R1-A",
+   "rec_id": "R1",
+   "kind": "Buying guide outline",
+   "status": "DRAFT - human edit needed",
+   "text": "Title: How to choose haircare in India (for shoppers who ask ChatGPT)\nSections: who it suits, what to look for, how to pick by budget, top picks at Sephora India with price and availability.\nAnswer these shopper questions directly, in the first two lines of each section:\n  - What products help with hair fall and frizz in humid weather? Suggest products available in India.\n  - Best sulphate-free shampoo and conditioner under 1200 rupees in India.\n  - Shortlist 5 hair masks for dry damaged hair that I can order online in India."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R1-B",
+   "rec_id": "R1",
+   "kind": "Product page FAQ block",
+   "status": "DRAFT - human edit needed",
+   "text": "For the top haircare products on Sephora India, add a short FAQ block: skin or hair type it suits, key ingredients, how it compares with similar products, delivery and return details.\nWrite each answer in one or two plain sentences so an AI app can quote it."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R2-A",
+   "rec_id": "R2",
+   "kind": "Buying guide outline",
+   "status": "DRAFT - human edit needed",
+   "text": "Title: How to choose fragrance in India (for shoppers who ask Google AI Mode)\nSections: who it suits, what to look for, how to pick by budget, top picks at Sephora India with price and availability.\nAnswer these shopper questions directly, in the first two lines of each section:\n  - Which perfume lasts all day in humid weather and is suitable for office?\n  - Best perfumes under 3000 rupees for women in India.\n  - Shortlist 5 niche or luxury fragrances that are officially sold in India."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R2-B",
+   "rec_id": "R2",
+   "kind": "Product page FAQ block",
+   "status": "DRAFT - human edit needed",
+   "text": "For the top fragrance products on Sephora India, add a short FAQ block: skin or hair type it suits, key ingredients, how it compares with similar products, delivery and return details.\nWrite each answer in one or two plain sentences so an AI app can quote it."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R3-A",
+   "rec_id": "R3",
+   "kind": "Buying guide outline",
+   "status": "DRAFT - human edit needed",
+   "text": "Title: How to choose sunscreen in India (for shoppers who ask Google AI Mode)\nSections: who it suits, what to look for, how to pick by budget, top picks at Sephora India with price and availability.\nAnswer these shopper questions directly, in the first two lines of each section:\n  - Which sunscreen is best for oily skin in Indian summers with no white cast?\n  - Suggest a good SPF 50 sunscreen under 800 rupees for daily use.\n  - Give me a shortlist of 5 sunscreens for sensitive skin available online in India."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R3-B",
+   "rec_id": "R3",
+   "kind": "Product page FAQ block",
+   "status": "DRAFT - human edit needed",
+   "text": "For the top sunscreen products on Sephora India, add a short FAQ block: skin or hair type it suits, key ingredients, how it compares with similar products, delivery and return details.\nWrite each answer in one or two plain sentences so an AI app can quote it."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R4-A",
+   "rec_id": "R4",
+   "kind": "Buying guide outline",
+   "status": "DRAFT - human edit needed",
+   "text": "Title: How to choose lipstick in India (for shoppers who ask Google AI Mode)\nSections: who it suits, what to look for, how to pick by budget, top picks at Sephora India with price and availability.\nAnswer these shopper questions directly, in the first two lines of each section:\n  - Which lipstick shades look good on wheatish skin for an Indian wedding?\n  - Best long-lasting matte lipstick under 1000 rupees in India.\n  - Shortlist 5 premium lipsticks worth buying as a gift in India."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R4-B",
+   "rec_id": "R4",
+   "kind": "Product page FAQ block",
+   "status": "DRAFT - human edit needed",
+   "text": "For the top lipstick products on Sephora India, add a short FAQ block: skin or hair type it suits, key ingredients, how it compares with similar products, delivery and return details.\nWrite each answer in one or two plain sentences so an AI app can quote it."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R5-A",
+   "rec_id": "R5",
+   "kind": "Buying guide outline",
+   "status": "DRAFT - human edit needed",
+   "text": "Title: How to choose haircare in India (for shoppers who ask Claude)\nSections: who it suits, what to look for, how to pick by budget, top picks at Sephora India with price and availability.\nAnswer these shopper questions directly, in the first two lines of each section:\n  - What products help with hair fall and frizz in humid weather? Suggest products available in India.\n  - Best sulphate-free shampoo and conditioner under 1200 rupees in India.\n  - Shortlist 5 hair masks for dry damaged hair that I can order online in India."
+  },
+  {
+   "variant_id": "RUN-20261123-175242-R5-B",
+   "rec_id": "R5",
+   "kind": "Product page FAQ block",
+   "status": "DRAFT - human edit needed",
+   "text": "For the top haircare products on Sephora India, add a short FAQ block: skin or hair type it suits, key ingredients, how it compares with similar products, delivery and return details.\nWrite each answer in one or two plain sentences so an AI app can quote it."
+  }
+ ],
+ "approved_ids": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5"
+ ],
+ "approval_note": "auto-approved for demo run",
+ "plan": [
+  {
+   "rec_id": "R1",
+   "category": "Haircare",
+   "app": "ChatGPT",
+   "actions": [
+    "Strengthen reviews and comparison content for the top products",
+    "Compare Sephora's and Nykaa's pages for the same products as ChatGPT sees them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on ChatGPT and check that Sephora's named % in Haircare moves above 10.0%",
+   "baseline_sephora_pct": 10.0,
+   "baseline_answers": 40,
+   "baseline_data_sha": "dbf48d86f759",
+   "drafts": [
+    "RUN-20261123-175242-R1-A",
+    "RUN-20261123-175242-R1-B"
+   ],
+   "status": "Approved. Waiting for the brand to publish."
+  },
+  {
+   "rec_id": "R2",
+   "category": "Fragrance",
+   "app": "Google AI Mode",
+   "actions": [
+    "Publish an answer-ready buying guide for this category (plain questions and direct answers)",
+    "Check product pages and product feed for the best-selling items here: title, ingredients, price, availability, reviews",
+    "Find which websites Google AI Mode cites for these questions and work out how Sephora appears on them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Google AI Mode and check that Sephora's named % in Fragrance moves above 0.0%",
+   "baseline_sephora_pct": 0.0,
+   "baseline_answers": 26,
+   "baseline_data_sha": "dbf48d86f759",
+   "drafts": [
+    "RUN-20261123-175242-R2-A",
+    "RUN-20261123-175242-R2-B"
+   ],
+   "status": "Approved. Waiting for the brand to publish."
+  },
+  {
+   "rec_id": "R3",
+   "category": "Sunscreen",
+   "app": "Google AI Mode",
+   "actions": [
+    "Publish an answer-ready buying guide for this category (plain questions and direct answers)",
+    "Check product pages and product feed for the best-selling items here: title, ingredients, price, availability, reviews",
+    "Find which websites Google AI Mode cites for these questions and work out how Sephora appears on them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Google AI Mode and check that Sephora's named % in Sunscreen moves above 0.0%",
+   "baseline_sephora_pct": 0.0,
+   "baseline_answers": 26,
+   "baseline_data_sha": "dbf48d86f759",
+   "drafts": [
+    "RUN-20261123-175242-R3-A",
+    "RUN-20261123-175242-R3-B"
+   ],
+   "status": "Approved. Waiting for the brand to publish."
+  },
+  {
+   "rec_id": "R4",
+   "category": "Lipstick",
+   "app": "Google AI Mode",
+   "actions": [
+    "Strengthen reviews and comparison content for the top products",
+    "Compare Sephora's and Nykaa's pages for the same products as Google AI Mode sees them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Google AI Mode and check that Sephora's named % in Lipstick moves above 20.7%",
+   "baseline_sephora_pct": 20.7,
+   "baseline_answers": 29,
+   "baseline_data_sha": "dbf48d86f759",
+   "drafts": [
+    "RUN-20261123-175242-R4-A",
+    "RUN-20261123-175242-R4-B"
+   ],
+   "status": "Approved. Waiting for the brand to publish."
+  },
+  {
+   "rec_id": "R5",
+   "category": "Haircare",
+   "app": "Claude",
+   "actions": [
+    "Strengthen reviews and comparison content for the top products",
+    "Compare Sephora's and Nykaa's pages for the same products as Claude sees them"
+   ],
+   "owner": "Sephora India digital marketing, product-content and e-commerce SEO team",
+   "success_check": "Re-run the same question set on Claude and check that Sephora's named % in Haircare moves above 20.0%",
+   "baseline_sephora_pct": 20.0,
+   "baseline_answers": 15,
+   "baseline_data_sha": "dbf48d86f759",
+   "drafts": [
+    "RUN-20261123-175242-R5-A",
+    "RUN-20261123-175242-R5-B"
+   ],
+   "status": "Approved. Waiting for the brand to publish."
+  }
+ ],
+ "retest": {
+  "mode": "DRIFT CHECK: runs up to 2026-11-18 against later runs (no new collection yet; this is not an uplift measure)",
+  "rows": [
+   {
+    "scope": "All answers",
+    "baseline_n": 369,
+    "baseline_pct": 15.2,
+    "new_n": 152,
+    "new_pct": 14.5,
+    "p_value": 0.838
+   },
+   {
+    "scope": "Haircare on ChatGPT (R1)",
+    "baseline_n": 24,
+    "baseline_pct": 16.7,
+    "new_n": 0,
+    "new_pct": 0.0,
+    "p_value": null
+   },
+   {
+    "scope": "Fragrance on Google AI Mode (R2)",
+    "baseline_n": 6,
+    "baseline_pct": 0.0,
+    "new_n": 13,
+    "new_pct": 0.0,
+    "p_value": null
+   },
+   {
+    "scope": "Sunscreen on Google AI Mode (R3)",
+    "baseline_n": 5,
+    "baseline_pct": 0.0,
+    "new_n": 13,
+    "new_pct": 0.0,
+    "p_value": null
+   },
+   {
+    "scope": "Lipstick on Google AI Mode (R4)",
+    "baseline_n": 5,
+    "baseline_pct": 0.0,
+    "new_n": 11,
+    "new_pct": 36.4,
+    "p_value": 0.119
+   },
+   {
+    "scope": "Haircare on Claude (R5)",
+    "baseline_n": 13,
+    "baseline_pct": 23.1,
+    "new_n": 0,
+    "new_pct": 0.0,
+    "p_value": null
+   }
+  ]
+ },
+ "log": [
+  {
+   "time": "2026-11-23T17:52:42+00:00",
+   "run_id": "RUN-20261123-175242",
+   "stage": "MEASURE",
+   "message": "706 answers analysed from 775. Sephora named 15.6% (95% range 13.1 to 18.4), Nykaa 42.5%."
+  },
+  {
+   "time": "2026-11-23T17:52:42+00:00",
+   "run_id": "RUN-20261123-175242",
+   "stage": "DIAGNOSE",
+   "message": "24 app-and-category cells with at least 10 answers. 13 have a gap whose range stays above zero."
+  },
+  {
+   "time": "2026-11-23T17:52:42+00:00",
+   "run_id": "RUN-20261123-175242",
+   "stage": "RECOMMEND",
+   "message": "5 recommendations ranked by gap. Reliable ones: 5."
+  },
+  {
+   "time": "2026-11-23T17:52:42+00:00",
+   "run_id": "RUN-20261123-175242",
+   "stage": "DRAFT",
+   "message": "10 content drafts written for 5 recommendations (template-based; a person must edit)."
+  },
+  {
+   "time": "2026-11-23T17:52:42+00:00",
+   "run_id": "RUN-20261123-175242",
+   "stage": "APPROVAL",
+   "message": "Human approved ['R1', 'R2', 'R3', 'R4', 'R5']. Note: auto-approved for demo run."
+  },
+  {
+   "time": "2026-11-23T17:52:42+00:00",
+   "run_id": "RUN-20261123-175242",
+   "stage": "PLAN",
+   "message": "Baseline frozen for 5 approved fixes. Publishing is done by the brand, not by the agent."
+  },
+  {
+   "time": "2026-11-23T17:52:42+00:00",
+   "run_id": "RUN-20261123-175242",
+   "stage": "RE-TEST",
+   "message": "DRIFT CHECK: runs up to 2026-11-18 against later runs (no new collection yet; this is not an uplift measure). 6 comparisons."
+  }
+ ]
+}

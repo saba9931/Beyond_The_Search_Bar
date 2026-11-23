@@ -1,0 +1,25 @@
+cell_id,category,app,answers,questions,sephora_pct,nykaa_pct,gap_pts,gap_lo,gap_hi,reliable,model_expected_pct
+haircare|chatgpt,Haircare,ChatGPT,40,3,10.0,80.0,70.0,60.0,91.7,True,13.2
+fragrance|google_ai_mode,Fragrance,Google AI Mode,26,3,0.0,53.8,53.8,33.3,66.7,True,13.3
+sunscreen|google_ai_mode,Sunscreen,Google AI Mode,26,3,0.0,46.2,46.2,33.3,55.6,True,2.0
+lipstick|google_ai_mode,Lipstick,Google AI Mode,29,3,20.7,62.1,41.4,30.0,66.7,True,8.9
+haircare|claude,Haircare,Claude,15,3,20.0,60.0,40.0,20.0,60.0,True,9.9
+haircare|google_ai_mode,Haircare,Google AI Mode,26,3,0.0,38.5,38.5,25.0,44.4,True,5.8
+lipstick|gemini,Lipstick,Gemini,24,3,0.0,37.5,37.5,12.5,55.6,True,8.5
+lipstick|chatgpt,Lipstick,ChatGPT,35,3,14.3,51.4,37.1,8.3,81.8,True,18.9
+sunscreen|claude,Sunscreen,Claude,15,3,0.0,33.3,33.3,20.0,50.0,True,3.5
+acne_skincare|google_ai_mode,Acne skincare,Google AI Mode,27,3,0.0,29.6,29.6,0.0,50.0,False,1.4
+acne_skincare|chatgpt,Acne skincare,ChatGPT,41,3,0.0,29.3,29.3,12.5,41.7,True,3.5
+lipstick|claude,Lipstick,Claude,15,3,20.0,46.7,26.7,0.0,50.0,False,14.6
+acne_skincare|gemini,Acne skincare,Gemini,20,3,5.0,25.0,20.0,12.5,33.3,True,1.4
+foundation|claude,Foundation,Claude,16,3,37.5,56.2,18.8,16.7,20.0,True,28.3
+acne_skincare|claude,Acne skincare,Claude,18,3,0.0,16.7,16.7,0.0,33.3,False,2.5
+fragrance|claude,Fragrance,Claude,18,3,5.6,22.2,16.7,0.0,40.0,False,20.9
+sunscreen|chatgpt,Sunscreen,ChatGPT,42,3,4.8,21.4,16.7,0.0,41.7,False,4.8
+sunscreen|gemini,Sunscreen,Gemini,20,3,0.0,15.0,15.0,11.1,20.0,True,1.9
+foundation|chatgpt,Foundation,ChatGPT,44,3,29.5,43.2,13.6,-14.3,64.3,False,34.6
+haircare|gemini,Haircare,Gemini,23,3,8.7,21.7,13.0,0.0,22.2,False,5.6
+foundation|google_ai_mode,Foundation,Google AI Mode,27,3,25.9,37.0,11.1,-22.2,44.4,False,18.8
+fragrance|chatgpt,Fragrance,ChatGPT,38,3,42.1,47.4,5.3,-35.7,58.3,False,26.4
+foundation|gemini,Foundation,Gemini,23,3,13.0,17.4,4.3,-14.3,12.5,False,18.2
+fragrance|gemini,Fragrance,Gemini,23,3,17.4,13.0,-4.3,-28.6,14.3,False,12.8
