@@ -6,4 +6,3 @@ Evaluation of the D4 models: leakage checklist, scores with 95% ranges, cost of 
 - `ANCP_TO_D5_v1.pdf`: the decision-maker memo (4 pages plus cover and appendix).
 - `results_d5.json`, `repeated_tests_d5.csv`, `error_by_question_d5.csv`, `error_by_subgroup_d5.csv`: outputs written by the notebook.
 - `requirements.txt`: library versions. Needs the D2 data in `../d2_data_audit/` and the D4 files in `../d4_modelling/`.
-- `build/`: scripts that generate the notebook and the PDF.

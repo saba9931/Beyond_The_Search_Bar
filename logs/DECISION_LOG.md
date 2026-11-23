@@ -16,4 +16,4 @@
 | 3 Nov 2026 | Refactored output must match the original D3 insight log (checked by a golden-file test) | Refactor must not change results; only the H1 wording changed to "about 3.0 times" |
 | 21 Nov 2026 | data-v1.0 fixed from raw file FINAL_Data_v14 (775 answers); no rows deleted, weak rows flagged | Keeps every answer traceable; analysis sets are chosen with flags |
 | 21 Nov 2026 | D4 modelling set is 671 product-question answers; split by question, test questions locked before tuning | Repeats of one question must not sit in both train and test |
-| 23 Nov 2026 | Repository reorganised: one folder per deliverable (D1 to D5); the earlier v0.9 pipeline and first D3 submission moved to `archive/` | Easier to find each deliverable; current notebooks keep all code in one file per deliverable |
+| 23 Nov 2026 | Repository reorganised: one folder per deliverable (D1 to D5); the earlier v0.9 pipeline and first D3 submission were removed from the current tree (still in history, commit 558fa53) | Easier to find each deliverable; current notebooks keep all code in one file per deliverable |

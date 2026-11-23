@@ -1,7 +1,7 @@
 # Hypotheses (updated for data-v1.0)
 
 H1 to H6 were written on 30 October 2026, before the larger data-v1.0 file existed, and their wording was not changed afterwards. They are stated before the analysis, not formally pre-registered, because the team had seen early partial data (D3 notebook, Stage 0.3).
-The results below are from D3 on data-v1.0 (706 answers in the analysis set). The earlier results on 238 answers are kept in `archive/pipeline_v0.9/docs/HYPOTHESES_v0.9.md`.
+The results below are from D3 on data-v1.0 (706 answers in the analysis set). The earlier results on 238 answers are in the repository history (commit 558fa53).
 
 | # | Hypothesis | Test | Effect | p-value | Verdict |
 |---|---|---|---|---|---|

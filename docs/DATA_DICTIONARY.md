@@ -65,6 +65,6 @@ The first group comes from the team workbook. The second group was made by the D
 | File | What it holds |
 |---|---|
 | `prompt_panel_v1.0.csv` (inside data-v1.0) | The 40 panel questions plus 30 off-panel questions |
-| `data/design/prompt_panel_v2.csv` | The planned question panel (design file) |
-| `data/design/run_schedule.csv` | The planned runs (app, repeat number, collector) |
-| `data/design/Beyond_Search_Bar_Data_Plan.xlsx` | The data plan workbook |
+| `docs/data_plan/prompt_panel_v2.csv` | The planned question panel (design file) |
+| `docs/data_plan/run_schedule.csv` | The planned runs (app, repeat number, collector) |
+| `docs/data_plan/Beyond_Search_Bar_Data_Plan.xlsx` | The data plan workbook |
