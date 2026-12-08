@@ -53,7 +53,7 @@ function Draft({ v, reviewer, onChange }: { v: Variant; reviewer: string; onChan
     }
   };
   return (
-    <article className="rounded-lg border bg-card">
+    <article className="glass">
       <header className="flex flex-wrap items-start gap-3 p-5 pb-3">
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted-foreground">

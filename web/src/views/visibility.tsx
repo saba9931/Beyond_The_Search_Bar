@@ -71,7 +71,7 @@ function Metric({
   return (
     <div className="min-w-0 border-l-2 pl-4" style={{ borderColor: brandColor(target?.brand ?? "") }}>
       <p className="text-sm text-muted-foreground">{term ? <Term term={term}>{label}</Term> : label}</p>
-      <p className="num mt-1 font-[family-name:var(--font-bricolage)] text-3xl font-semibold">
+      <p className="num mt-1 font-[family-name:var(--font-sora)] text-3xl font-semibold">
         {format(target ? pick(target) : null)}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
@@ -134,7 +134,7 @@ function Answers({ runId, target }: { runId: string; target: string }) {
       </div>
 
       {!rows.length && <Empty title="No answers match" />}
-      <ul className="divide-y rounded-lg border bg-card">
+      <ul className="divide-y glass">
         {rows.map((r) => {
           const isOpen = open === r.response_id;
           return (

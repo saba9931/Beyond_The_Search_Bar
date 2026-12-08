@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-bricolage);
+  --font-display: var(--font-sora);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-display);
   --color-brand-sephora: var(--brand-sephora);
@@ -55,28 +55,33 @@
 }
 
 :root {
-  /* Colour lives in the data: the interface is ink on porcelain, and only brands
-     (and gain / loss) carry colour, so every hue on screen means something. */
-  --background: #eef0f3;
-  --foreground: #15141a;
+  /* Signal palette. The interface is cool space-blue glass; one AI accent (periwinkle)
+     marks the product's own chrome, and brands (plus gain / loss) carry every data colour. */
+  --background: #f2f5fb;
+  --foreground: #0f1830;
   --card: #ffffff;
-  --card-foreground: #15141a;
+  --card-foreground: #0f1830;
   --popover: #ffffff;
-  --popover-foreground: #15141a;
-  --primary: #1d1b22;
+  --popover-foreground: #0f1830;
+  --primary: #4b5bdc;
   --primary-foreground: #ffffff;
-  --secondary: #e4e7ec;
-  --secondary-foreground: #15141a;
-  --muted: #e9ecf0;
-  --muted-foreground: #5b606d;
-  --accent: #e4e7ec;
-  --accent-foreground: #15141a;
+  --secondary: #e6ebf5;
+  --secondary-foreground: #0f1830;
+  --muted: #e9eef7;
+  --muted-foreground: #56627e;
+  --accent: #e3e9f6;
+  --accent-foreground: #0f1830;
   --destructive: #c24a1c;
-  --border: #dde1e7;
-  --input: #cfd4dc;
-  --ring: #3d3a47;
-  --radius: 0.5rem;
-  /* brand swatches: the only hues in the interface */
+  --border: #dbe2ef;
+  --input: #cbd4e6;
+  --ring: #4b5bdc;
+  --radius: 0.75rem;
+  /* the AI signal: accent for chrome, glint only for data flowing */
+  --signal: #4b5bdc;
+  --glint: #0aa5c8;
+  --glass: color-mix(in oklch, #ffffff 78%, transparent);
+  --glow: color-mix(in oklch, var(--signal) 22%, transparent);
+  /* brand swatches: the only data hues */
   --brand-sephora: #7a2e66;
   --brand-nykaa: #e0607e;
   --brand-tira: #2a8c86;
@@ -85,56 +90,55 @@
   --chart-1: #7a2e66;
   --chart-2: #e0607e;
   --chart-3: #2a8c86;
-  --chart-4: #d9a441;
-  --chart-5: #5f6472;
-  /* the rail: a dark instrument panel beside a light page */
-  --sidebar: #15141a;
-  --sidebar-foreground: #ecebf1;
-  --sidebar-primary: #ecebf1;
-  --sidebar-primary-foreground: #15141a;
-  --sidebar-accent: #25232c;
+  --chart-4: #c9952f;
+  --chart-5: #66708a;
+  /* the rail stays dark in both modes: a control deck beside the page */
+  --sidebar: #070b16;
+  --sidebar-foreground: #e8ecf8;
+  --sidebar-primary: #8e9bff;
+  --sidebar-primary-foreground: #070b16;
+  --sidebar-accent: #131c31;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #2a2832;
-  --sidebar-ring: #8e8a9c;
+  --sidebar-border: #1c2640;
+  --sidebar-ring: #8e9bff;
 }
 
 .dark {
-  --background: #0f0f13;
-  --foreground: #ecebf1;
-  --card: #18171d;
-  --card-foreground: #ecebf1;
-  --popover: #1d1c23;
-  --popover-foreground: #ecebf1;
-  --primary: #ecebf1;
-  --primary-foreground: #15141a;
-  --secondary: #24232b;
-  --secondary-foreground: #ecebf1;
-  --muted: #212028;
-  --muted-foreground: #9b9aa8;
-  --accent: #26252e;
+  --background: #070b16;
+  --foreground: #e8ecf8;
+  --card: #0d1424;
+  --card-foreground: #e8ecf8;
+  --popover: #111a2e;
+  --popover-foreground: #e8ecf8;
+  --primary: #7c8cff;
+  --primary-foreground: #070b16;
+  --secondary: #151f36;
+  --secondary-foreground: #e8ecf8;
+  --muted: #131c31;
+  --muted-foreground: #8a96b3;
+  --accent: #172240;
   --accent-foreground: #ffffff;
-  --destructive: #e87a4f;
-  --border: #2a2932;
-  --input: #34333d;
-  --ring: #a9a6b8;
-  --brand-sephora: #c97bb4;
-  --brand-nykaa: #f08aa2;
-  --brand-tira: #4fb8b0;
-  --gain: #5cc48a;
-  --loss: #e87a4f;
-  --chart-1: #c97bb4;
-  --chart-2: #f08aa2;
-  --chart-3: #4fb8b0;
-  --chart-4: #e3b85e;
-  --chart-5: #9aa0ad;
-  --sidebar: #0a0a0d;
-  --sidebar-foreground: #ecebf1;
-  --sidebar-primary: #ecebf1;
-  --sidebar-primary-foreground: #15141a;
-  --sidebar-accent: #1f1e26;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #24232b;
-  --sidebar-ring: #8e8a9c;
+  --destructive: #f0845a;
+  --border: #1f2a45;
+  --input: #29365a;
+  --ring: #7c8cff;
+  --signal: #7c8cff;
+  --glint: #5fe1ff;
+  --glass: color-mix(in oklch, #0d1424 72%, transparent);
+  --glow: color-mix(in oklch, var(--signal) 30%, transparent);
+  --brand-sephora: #d58bc2;
+  --brand-nykaa: #f58fa8;
+  --brand-tira: #4fc4bb;
+  --gain: #5cd197;
+  --loss: #f0845a;
+  --chart-1: #d58bc2;
+  --chart-2: #f58fa8;
+  --chart-3: #4fc4bb;
+  --chart-4: #e8bd62;
+  --chart-5: #8a96b3;
+  --sidebar: #050811;
+  --sidebar-accent: #121a2e;
+  --sidebar-border: #182036;
 }
 
 /* Inside the rail every token is re-pointed at the dark palette, so shared components
@@ -142,24 +146,27 @@
 .rail {
   --background: var(--sidebar);
   --foreground: var(--sidebar-foreground);
-  --card: #1d1c23;
+  --card: #0d1424;
   --card-foreground: var(--sidebar-foreground);
-  --popover: #1d1c23;
+  --popover: #111a2e;
   --popover-foreground: var(--sidebar-foreground);
   --primary: var(--sidebar-primary);
   --primary-foreground: var(--sidebar-primary-foreground);
   --muted: var(--sidebar-accent);
-  --muted-foreground: #a2a0ae;
+  --muted-foreground: #8a96b3;
   --accent: var(--sidebar-accent);
   --accent-foreground: var(--sidebar-accent-foreground);
   --border: var(--sidebar-border);
-  --input: #3a3843;
+  --input: #29365a;
   --ring: var(--sidebar-ring);
-  /* brand swatches read better a step lighter on the dark rail */
-  --brand-sephora: #c97bb4;
-  --brand-nykaa: #f08aa2;
-  --brand-tira: #4fb8b0;
-  background: var(--sidebar);
+  --signal: #8e9bff;
+  --glint: #5fe1ff;
+  --brand-sephora: #d58bc2;
+  --brand-nykaa: #f58fa8;
+  --brand-tira: #4fc4bb;
+  background:
+    radial-gradient(120% 40% at 0% 0%, color-mix(in oklch, #7c8cff 14%, transparent), transparent 70%),
+    var(--sidebar);
   color: var(--sidebar-foreground);
   color-scheme: dark;
 }
@@ -181,8 +188,8 @@
 
 @layer base {
   h1, h2, h3 {
-    font-family: var(--font-bricolage), var(--font-geist-sans), sans-serif;
-    letter-spacing: -0.015em;
+    font-family: var(--font-sora), var(--font-geist-sans), sans-serif;
+    letter-spacing: -0.025em;
   }
   .num {
     font-variant-numeric: tabular-nums;
@@ -191,7 +198,7 @@
     background: color-mix(in oklch, var(--primary) 25%, transparent);
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 }
 
@@ -244,3 +251,116 @@
   to { clip-path: inset(0 0 0 0); }
 }
 .shade-in { animation: shade-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* ================= signal layer: the futuristic surface ================= */
+
+/* The field behind every page: a faint dot lattice and one soft light from above. */
+.signal-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 70% -5%, color-mix(in oklch, var(--signal) 16%, transparent), transparent 70%),
+    radial-gradient(40% 35% at 10% 0%, color-mix(in oklch, var(--glint) 8%, transparent), transparent 70%);
+}
+.signal-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  opacity: 0.5;
+}
+
+/* Glass panel: translucent surface with a lit top edge. */
+.glass {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, color-mix(in oklch, var(--signal) 45%, transparent), transparent 40%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Primary actions glow with the signal colour. */
+.btn-signal {
+  background: linear-gradient(135deg, var(--signal), color-mix(in oklch, var(--signal) 60%, var(--glint)));
+  color: #fff;
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--signal) 50%, transparent), 0 8px 24px -8px var(--glow);
+}
+.btn-signal:hover { filter: brightness(1.08); box-shadow: 0 0 0 1px var(--signal), 0 10px 30px -6px var(--glow); }
+
+/* Orbit: the hero's signature. Rings drift, a sweep scans, pulses travel to each brand. */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin-rev { to { transform: rotate(-360deg); } }
+.orbit-spin { transform-box: view-box; transform-origin: center; animation: spin 60s linear infinite; }
+.orbit-spin-rev { transform-box: view-box; transform-origin: center; animation: spin-rev 90s linear infinite; }
+.orbit-sweep { transform-box: view-box; transform-origin: center; animation: spin 7s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.orbit-flow { stroke-dasharray: 2 8; animation: flow 1.4s linear infinite; }
+@keyframes core-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 0.55; }
+}
+.core-breathe { transform-box: fill-box; transform-origin: center; animation: core-breathe 3.2s ease-in-out infinite; }
+.orbit-node { transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes node-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.orbit-node-in { animation: node-in 600ms ease-out both; }
+@keyframes ring-draw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+.ring-draw { stroke-dasharray: 1000; animation: ring-draw 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Loop pipeline: a pulse travels from the first step to the current one. */
+@keyframes travel {
+  from { left: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { left: 100%; opacity: 0; }
+}
+.pipe-pulse {
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, var(--glint));
+  border-radius: 2px;
+  animation: travel 2.4s ease-in-out infinite;
+}
+@keyframes halo {
+  0% { box-shadow: 0 0 0 0 var(--glow); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+.halo { animation: halo 1.8s ease-out infinite; }
+
+/* Live status dot. */
+@keyframes blink { 50% { opacity: 0.35; } }
+.live-dot { animation: blink 2s ease-in-out infinite; }
+
+/* Bars that grow to their value once, from the left. */
+@keyframes grow { from { transform: scaleX(0); } }
+.grow { transform-origin: left; animation: grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Skeleton shimmer while data loads. */
+@keyframes shimmer { to { background-position: -200% 0; } }
+.shimmer {
+  background: linear-gradient(90deg, var(--muted) 25%, color-mix(in oklch, var(--signal) 12%, var(--muted)) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}

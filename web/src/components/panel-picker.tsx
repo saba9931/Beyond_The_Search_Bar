@@ -160,7 +160,7 @@ export function PanelPicker({
               <section
                 key={cat}
                 className={cn(
-                  "mb-4 break-inside-avoid overflow-hidden rounded-lg border bg-card transition-colors",
+                  "mb-4 break-inside-avoid overflow-hidden glass transition-colors",
                   n > 0 && "border-primary/40",
                 )}
               >
@@ -175,7 +175,7 @@ export function PanelPicker({
                       )
                     }
                   />
-                  <h3 className="flex-1 font-[family-name:var(--font-bricolage)] text-[0.95rem] font-semibold capitalize">
+                  <h3 className="flex-1 font-[family-name:var(--font-sora)] text-[0.95rem] font-semibold capitalize">
                     {cat.replaceAll("_", " ")}
                   </h3>
                   <span
@@ -219,10 +219,10 @@ export function PanelPicker({
         </div>
       </div>
 
-      <aside className="h-fit space-y-5 rounded-lg border bg-card p-5 lg:sticky lg:top-6">
+      <aside className="h-fit space-y-5 glass p-5 lg:sticky lg:top-6">
         <div>
           <p className="text-sm text-muted-foreground">Selected</p>
-          <p className="num mt-1 font-[family-name:var(--font-bricolage)] text-5xl font-semibold leading-none">
+          <p className="num mt-1 font-[family-name:var(--font-sora)] text-5xl font-semibold leading-none">
             {ids.length}
             <span className="text-2xl text-muted-foreground"> / {prompts.length}</span>
           </p>

@@ -267,7 +267,7 @@ export default function AgentPage() {
                       {Object.entries(detail.data.values.report).map(([k, v]) => (
                         <div key={k}>
                           <dt className="text-xs text-muted-foreground">{humanise(k)}</dt>
-                          <dd className="num mt-0.5 font-[family-name:var(--font-bricolage)] text-2xl font-semibold">
+                          <dd className="num mt-0.5 font-[family-name:var(--font-sora)] text-2xl font-semibold">
                             {typeof v === "object" ? JSON.stringify(v) : String(v)}
                           </dd>
                         </div>

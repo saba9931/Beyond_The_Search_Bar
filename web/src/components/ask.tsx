@@ -30,7 +30,7 @@ const MAX_QUESTIONS = 10;
 function AnswerCard({ r }: { r: ResponseRow }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="flex min-w-0 flex-col rounded-lg border bg-card">
+    <div className="flex min-w-0 flex-col glass">
       <div className="flex items-center justify-between gap-2 border-b px-4 py-2.5">
         <span className="text-sm font-semibold">{providerLabel(r.provider)}</span>
         <span className="num text-xs text-muted-foreground">{ms(r.latency_ms)}</span>
@@ -105,7 +105,7 @@ function Results({ runIds }: { runIds: string[] }) {
     <div className="space-y-8">
       {[...byPrompt.values()].map((rows) => (
         <section key={rows[0].prompt_id} className="space-y-3">
-          <h3 className="max-w-3xl font-[family-name:var(--font-bricolage)] text-xl font-semibold leading-snug">
+          <h3 className="max-w-3xl font-[family-name:var(--font-sora)] text-xl font-semibold leading-snug">
             {rows[0].prompt}
           </h3>
           <div
@@ -242,7 +242,7 @@ export function AskOwnQuestion({
           </div>
         </div>
 
-        <div className="h-fit space-y-4 rounded-lg border bg-card p-5">
+        <div className="h-fit space-y-4 glass p-5">
           <fieldset className="space-y-2.5">
             <legend className="mb-2 text-sm font-medium">Ask these engines</legend>
             {status.providers.map((p) => (
@@ -301,7 +301,7 @@ export function AskOwnQuestion({
           over time.
         </p>
         {past.data && past.data.length ? (
-          <ul className="divide-y rounded-lg border bg-card">
+          <ul className="divide-y glass">
             {past.data.map((q) => (
               <li key={q.prompt_id}>
                 <label className="flex cursor-pointer items-start gap-3 px-4 py-2.5 text-sm hover:bg-muted/50">

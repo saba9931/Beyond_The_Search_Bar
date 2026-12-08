@@ -62,7 +62,7 @@ export function Panel({
     <section
       className={cn(
         "min-w-0",
-        !quiet && "rounded-lg border bg-card p-5 shadow-[0_1px_0_rgba(22,24,29,0.03)]",
+        !quiet && "glass p-5",
         className,
       )}
     >

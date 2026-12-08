@@ -151,10 +151,10 @@ export default function OpportunitiesPage() {
         {shown.map((o, i) => {
           const isOpen = open === o.opportunity_id;
           return (
-            <li key={o.opportunity_id} className="rounded-lg border bg-card">
+            <li key={o.opportunity_id} className="glass">
               <div className="grid gap-5 p-5 md:grid-cols-[72px_minmax(0,1fr)_260px]">
                 <div>
-                  <p className="num font-[family-name:var(--font-bricolage)] text-4xl font-semibold leading-none text-primary">
+                  <p className="num font-[family-name:var(--font-sora)] text-4xl font-semibold leading-none text-primary">
                     {num(o.priority_score, 0)}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">priority #{i + 1}</p>

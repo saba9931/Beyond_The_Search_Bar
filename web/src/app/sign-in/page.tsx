@@ -152,7 +152,7 @@ function Frame({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-dvh place-items-center bg-sidebar px-4 py-10">
       <div className="rise-in w-full max-w-sm">
-        <p className="mb-1 font-[family-name:var(--font-bricolage)] text-2xl font-semibold leading-tight">
+        <p className="mb-1 font-[family-name:var(--font-sora)] text-2xl font-semibold leading-tight">
           Beyond the Search Bar
         </p>
         <p className="mb-6 text-sm text-muted-foreground">See how AI assistants talk about your brand, and fix it.</p>

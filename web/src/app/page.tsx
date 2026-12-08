@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Flag } from "lucide-react";
+import { ArrowRight, BarChart3, Check, ChevronDown, MessagesSquare, ShieldCheck, Wrench } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Delta, Empty, ErrorNote, Loading, StatusPill } from "@/components/bits";
-import { TrendLines } from "@/components/charts";
+import { Delta, ErrorNote, StatusPill } from "@/components/bits";
+import { TrendArea } from "@/components/charts";
 import { Explain, Term } from "@/components/help";
+import { SignalOrbit } from "@/components/orbit";
 import { ReportButton } from "@/components/report-button";
 import { Heatmap } from "@/components/swatch";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import type { HistoryRow, Overview, Status } from "@/lib/api";
 import { BRAND_ORDER, brandColor } from "@/lib/brands";
@@ -38,7 +40,7 @@ function CountUp({ value, format }: { value: number; format: (v: number) => stri
     let raf = 0;
     const start = performance.now();
     const tick = (t: number) => {
-      const k = Math.min(1, (t - start) / 900);
+      const k = Math.min(1, (t - start) / 1100);
       el.textContent = format(value * (1 - Math.pow(1 - k, 3)));
       if (k < 1) raf = requestAnimationFrame(tick);
     };
@@ -50,141 +52,245 @@ function CountUp({ value, format }: { value: number; format: (v: number) => stri
 
 const asPct = (v: number) => `${Math.round(v * 100)}%`;
 const asInt = (v: number) => `${Math.round(v)}`;
+const asOf100 = (v: number) => `${Math.round(v * 100)}`;
 
-// ---------- next step ----------
+const panel = "glass min-w-0 p-5 sm:p-6";
 
-type Next = { step: number; title: string; text: string; href: string; action: string };
+// ---------- the loop pipeline ----------
+
+type Next = { step: number; title: string; href: string; action: string };
 
 function nextStep(c: Record<string, number>, target: string): Next {
-  if (!c.runs)
-    return { step: 1, title: "Ask AI your first questions", text: "Nothing has been measured yet. Send shopping questions to the AI engines.", href: "/ask", action: "Ask AI" };
-  if (!c.opportunities)
-    return { step: 2, title: `See where ${target} stands`, text: "You have answers. Look at the results, then find the gaps where competitors are ahead.", href: "/results", action: "See results" };
+  if (!c.runs) return { step: 1, title: "Ask AI your first questions", href: "/ask", action: "Ask AI" };
+  if (!c.opportunities) return { step: 2, title: `See where ${target} stands`, href: "/results", action: "See results" };
   if (!c.recs_approved)
-    return { step: 3, title: "Review the gaps", text: `${c.opportunities} gap${c.opportunities === 1 ? "" : "s"} found. Approve the fixes worth doing.`, href: "/fix", action: "Review gaps" };
-  if (!c.drafts)
-    return { step: 3, title: "Draft the content", text: "Fixes are approved. Let the assistant write website content from your facts.", href: "/fix?tab=write", action: "Write content" };
+    return { step: 3, title: `${c.opportunities} gap${c.opportunities === 1 ? "" : "s"} to review`, href: "/fix", action: "Review gaps" };
+  if (!c.drafts) return { step: 3, title: "Draft content for the approved fixes", href: "/fix?tab=write", action: "Write content" };
   if (!c.drafts_approved)
-    return { step: 3, title: "Approve the drafts", text: `${c.drafts} draft${c.drafts === 1 ? "" : "s"} waiting. Check them before anything goes live.`, href: "/fix?tab=write", action: "Review drafts" };
-  if (!c.experiments_done)
-    return { step: 4, title: "Check it worked", text: "Once the content is live, ask the same questions again and compare.", href: "/check", action: "Re-test" };
-  return { step: 4, title: "Check the numbers can be trusted", text: "The loop is complete. Review accuracy, or start a new round of questions.", href: "/check?tab=accuracy", action: "Check accuracy" };
+    return { step: 3, title: `${c.drafts} draft${c.drafts === 1 ? "" : "s"} waiting for approval`, href: "/fix?tab=write", action: "Review drafts" };
+  if (!c.experiments_done) return { step: 4, title: "Ask again and compare", href: "/check", action: "Re-test" };
+  return { step: 4, title: "Loop complete: check accuracy", href: "/check?tab=accuracy", action: "Check accuracy" };
 }
 
-const LOOP = ["Ask AI", "See results", "Fix gaps", "Check it worked"];
+const LOOP = [
+  { label: "Ask AI", icon: MessagesSquare, href: "/ask" },
+  { label: "See results", icon: BarChart3, href: "/results" },
+  { label: "Fix gaps", icon: Wrench, href: "/fix" },
+  { label: "Check it worked", icon: ShieldCheck, href: "/check" },
+];
 
-function NextStep({ next }: { next: Next }) {
+/** The four steps as one circuit: done steps are lit, a pulse runs to the current step. */
+function Pipeline({ next }: { next: Next }) {
   return (
-    <section data-tour="next-step" className="rise-in flex flex-col gap-4 rounded-lg border bg-card p-5 sm:flex-row sm:items-center" style={{ animationDelay: "60ms" }}>
-      <ol className="flex shrink-0 items-center gap-1.5" aria-label={`Step ${next.step} of 4`}>
-        {LOOP.map((label, i) => (
-          <li
-            key={label}
-            title={label}
-            className={cn(
-              "h-1.5 w-8 rounded-full",
-              i + 1 < next.step ? "bg-foreground" : i + 1 === next.step ? "bg-foreground/40" : "bg-muted",
-            )}
-          />
-        ))}
-      </ol>
-      <div className="min-w-0 flex-1">
-        <p className="font-medium">
-          <span className="text-muted-foreground">Next: </span>
-          {next.title}
-        </p>
-        <p className="text-sm text-muted-foreground">{next.text}</p>
+    <section data-tour="next-step" className={cn(panel, "rise-in")} style={{ animationDelay: "120ms" }}>
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+        <ol className="relative grid flex-1 grid-cols-4" aria-label={`Step ${next.step} of 4`}>
+          <span aria-hidden className="absolute top-5 right-[12.5%] left-[12.5%] h-px bg-border" />
+          <span
+            aria-hidden
+            className="absolute top-5 left-[12.5%] h-px overflow-hidden bg-[var(--signal)] shadow-[0_0_8px_var(--signal)]"
+            style={{ width: `${((next.step - 1) / 3) * 75}%` }}
+          >
+            {next.step > 1 && <span className="pipe-pulse" />}
+          </span>
+          {LOOP.map((s, i) => {
+            const n = i + 1;
+            const done = n < next.step;
+            const now = n === next.step;
+            return (
+              <li key={s.label} className="relative flex flex-col items-center gap-2 text-center">
+                <Link
+                  href={s.href}
+                  aria-current={now ? "step" : undefined}
+                  className={cn(
+                    "relative z-10 grid size-10 place-items-center rounded-full border transition-colors",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                    done && "border-[var(--signal)] bg-[var(--signal)] text-white dark:text-[#070b16]",
+                    now && "halo border-[var(--signal)] bg-card text-[var(--signal)]",
+                    !done && !now && "bg-card text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {done ? <Check className="size-4" /> : <s.icon className="size-4" />}
+                </Link>
+                <span className={cn("text-xs sm:text-sm", now ? "font-medium" : "text-muted-foreground")}>{s.label}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="flex items-center gap-4 border-t pt-5 lg:w-[340px] lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+          <p className="min-w-0 flex-1">
+            <span className="block text-xs text-muted-foreground">Next</span>
+            <span className="block font-medium leading-snug">{next.title}</span>
+          </p>
+          <Button asChild className="btn-signal h-9 border-0 px-4" hint={`Opens step ${next.step}: ${LOOP[next.step - 1].label}.`}>
+            <Link href={next.href}>
+              {next.action} <ArrowRight />
+            </Link>
+          </Button>
+        </div>
       </div>
-      <Button asChild hint={`Opens step ${next.step}: ${LOOP[next.step - 1]}.`}>
-        <Link href={next.href}>
-          {next.action} <ArrowRight />
-        </Link>
-      </Button>
     </section>
   );
 }
 
-// ---------- the shade card ----------
+// ---------- hero readouts ----------
 
-/** Share of voice as one strip: every brand mention in the round, split by brand. The
- *  signature view of the app: one glance shows who the AI talks about. */
-function ShadeCard({ rows, brands, target }: { rows: HistoryRow[]; brands: string[]; target: string }) {
-  const parts = brands
-    .map((b, i) => ({ row: rows.find((r) => r.brand === b), brand: b, color: brandColor(b, i) }))
-    .filter((p) => (p.row?.share_of_voice ?? 0) > 0);
-  const total = parts.reduce((s, p) => s + (p.row?.share_of_voice ?? 0), 0) || 1;
+function Sparkline({ values, color }: { values: number[]; color: string }) {
+  if (values.length < 2) return null;
+  const w = 72;
+  const h = 22;
+  const pts = values.map((v, i) => `${(i / (values.length - 1)) * w},${h - v * h}`).join(" ");
   return (
-    <figure>
-      <div
-        className="shade-in flex h-28 w-full gap-[3px] overflow-hidden rounded-lg sm:h-32"
-        role="img"
-        aria-label={`Share of brand mentions: ${parts.map((p) => `${p.brand} ${pct(p.row?.share_of_voice)}`).join(", ")}`}
-      >
-        {parts.map((p) => {
-          const share = (p.row?.share_of_voice ?? 0) / total;
-          return (
-            <div
-              key={p.brand}
-              className="flex min-w-0 flex-col justify-between p-3 text-white sm:p-4"
-              style={{ width: `${share * 100}%`, background: p.color }}
-            >
-              <span className={cn("truncate text-xs sm:text-sm", p.brand === target && "font-semibold")}>{p.brand}</span>
-              <span className="num font-[family-name:var(--font-bricolage)] text-2xl font-semibold leading-none sm:text-4xl">
-                {Math.round(share * 100)}
-                <span className="text-base sm:text-xl">%</span>
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <figcaption className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-3">
-        {parts.map((p) => (
-          <span key={p.brand} className="flex items-center gap-2">
-            <span className="size-2.5 shrink-0 rounded-[2px]" style={{ background: p.color }} />
-            <span className={cn("truncate", p.brand === target && "font-medium")}>{p.brand}</span>
-            <span className="num ml-auto text-muted-foreground">named in {pct(p.row?.mention_rate)}</span>
-          </span>
-        ))}
-      </figcaption>
-    </figure>
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-[22px] w-[72px] overflow-visible" aria-hidden>
+      <polyline points={pts} fill="none" stroke={color} strokeWidth="1.75" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={w} cy={h - values[values.length - 1] * h} r="2.5" fill={color} />
+    </svg>
   );
 }
 
-// ---------- measures ----------
-
-function Measure({
-  label,
-  term,
-  value,
-  delta,
-  note,
-  lowerIsBetter,
-}: {
-  label: string;
-  term: string;
-  value: React.ReactNode;
-  delta?: React.ReactNode;
-  note: React.ReactNode;
-  lowerIsBetter?: boolean;
-}) {
+function Readout({ label, term, value, foot }: { label: string; term: string; value: React.ReactNode; foot?: React.ReactNode }) {
   return (
-    <div className="min-w-0 border-l-2 border-border py-1 pl-4">
-      <p className="text-sm text-muted-foreground">
+    <div className="min-w-0">
+      <p className="text-xs text-muted-foreground">
         <Term term={term}>{label}</Term>
       </p>
-      <p className="num mt-1 flex items-baseline gap-2 font-[family-name:var(--font-bricolage)] text-[2rem] font-semibold leading-none">
-        {value}
-        {delta && <span className="font-sans">{delta}</span>}
-      </p>
-      <p className="mt-1.5 text-xs text-muted-foreground">
-        {note}
-        {lowerIsBetter && " · lower is better"}
-      </p>
+      <p className="num mt-1 font-[family-name:var(--font-sora)] text-2xl font-semibold leading-none">{value}</p>
+      {foot && <div className="mt-1.5 flex h-[22px] items-center">{foot}</div>}
     </div>
   );
 }
 
+function EnginePicker({ providers, ep, onPick }: { providers: string[]; ep: string; onPick: (p: string) => void }) {
+  if (providers.length < 2) return null;
+  return (
+    <div className="inline-flex rounded-full border bg-card/60 p-1 backdrop-blur" role="group" aria-label="Choose an AI engine">
+      {providers.map((p) => (
+        <button
+          key={p}
+          type="button"
+          aria-pressed={p === ep}
+          onClick={() => onPick(p)}
+          className={cn(
+            "rounded-full px-3.5 py-1.5 text-sm transition-all",
+            "focus-visible:outline-2 focus-visible:outline-ring",
+            p === ep
+              ? "bg-[var(--signal)] text-white shadow-[0_0_16px_var(--glow)] dark:text-[#070b16]"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {providerLabel(p)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ---------- brand race ----------
+
+type Metric = "mention_rate" | "share_of_voice";
+
+function BrandRace({ rows, brands, target }: { rows: HistoryRow[]; brands: string[]; target: string }) {
+  const [metric, setMetric] = useState<Metric>("mention_rate");
+  const list = rows
+    .map((r) => ({ ...r, color: brandColor(r.brand, brands.indexOf(r.brand)), v: r[metric] ?? 0 }))
+    .sort((a, b) => b.v - a.v);
+  const max = Math.max(...list.map((r) => r.v), 0.01);
+  return (
+    <section className={cn(panel, "rise-in")} style={{ animationDelay: "180ms" }}>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">Who AI recommends</h2>
+        <div className="inline-flex rounded-full border p-0.5 text-xs" role="group" aria-label="Measure">
+          {(
+            [
+              ["mention_rate", "Named"],
+              ["share_of_voice", "Share of voice"],
+            ] as const
+          ).map(([m, label]) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={metric === m}
+              onClick={() => setMetric(m)}
+              className={cn(
+                "rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+                metric === m ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ol className="space-y-4">
+        {list.map((r, i) => (
+          <li key={r.brand} className="grid grid-cols-[1.5rem_minmax(0,8.5rem)_1fr_3.25rem] items-center gap-3">
+            <span className="num text-sm text-muted-foreground">{i + 1}</span>
+            <span className={cn("truncate text-sm", r.brand === target && "font-semibold")}>
+              {r.brand}
+              {r.brand === target && <span className="ml-1.5 rounded-full border px-1.5 text-[0.65rem] font-normal text-muted-foreground">you</span>}
+            </span>
+            <span className="relative h-3 overflow-hidden rounded-full bg-muted">
+              <span
+                key={metric}
+                className="grow absolute inset-y-0 left-0 rounded-full"
+                style={{
+                  width: `${(r.v / max) * 100}%`,
+                  background: `linear-gradient(90deg, color-mix(in oklch, ${r.color} 55%, transparent), ${r.color})`,
+                  boxShadow: `0 0 14px color-mix(in oklch, ${r.color} 60%, transparent)`,
+                  animationDelay: `${i * 90}ms`,
+                }}
+              />
+            </span>
+            <span className="num text-right text-sm font-medium">{pct(r.v)}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+// ---------- engine gauges ----------
+
+function Gauge({ value, color }: { value: number; color: string }) {
+  const r = 26;
+  const len = 2 * Math.PI * r;
+  return (
+    <svg viewBox="0 0 64 64" className="size-16 -rotate-90" aria-hidden>
+      <circle cx="32" cy="32" r={r} fill="none" stroke="var(--muted)" strokeWidth="6" />
+      <circle
+        cx="32"
+        cy="32"
+        r={r}
+        fill="none"
+        stroke={color}
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeDasharray={len}
+        strokeDashoffset={len * (1 - value)}
+        style={{ transition: "stroke-dashoffset 1s cubic-bezier(0.2,0.8,0.2,1)", filter: `drop-shadow(0 0 4px ${color})` }}
+      />
+    </svg>
+  );
+}
+
 // ---------- page ----------
+
+function OverviewSkeleton() {
+  return (
+    <div className="space-y-6" aria-busy>
+      <div className="grid gap-8 lg:grid-cols-[1fr_420px]">
+        <div className="space-y-4 pt-6">
+          <Skeleton className="h-4 w-40" />
+          <Skeleton className="h-12 w-full max-w-xl" />
+          <Skeleton className="h-12 w-2/3" />
+          <Skeleton className="h-9 w-64 rounded-full" />
+        </div>
+        <Skeleton className="mx-auto aspect-square w-full max-w-[420px] rounded-full" />
+      </div>
+      <Skeleton className="h-28 w-full rounded-2xl" />
+    </div>
+  );
+}
 
 export default function OverviewPage() {
   const { data, error, loading } = useApi<Overview>("/overview");
@@ -200,18 +306,19 @@ export default function OverviewPage() {
   }, [data, target]);
 
   if (error) return <ErrorNote message={error} />;
-  if (loading || !data || !status) return <Loading rows={4} />;
+  if (loading || !data || !status) return <OverviewSkeleton />;
 
   const c = data.counts;
   const next = nextStep(c, target);
   // Default to the engine with the most answers, so the headline rests on the biggest sample.
   const providers = [...latest.entries()].sort((a, b) => (b[1][0]?.n_responses ?? 0) - (a[1][0]?.n_responses ?? 0));
-  const ep = engine ?? providers[0]?.[0];
-  const rows = latest.get(ep ?? "") ?? [];
+  const ep = engine ?? providers[0]?.[0] ?? "";
+  const rows = latest.get(ep) ?? [];
   const me = rows.find((r) => r.brand === target);
   const leader = [...rows].sort((a, b) => (b.mention_rate ?? 0) - (a.mention_rate ?? 0))[0];
   const kpi = data.kpis.find((k) => k.provider === ep);
   const sov = data.sov.find((k) => k.provider === ep);
+  const targetColor = brandColor(target);
 
   // One point per round on this engine, one line per brand.
   const rounds = [...new Set(data.history.filter((h) => h.provider === ep).map((h) => h.started_at))].sort();
@@ -220,192 +327,170 @@ export default function OverviewPage() {
     for (const h of data.history) if (h.provider === ep && h.started_at === t) row[h.brand] = h.mention_rate;
     return row;
   });
+  const mySeries = trend.map((t) => Number(t[target] ?? 0));
   const heat = data.categories
     .filter((x) => x.provider === ep)
     .map((x) => ({ category: x.category, brand: x.brand, value: x.mention_rate, n: x.n_responses }));
 
+  const hasData = data.history.length > 0;
+
   return (
-    <div className="space-y-8">
-      <header className="rise-in max-w-4xl">
-        {me && leader ? (
-          <h1 className="font-[family-name:var(--font-bricolage)] text-[1.9rem] font-medium leading-[1.12] tracking-tight sm:text-[2.6rem]">
-            On {providerLabel(ep!)}, {target} is named in{" "}
-            <span className="num" style={{ color: brandColor(target) }}>
-              {Math.round((me.mention_rate ?? 0) * 100)} of every 100
-            </span>{" "}
-            answers.
-            {leader.brand !== target && (
-              <span className="text-muted-foreground">
-                {" "}
-                {leader.brand} leads with{" "}
-                <span className="num" style={{ color: brandColor(leader.brand) }}>
-                  {Math.round((leader.mention_rate ?? 0) * 100)}
-                </span>
-                .
+    <div className="space-y-6">
+      {/* ---------- hero ---------- */}
+      <section className="grid items-center gap-8 pb-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-10">
+        <div className="rise-in min-w-0">
+          <p className="inline-flex items-center gap-2 rounded-full border bg-card/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
+            <span className={cn("live-dot size-1.5 rounded-full", hasData ? "bg-[var(--glint)] shadow-[0_0_8px_var(--glint)]" : "bg-muted-foreground")} />
+            {rows[0] ? (
+              <span className="num">
+                Latest round {when(rows[0].started_at)}, {rows[0].n_responses} answers
               </span>
+            ) : (
+              "Waiting for the first round"
             )}
-          </h1>
-        ) : (
-          <h1 className="font-[family-name:var(--font-bricolage)] text-3xl font-medium tracking-tight sm:text-[2.6rem]">
-            How AI assistants talk about {target}
-          </h1>
-        )}
-        <p className="mt-3 max-w-[62ch] leading-relaxed text-muted-foreground">
-          We ask AI assistants the questions shoppers ask, measure how often each brand is recommended, and help you
-          close the gaps.
-        </p>
-      </header>
+          </p>
 
-      <NextStep next={next} />
+          {me && leader ? (
+            <h1 className="mt-5 font-[family-name:var(--font-sora)] text-[2.1rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[3.2rem]">
+              {target} is in{" "}
+              <span className="num font-semibold">
+                <CountUp value={me.mention_rate ?? 0} format={asOf100} />
+              </span>{" "}
+              of every 100 answers on {providerLabel(ep)}.
+            </h1>
+          ) : (
+            <h1 className="mt-5 font-[family-name:var(--font-sora)] text-[2.1rem] leading-[1.08] font-light tracking-[-0.035em] sm:text-[3.2rem]">
+              See how AI talks about {target || "your brand"}.
+            </h1>
+          )}
+          <p className="mt-4 text-[1.05rem] text-muted-foreground">
+            {!hasData
+              ? "Ask the AI engines a few shopping questions to take the first reading."
+              : leader && leader.brand !== target
+                ? `${leader.brand} leads at ${pct(leader.mention_rate)}.`
+                : `${target} leads every brand on this engine.`}
+          </p>
 
-      {!data.history.length ? (
-        <Empty title="No results yet">
-          Your numbers appear here after the first round of questions.{" "}
-          <Link href="/ask" className="underline underline-offset-2">
-            Ask AI
-          </Link>{" "}
-          to take the first measurement.
-        </Empty>
-      ) : (
-        <>
-          <section className="rise-in rounded-lg border bg-card p-5 sm:p-6" style={{ animationDelay: "120ms" }}>
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-semibold">
-                  <Term term="share_of_voice">Who the AI talks about</Term>
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Every brand mention in the latest round on {providerLabel(ep!)}, split by brand.{" "}
-                  {rows[0] && <span className="num">{rows[0].n_responses} answers, {when(rows[0].started_at)}.</span>}
-                </p>
-              </div>
-              {providers.length > 1 && (
-                <div className="flex rounded-md border p-0.5" role="group" aria-label="Choose an AI engine">
-                  {providers.map(([p]) => (
-                    <button
-                      key={p}
-                      type="button"
-                      aria-pressed={p === ep}
-                      onClick={() => setEngine(p)}
-                      className={cn(
-                        "rounded-[5px] px-3 py-1.5 text-sm transition-colors",
-                        "focus-visible:outline-2 focus-visible:outline-ring",
-                        p === ep ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      {providerLabel(p)}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-            <ShadeCard rows={rows} brands={brands} target={target} />
+          <div className="mt-6">
+            <EnginePicker providers={providers.map(([p]) => p)} ep={ep} onPick={setEngine} />
+          </div>
 
-            <div className="mt-7 grid gap-6 border-t pt-6 sm:grid-cols-2 lg:grid-cols-4">
-              <Measure
-                label={`${target} named`}
+          {hasData && (
+            <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-4">
+              <Readout
+                label="Named"
                 term="mention_rate"
                 value={<CountUp value={me?.mention_rate ?? 0} format={asPct} />}
-                delta={<Delta value={kpi?.delta} />}
-                note="share of answers naming the brand"
+                foot={
+                  <span className="flex items-center gap-2">
+                    <Sparkline values={mySeries} color={targetColor} />
+                    <Delta value={kpi?.delta} />
+                  </span>
+                }
               />
-              <Measure
+              <Readout
                 label="Share of voice"
                 term="share_of_voice"
                 value={<CountUp value={sov?.value ?? me?.share_of_voice ?? 0} format={asPct} />}
-                delta={<Delta value={sov?.delta} />}
-                note="of all brand mentions"
+                foot={<Delta value={sov?.delta} />}
               />
-              <Measure
-                label="Average list position"
+              <Readout
+                label="List position"
                 term="list_position"
                 value={me?.avg_rank != null ? `#${num(me.avg_rank)}` : "–"}
-                note={leader && leader.brand !== target && leader.avg_rank != null ? `${leader.brand}: #${num(leader.avg_rank)}` : "when it appears in a list"}
-                lowerIsBetter
+                foot={<span className="text-xs text-muted-foreground">lower is better</span>}
               />
-              <Measure
+              <Readout
                 label="Gaps to fix"
                 term="gap"
                 value={<CountUp value={c.opportunities ?? 0} format={asInt} />}
-                note={c.opportunities ? "where a competitor is ahead" : "none found yet"}
+                foot={
+                  c.opportunities ? (
+                    <Link href="/fix" className="text-xs text-[var(--signal)] hover:underline">
+                      Review
+                    </Link>
+                  ) : undefined
+                }
               />
             </div>
-          </section>
+          )}
+        </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-            <section className="rise-in min-w-0 rounded-lg border bg-card p-5 sm:p-6" style={{ animationDelay: "180ms" }}>
-              <h2 className="text-lg font-semibold">
+        <div className="min-w-0">
+          <SignalOrbit rows={rows} brands={brands} target={target} engine={providerLabel(ep) || "waiting"} />
+        </div>
+      </section>
+
+      <Pipeline next={next} />
+
+      {hasData && (
+        <>
+          <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+            <BrandRace rows={rows} brands={brands} target={target} />
+            <section className={cn(panel, "rise-in")} style={{ animationDelay: "220ms" }}>
+              <h2 className="mb-4 text-lg font-semibold">
                 <Term term="mention_rate">Over time</Term>
               </h2>
-              <p className="mt-1 mb-4 text-sm text-muted-foreground">How often each brand is named, round by round on {providerLabel(ep!)}.</p>
               {trend.length > 1 ? (
-                <TrendLines data={trend} series={brands} height={240} />
+                <TrendArea data={trend} series={brands} target={target} height={230} />
               ) : (
-                <div className="grid h-[240px] place-items-center rounded-md border border-dashed px-6 text-center text-sm text-muted-foreground">
-                  One round so far. The trend appears after the next round on this engine.
+                <div className="grid h-[230px] place-items-center rounded-xl border border-dashed text-sm text-muted-foreground">
+                  The trend line starts after a second round.
                 </div>
               )}
             </section>
-
-            <section className="rise-in min-w-0 rounded-lg border bg-card p-5 sm:p-6" style={{ animationDelay: "220ms" }}>
-              <h2 className="text-lg font-semibold">By engine</h2>
-              <p className="mt-1 mb-4 text-sm text-muted-foreground">Latest round on each engine.</p>
-              <table className="w-full text-sm">
-                <thead className="text-left text-xs text-muted-foreground">
-                  <tr className="border-b">
-                    <th className="pb-2 font-normal">Engine</th>
-                    <th className="pb-2 text-right font-normal">{target}</th>
-                    <th className="pb-2 pl-4 font-normal">Leader</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {providers.map(([p, prow]) => {
-                    const mine = prow.find((r) => r.brand === target);
-                    const top = [...prow].sort((a, b) => (b.mention_rate ?? 0) - (a.mention_rate ?? 0))[0];
-                    return (
-                      <tr key={p} className={cn("border-b last:border-0", p === ep && "bg-muted/50")}>
-                        <td className="py-2.5">
-                          <button type="button" className="text-left hover:underline" onClick={() => setEngine(p)}>
-                            {providerLabel(p)}
-                          </button>
-                          <span className="num block text-xs text-muted-foreground">{prow[0]?.n_responses} answers</span>
-                        </td>
-                        <td className="num py-2.5 text-right font-medium">{pct(mine?.mention_rate)}</td>
-                        <td className="py-2.5 pl-4">
-                          {top && (
-                            <span className="inline-flex items-center gap-1.5">
-                              <span className="size-2 rounded-[2px]" style={{ background: brandColor(top.brand, brands.indexOf(top.brand)) }} />
-                              <span className={cn(top.brand === target && "font-medium")}>{top.brand}</span>
-                              <span className="num text-muted-foreground">{pct(top.mention_rate)}</span>
-                            </span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </section>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-            {heat.length > 0 && (
-              <section className="rise-in min-w-0 rounded-lg border bg-card p-5 sm:p-6" style={{ animationDelay: "260ms" }}>
-                <h2 className="text-lg font-semibold">By product category</h2>
-                <p className="mt-1 mb-4 text-sm text-muted-foreground">
-                  Darker means named more often. Hover a cell for the number of answers behind it.
-                </p>
-                <Heatmap rows={heat} brands={brands} />
-              </section>
-            )}
-            <section className="rise-in min-w-0 rounded-lg border bg-card p-5 sm:p-6" style={{ animationDelay: "300ms" }}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-semibold">
-                    <Term term="gap">Top gaps</Term>
-                  </h2>
-                  <p className="mt-1 mb-4 text-sm text-muted-foreground">Where a competitor is ahead, highest priority first.</p>
-                </div>
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+            <section className={cn(panel, "rise-in")} style={{ animationDelay: "260ms" }}>
+              <h2 className="mb-4 text-lg font-semibold">By engine</h2>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {providers.map(([p, prow]) => {
+                  const mine = prow.find((r) => r.brand === target);
+                  const top = [...prow].sort((a, b) => (b.mention_rate ?? 0) - (a.mention_rate ?? 0))[0];
+                  const on = p === ep;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setEngine(p)}
+                      className={cn(
+                        "flex items-center gap-3 rounded-xl border p-3 text-left transition-all",
+                        "focus-visible:outline-2 focus-visible:outline-ring",
+                        on
+                          ? "border-[var(--signal)] bg-[color-mix(in_oklch,var(--signal)_10%,transparent)] shadow-[0_0_24px_-8px_var(--glow)]"
+                          : "hover:border-[color-mix(in_oklch,var(--signal)_50%,var(--border))]",
+                      )}
+                    >
+                      <span className="relative grid place-items-center">
+                        <Gauge value={mine?.mention_rate ?? 0} color={targetColor} />
+                        <span className="num absolute text-sm font-semibold">{pct(mine?.mention_rate)}</span>
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-medium">{providerLabel(p)}</span>
+                        {top && top.brand !== target ? (
+                          <span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                            <span className="size-2 rounded-full" style={{ background: brandColor(top.brand, brands.indexOf(top.brand)) }} />
+                            <span className="truncate">
+                              {top.brand} {pct(top.mention_rate)}
+                            </span>
+                          </span>
+                        ) : (
+                          <span className="mt-0.5 block text-xs text-gain">You lead</span>
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className={cn(panel, "rise-in")} style={{ animationDelay: "300ms" }}>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <h2 className="text-lg font-semibold">
+                  <Term term="gap">Top gaps</Term>
+                </h2>
                 <Button asChild variant="ghost" size="sm">
                   <Link href="/fix">
                     All gaps <ArrowRight />
@@ -413,31 +498,52 @@ export default function OverviewPage() {
                 </Button>
               </div>
               {data.top_opportunities.length ? (
-                <ul className="divide-y">
+                <ul className="space-y-1">
                   {data.top_opportunities.map((o, i) => (
-                    <li key={i} className="flex items-start gap-3 py-3">
-                      <Flag className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm leading-snug">{o.title}</span>
-                        <span className="mt-1 block text-xs text-muted-foreground">
-                          {humanise(o.gap_type)}
-                          {o.effort && ` · ${o.effort} effort`}
-                          {o.priority_score != null && <span className="num"> · priority {num(o.priority_score)}</span>}
+                    <li key={i}>
+                      <Link
+                        href="/fix"
+                        className="group block rounded-lg px-2 py-2.5 transition-colors hover:bg-[color-mix(in_oklch,var(--signal)_8%,transparent)]"
+                      >
+                        <span className="flex items-start gap-3">
+                          <span className="min-w-0 flex-1 text-sm leading-snug">{o.title}</span>
+                          {o.review && <StatusPill status={o.review} />}
                         </span>
-                      </span>
-                      {o.review && <StatusPill status={o.review} />}
+                        <span className="mt-2 flex items-center gap-3">
+                          <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-muted" title="Priority">
+                            <span
+                              className="grow absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,var(--signal),var(--glint))]"
+                              style={{ width: `${Math.min(100, o.priority_score ?? 0)}%`, animationDelay: `${300 + i * 80}ms` }}
+                            />
+                          </span>
+                          <span className="shrink-0 text-xs text-muted-foreground">
+                            {humanise(o.gap_type)}
+                            {o.effort && `, ${o.effort} effort`}
+                          </span>
+                        </span>
+                      </Link>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="rounded-md border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
-                  No gaps yet. Find them from the results of a round.
+                <p className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
+                  No gaps yet. They appear once a round is diagnosed.
                 </p>
               )}
             </section>
           </div>
 
-          <details className="group rounded-lg border bg-card">
+          {heat.length > 0 && (
+            <section className={cn(panel, "rise-in")} style={{ animationDelay: "340ms" }}>
+              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-lg font-semibold">By product category</h2>
+                <span className="text-xs text-muted-foreground">Stronger colour means named more often</span>
+              </div>
+              <Heatmap rows={heat} brands={brands} />
+            </section>
+          )}
+
+          <details className="glass group">
             <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-medium sm:px-6">
               Rounds, cost and speed
               <span className="text-sm font-normal text-muted-foreground">for analysts</span>

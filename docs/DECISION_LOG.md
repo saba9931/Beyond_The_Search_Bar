@@ -218,3 +218,25 @@ motif) with measures and deltas, trend over rounds, an engine scorecard, a categ
 top gaps; and a public landing page at /welcome. Its answer illustration uses placeholder brands
 and no figures, so nothing on it reads as real data. Fonts, page logic and brand colours are
 unchanged; no new packages.
+
+## 2026-12-09: Dashboard redesign: the signal orbit
+
+Asked for a dashboard that feels futuristic and tied to AI, with more interaction and less
+text, and that a non-analyst can read at a glance. Changes:
+
+- **One AI accent joins the brand colours.** The 27 Nov rule kept every hue for data. A
+  periwinkle "signal" colour (and a cyan glint used only for moving data) now marks the
+  product's own chrome: the active page, the engine picker, primary buttons. It was chosen to
+  sit apart from all three brand swatches (plum, pink, teal), so data colour still means a brand.
+- **Dark by default.** A deep space-blue theme with glass panels, a faint dot field and one
+  soft light from above. Light mode is kept and uses the same tokens.
+- **The hero is a signal orbit.** The AI engine is the core; each brand is a node whose
+  distance from the core is its mention rate and whose size is its share of voice. Hover a
+  node for its numbers; switching engine moves the nodes. It replaces the shade strip as the
+  signature view.
+- **Shorter Overview.** A one-line headline, four readouts with a sparkline, the four-step loop
+  drawn as a circuit with the next action, a brand race (named or share of voice), a trend
+  area chart, engine gauges, gaps with a priority meter and the category grid. The analyst
+  table stays folded away.
+- **Type.** Sora replaces Bricolage Grotesque for headings and numbers; Geist stays for body.
+  Both load through next/font, so there are no new packages. Motion respects reduced-motion.

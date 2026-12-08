@@ -74,7 +74,7 @@ export default function WelcomePage() {
           <span className="h-[3px] w-3/4 rounded-full bg-background/70" />
           <span className="h-[3px] w-1/2 rounded-full bg-background/45" />
         </span>
-        <span className="font-[family-name:var(--font-bricolage)] font-semibold tracking-tight">Beyond the Search Bar</span>
+        <span className="font-[family-name:var(--font-sora)] font-semibold tracking-tight">Beyond the Search Bar</span>
         <Link
           href="/"
           className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-md bg-foreground px-3.5 text-sm font-medium text-background hover:opacity-90"
@@ -86,7 +86,7 @@ export default function WelcomePage() {
       <main>
         <section className="mx-auto grid max-w-[1180px] items-center gap-12 px-4 pt-10 pb-20 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
           <div>
-            <h1 className="font-[family-name:var(--font-bricolage)] text-[2.4rem] font-medium leading-[1.05] tracking-tight sm:text-[3.6rem]">
+            <h1 className="font-[family-name:var(--font-sora)] text-[2.4rem] font-medium leading-[1.05] tracking-tight sm:text-[3.6rem]">
               When shoppers ask AI where to buy, is your brand in the answer?
             </h1>
             <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
@@ -110,7 +110,7 @@ export default function WelcomePage() {
 
         <section id="how" className="border-y bg-card">
           <div className="mx-auto max-w-[1180px] px-4 py-16 sm:px-8">
-            <h2 className="max-w-xl font-[family-name:var(--font-bricolage)] text-3xl font-medium tracking-tight">
+            <h2 className="max-w-xl font-[family-name:var(--font-sora)] text-3xl font-medium tracking-tight">
               One loop, from question to proof
             </h2>
             <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -132,7 +132,7 @@ export default function WelcomePage() {
 
         <section className="mx-auto max-w-[1180px] px-4 py-16 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-            <h2 className="font-[family-name:var(--font-bricolage)] text-3xl font-medium tracking-tight">
+            <h2 className="font-[family-name:var(--font-sora)] text-3xl font-medium tracking-tight">
               Numbers you can put in front of a budget meeting
             </h2>
             <div className="grid gap-8 sm:grid-cols-3">
@@ -149,7 +149,7 @@ export default function WelcomePage() {
         <section className="mx-auto max-w-[1180px] px-4 pb-20 sm:px-8">
           <div className="flex flex-col items-start gap-6 rounded-xl bg-foreground px-6 py-10 text-background sm:flex-row sm:items-center sm:px-10">
             <div className="flex-1">
-              <h2 className="font-[family-name:var(--font-bricolage)] text-2xl font-medium tracking-tight sm:text-3xl">
+              <h2 className="font-[family-name:var(--font-sora)] text-2xl font-medium tracking-tight sm:text-3xl">
                 See where your brand stands today
               </h2>
               <p className="mt-2 max-w-[56ch] text-background/70">

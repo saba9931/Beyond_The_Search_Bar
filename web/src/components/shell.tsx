@@ -26,7 +26,6 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useApi } from "@/hooks/use-api";
 import type { Status } from "@/lib/api";
-import { brandColor } from "@/lib/brands";
 import { providerLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -60,18 +59,42 @@ const navItem = (active: boolean) =>
   cn(
     "group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-    active ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+    active
+      ? "bg-[linear-gradient(90deg,color-mix(in_oklch,var(--signal)_22%,transparent),transparent)] font-medium text-foreground"
+      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
   );
 
-/** A thin bar in the target brand's colour marks the current page: the rail stays ink,
- *  colour is reserved for the brand being tracked. */
-function ActiveMark({ on, color }: { on: boolean; color: string }) {
+/** A lit bar in the signal colour marks the current page. */
+function ActiveMark({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className={cn("absolute top-1.5 bottom-1.5 -left-3 w-[3px] rounded-r-full transition-opacity", on ? "opacity-100" : "opacity-0")}
-      style={{ background: color }}
+      className={cn(
+        "absolute top-1.5 bottom-1.5 -left-3 w-[3px] rounded-r-full bg-[var(--signal)] shadow-[0_0_12px_var(--signal)] transition-opacity",
+        on ? "opacity-100" : "opacity-0",
+      )}
     />
+  );
+}
+
+/** The product mark: an AI core with one brand in orbit, the same picture as the Overview hero. */
+export function OrbitMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden className={className}>
+      <defs>
+        <radialGradient id="mark-core">
+          <stop offset="0" stopColor="#fff" />
+          <stop offset="0.5" stopColor="var(--signal)" />
+          <stop offset="1" stopColor="var(--signal)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="16" cy="16" r="13" fill="none" stroke="var(--signal)" strokeOpacity="0.35" />
+      <circle cx="16" cy="16" r="8" fill="none" stroke="var(--glint)" strokeOpacity="0.5" strokeDasharray="2 3" />
+      <circle cx="16" cy="16" r="6" fill="url(#mark-core)" />
+      <g className="orbit-spin" style={{ animationDuration: "9s" }}>
+        <circle cx="29" cy="16" r="2.4" fill="var(--glint)" />
+      </g>
+    </svg>
   );
 }
 
@@ -81,19 +104,16 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const { data: status } = useApi<Status>("/status");
   const engines = status?.providers ?? [];
   const live = engines.filter((p) => p.has_key);
-  const mark = brandColor(status?.project.target ?? "");
 
   return (
     <nav className="flex h-full flex-col gap-7" aria-label="Main">
       <Link href="/" onClick={onNavigate} className="flex items-center gap-2.5 px-3 pt-1">
-        {/* Mark: three lines of an AI answer. Monochrome, since colour in this app means data. */}
-        <span aria-hidden className="flex h-7 w-7 flex-col justify-center gap-[3px] rounded-[5px] bg-foreground px-[6px]">
-          <span className="h-[3px] w-full rounded-full bg-background" />
-          <span className="h-[3px] w-3/4 rounded-full bg-background/70" />
-          <span className="h-[3px] w-1/2 rounded-full bg-background/45" />
-        </span>
-        <span className="whitespace-nowrap font-[family-name:var(--font-bricolage)] text-[0.98rem] font-semibold leading-tight tracking-tight">
-          Beyond the Search Bar
+        <OrbitMark className="size-8 shrink-0" />
+        <span className="leading-tight">
+          <span className="block whitespace-nowrap font-[family-name:var(--font-sora)] text-[0.95rem] font-semibold tracking-tight">
+            Beyond the Search Bar
+          </span>
+          <span className="block text-[0.7rem] text-muted-foreground">AI visibility lab</span>
         </span>
       </Link>
 
@@ -101,7 +121,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="space-y-1">
         <Link href="/" onClick={onNavigate} className={navItem(path === "/")} data-tour="nav-home">
-          <ActiveMark on={path === "/"} color={mark} />
+          <ActiveMark on={path === "/"} />
           <LayoutDashboard className="size-4 shrink-0" />
           Overview
         </Link>
@@ -115,11 +135,11 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
             return (
               <li key={s.href}>
                 <Link href={s.href} onClick={onNavigate} className={navItem(active)} data-tour={s.tour} title={s.note}>
-                  <ActiveMark on={active} color={mark} />
+                  <ActiveMark on={active} />
                   <span
                     className={cn(
                       "num grid size-5 shrink-0 place-items-center rounded-full border text-[0.68rem]",
-                      active ? "border-foreground bg-foreground text-background" : "border-border",
+                      active ? "border-[var(--signal)] bg-[var(--signal)] text-[#070b16] shadow-[0_0_10px_var(--signal)]" : "border-border",
                     )}
                   >
                     {i + 1}
@@ -136,13 +156,13 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
         <p className="px-3 pb-2 text-xs text-muted-foreground">Workspace</p>
         <div className="space-y-1">
           <Link href="/settings" onClick={onNavigate} className={navItem(path.startsWith("/settings"))} data-tour="nav-settings">
-            <ActiveMark on={path.startsWith("/settings")} color={mark} />
+            <ActiveMark on={path.startsWith("/settings")} />
             <Settings className="size-4 shrink-0" />
             Brands and settings
           </Link>
           {required && (
             <Link href="/team" onClick={onNavigate} className={navItem(path.startsWith("/team"))} data-tour="nav-team">
-              <ActiveMark on={path.startsWith("/team")} color={mark} />
+              <ActiveMark on={path.startsWith("/team")} />
               <Users className="size-4 shrink-0" />
               Team
             </Link>
@@ -154,7 +174,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
         {status && (
           <details className="group rounded-md px-3 text-xs">
             <summary className="flex cursor-pointer list-none items-center gap-2 py-1 text-muted-foreground hover:text-foreground">
-              <span className={cn("size-1.5 rounded-full", status.db.ok ? "bg-gain" : "bg-loss")} />
+              <span className={cn("live-dot size-1.5 rounded-full", status.db.ok ? "bg-gain shadow-[0_0_8px_var(--gain)]" : "bg-loss")} />
               {status.db.ok ? "Connected" : "Database offline"}
               <span className="ml-auto num">
                 {live.length}/{engines.length} engines
@@ -173,7 +193,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
         )}
         <div data-tour="help-legend" className="px-3 text-xs leading-relaxed text-muted-foreground">
           <span className="mr-1 inline-grid size-4 place-items-center rounded-full border text-[0.6rem]">?</span>
-          marks a plain explanation. Hover any button to see what it does.
+          Hover it for a plain explanation.
         </div>
         <div className="flex items-center gap-2 px-1">
           <Button
@@ -297,7 +317,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   if (!auth.workspace)
     return (
       <Centered>
-        <p className="font-[family-name:var(--font-bricolage)] text-xl font-semibold">You are signed in, but not in a workspace yet</p>
+        <p className="font-[family-name:var(--font-sora)] text-xl font-semibold">You are signed in, but not in a workspace yet</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Ask a workspace owner to invite <span className="font-medium text-foreground">{auth.me?.user.email}</span> from
           the Team page. {auth.me?.user.email_verified ? "" : "Confirm your email first: invitations only open for confirmed addresses. "}
@@ -325,9 +345,12 @@ function Centered({ children }: { children: React.ReactNode }) {
 function TopBar({ onMenu }: { onMenu?: React.ReactNode }) {
   const path = usePathname();
   const { workspace } = useAuth();
+  const { data: status } = useApi<Status>("/status");
   const title = path === "/" ? "Overview" : (PAGE_TITLE.find(([p]) => path.startsWith(p))?.[1] ?? "");
+  const engines = status?.providers ?? [];
+  const live = engines.filter((p) => p.has_key);
   return (
-    <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 w-full max-w-[1240px] items-center gap-3 px-4 sm:px-8">
         {onMenu}
         <p className="min-w-0 truncate text-sm">
@@ -339,15 +362,24 @@ function TopBar({ onMenu }: { onMenu?: React.ReactNode }) {
             </>
           )}
         </p>
-        {!path.startsWith("/ask") && (
-          <div className="ml-auto">
-            <Button asChild size="sm" hint="Send shopping questions to the AI engines.">
+        <div className="ml-auto flex items-center gap-3">
+          {engines.length > 0 && (
+            <span
+              className="hidden items-center gap-2 rounded-full border px-2.5 py-1 text-xs text-muted-foreground sm:inline-flex"
+              title={engines.map((p) => `${providerLabel(p.name)}: ${p.has_key ? "ready" : "no key"}`).join("\n")}
+            >
+              <span className={cn("live-dot size-1.5 rounded-full", live.length ? "bg-gain shadow-[0_0_8px_var(--gain)]" : "bg-loss")} />
+              <span className="num">{live.length}/{engines.length}</span> engines live
+            </span>
+          )}
+          {!path.startsWith("/ask") && (
+            <Button asChild size="sm" className="btn-signal border-0" hint="Send shopping questions to the AI engines.">
               <Link href="/ask">
                 <MessagesSquare /> Ask AI
               </Link>
             </Button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </header>
   );
@@ -369,11 +401,12 @@ function Frame({ children }: { children: React.ReactNode }) {
     </Sheet>
   );
   return (
-    <div className="flex min-h-dvh">
-      <aside className="rail sticky top-0 hidden h-dvh w-64 shrink-0 overflow-y-auto px-3 py-6 lg:block">
+    <div className="relative flex min-h-dvh">
+      <div aria-hidden className="signal-field" />
+      <aside className="rail sticky top-0 z-10 hidden h-dvh w-64 shrink-0 overflow-y-auto border-r border-[var(--sidebar-border)] px-3 py-6 lg:block">
         <Nav />
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <TopBar onMenu={menu} />
         <main className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-8 sm:px-8 lg:py-10">{children}</main>
       </div>

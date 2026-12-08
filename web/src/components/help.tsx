@@ -16,7 +16,7 @@ export function HowItWorks({ id, steps }: { id: string; steps: HelpStep[] }) {
   const closed = useLocal(key) === "closed";
   const cycle = 7.5; // seconds, matches .step-cycle in globals.css
   return (
-    <section className="rounded-xl border bg-card" data-tour="how-it-works">
+    <section className="glass" data-tour="how-it-works">
       <button
         type="button"
         onClick={() => writeLocal(key, closed ? null : "closed")}

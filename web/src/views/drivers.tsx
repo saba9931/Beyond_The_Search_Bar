@@ -51,7 +51,7 @@ function Tile({ label, value, hint }: { label: string; value: React.ReactNode; h
   return (
     <div className="min-w-0">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="num mt-1 font-[family-name:var(--font-bricolage)] text-2xl font-semibold sm:text-3xl">
+      <p className="num mt-1 font-[family-name:var(--font-sora)] text-2xl font-semibold sm:text-3xl">
         {value}
       </p>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{hint}</p>

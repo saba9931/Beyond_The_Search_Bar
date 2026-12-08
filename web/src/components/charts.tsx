@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
@@ -21,9 +23,11 @@ import { pct } from "@/lib/format";
 const axis = { fontSize: 12, fill: "var(--muted-foreground)" };
 const tooltipStyle = {
   contentStyle: {
-    background: "var(--popover)",
+    background: "color-mix(in oklch, var(--popover) 88%, transparent)",
+    backdropFilter: "blur(10px)",
     border: "1px solid var(--border)",
-    borderRadius: 8,
+    borderRadius: 10,
+    boxShadow: "0 12px 32px -12px rgba(0,0,0,0.45)",
     fontSize: 12,
     color: "var(--popover-foreground)",
   },
@@ -164,6 +168,55 @@ export function ExperimentBars({
           <ErrorBar dataKey="err" width={6} stroke="var(--foreground)" />
         </Bar>
       </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+/** Mention rate over rounds as glowing areas, one per brand; the target is drawn last and
+ *  thickest so it sits on top. Animates in once. */
+export function TrendArea({
+  data,
+  series,
+  target,
+  height = 260,
+}: {
+  data: Row[];
+  series: string[];
+  target?: string;
+  height?: number;
+}) {
+  const order = [...series.filter((s) => s !== target), ...series.filter((s) => s === target)];
+  const id = (s: string) => `trend-${s.replace(/[^a-z0-9]/gi, "")}`;
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <AreaChart data={data} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+        <defs>
+          {order.map((s, i) => (
+            <linearGradient key={s} id={id(s)} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={brandColor(s, i)} stopOpacity={s === target ? 0.45 : 0.18} />
+              <stop offset="100%" stopColor={brandColor(s, i)} stopOpacity={0} />
+            </linearGradient>
+          ))}
+        </defs>
+        <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 6" />
+        <XAxis dataKey="label" tick={axis} tickLine={false} axisLine={false} />
+        <YAxis tick={axis} tickLine={false} axisLine={false} domain={[0, 1]} tickFormatter={(v) => pct(v)} />
+        <Tooltip {...tooltipStyle} cursor={{ stroke: "var(--signal)", strokeOpacity: 0.5 }} formatter={(v) => pct(Number(v), 1)} />
+        {order.map((s, i) => (
+          <Area
+            key={s}
+            type="monotone"
+            dataKey={s}
+            stroke={brandColor(s, i)}
+            strokeWidth={s === target ? 3 : 1.75}
+            fill={`url(#${id(s)})`}
+            dot={{ r: s === target ? 3.5 : 2.5, strokeWidth: 0, fill: brandColor(s, i) }}
+            activeDot={{ r: 6, strokeWidth: 2, stroke: "var(--background)" }}
+            connectNulls
+            animationDuration={1200}
+          />
+        ))}
+      </AreaChart>
     </ResponsiveContainer>
   );
 }
