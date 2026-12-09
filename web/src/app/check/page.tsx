@@ -1,9 +1,10 @@
 "use client";
 
-import { BadgeCheck, GitCompareArrows, RefreshCcw, Scale } from "lucide-react";
+import { BadgeCheck, GitCompareArrows, IndianRupee, RefreshCcw, Scale } from "lucide-react";
 
 import { Section } from "@/components/section";
 import AccuracyView from "@/views/accuracy";
+import ImpactView from "@/views/impact";
 import RetestView from "@/views/retest";
 
 export default function CheckPage() {
@@ -27,6 +28,13 @@ export default function CheckPage() {
           description: "Re-ask questions and see whether visibility changed.",
           icon: RefreshCcw,
           content: <RetestView />,
+        },
+        {
+          id: "impact",
+          label: "Business impact",
+          description: "Visits and sales from AI assistants, before and after each change.",
+          icon: IndianRupee,
+          content: <ImpactView />,
         },
         {
           id: "accuracy",

@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from src.config import AnalysisConfig, Settings
 from src.diagnostics.accuracy import CHECKER_VERSION, compare_value, extract_claims
-from src.diagnostics.classifier import label_mention
+from src.diagnostics.classifier import labeller
 from src.diagnostics.metrics import (
     compute_accuracy,
     compute_repeatability,
@@ -109,10 +109,13 @@ def classify_mentions(
     label_fn: LabelFn | None = None,
     on_progress: Callable[[int, int], None] | None = None,
 ) -> ClassifyOutput:
-    """Label every unlabelled mention in a run. Needs OPENAI_API_KEY."""
-    api_key = settings.require("openai_api_key")
+    """Label every unlabelled mention in a run. Needs OPENAI_API_KEY or GEMINI_API_KEY."""
+    chosen = labeller(settings)
+    if chosen is None:
+        raise RuntimeError("Labelling needs OPENAI_API_KEY or GEMINI_API_KEY in .env.")
+    model, api_key, default_fn = chosen
     cfg = settings.project.analysis
-    fn = label_fn or label_mention
+    fn = label_fn or default_fn
     items = repo.load_unlabelled(inp.run_id, inp.parser_version)
     n_ok = n_failed = 0
     with ThreadPoolExecutor(max_workers=inp.max_workers) as pool:
@@ -125,13 +128,13 @@ def classify_mentions(
                 n_failed += 1
                 logger.error("Labelling mention %s failed: %s", item.mention_id, exc)
             else:
-                repo.save_label(item.mention_id, label, classified_by=cfg.model)
+                repo.save_label(item.mention_id, label, classified_by=model)
                 n_ok += 1
             if on_progress:
                 on_progress(done, len(items))
     if n_ok:
         refresh_gold(DiagnoseInput(run_id=inp.run_id, parser_version=inp.parser_version), repo)
-    return ClassifyOutput(run_id=inp.run_id, n_classified=n_ok, n_failed=n_failed, model=cfg.model)
+    return ClassifyOutput(run_id=inp.run_id, n_classified=n_ok, n_failed=n_failed, model=model)
 
 
 # ---------------------------------------------------------------- accuracy

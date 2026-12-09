@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BarChart3, Check, ChevronDown, MessagesSquare, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowRight, BarChart3, Brain, CalendarClock, Check, ChevronDown, MessagesSquare, ShieldCheck, Wrench } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { Delta, ErrorNote, StatusPill } from "@/components/bits";
@@ -17,6 +17,7 @@ import type { HistoryRow, Overview, Status } from "@/lib/api";
 import { BRAND_ORDER, brandColor } from "@/lib/brands";
 import { humanise, ms, num, pct, providerLabel, usd, when } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { InsightList } from "@/views/insights";
 
 // ---------- helpers ----------
 
@@ -275,6 +276,76 @@ function Gauge({ value, color }: { value: number; color: string }) {
 
 // ---------- page ----------
 
+/** The newest automatic analysis and the pulse schedule, straight from every round. */
+function LiveStrip({ data }: { data: Overview }) {
+  const ins = data.insights;
+  const pulse = data.last_pulse;
+  const sched = data.schedule;
+  return (
+    <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <section className="glass rise-in p-5" style={{ animationDelay: "180ms" }}>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="flex items-center gap-2 text-lg font-semibold">
+            <Brain className="size-4 text-[var(--glint)]" /> Latest AI insights
+          </h2>
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/insights">
+              Open <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+        {ins ? (
+          <>
+            <p className="mb-3 text-xs text-muted-foreground">
+              {providerLabel(ins.headline.provider)} round, {when(ins.created_at)} · {ins.n_answers} answers ·{" "}
+              {ins.headline.target} named in {pct(ins.headline.target_rate)}
+              {ins.headline.leader && ins.headline.leader !== ins.headline.target
+                ? `, ${ins.headline.leader} leads with ${pct(ins.headline.leader_rate)}`
+                : ""}
+            </p>
+            <InsightList items={ins.top} compact />
+          </>
+        ) : (
+          <p className="rounded-xl border border-dashed px-4 py-8 text-center text-sm text-muted-foreground">
+            Findings appear here after the next round is asked: every round is analysed automatically.
+          </p>
+        )}
+      </section>
+      <section className="glass rise-in p-5" style={{ animationDelay: "220ms" }}>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="flex items-center gap-2 text-lg font-semibold">
+            <CalendarClock className="size-4 text-[var(--signal)]" /> Pulse
+          </h2>
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/automation">
+              Manage <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+        {sched?.enabled ? (
+          <p className="text-sm">
+            <span className="live-dot mr-2 inline-block size-2 rounded-full bg-[var(--gain)]" />
+            Next run {when(sched.next_run_at)}
+          </p>
+        ) : (
+          <p className="text-sm text-muted-foreground">No pulse scheduled. Turn one on to track the brand every week.</p>
+        )}
+        {pulse && (
+          <div className="mt-4 rounded-lg border p-3 text-sm">
+            <div className="flex items-center gap-2">
+              <StatusPill status={pulse.status} />
+              <span className="text-muted-foreground">{when(pulse.created_at)}</span>
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {pulse.summary.rounds ?? 0} rounds · {pulse.summary.insights ?? 0} findings · {pulse.summary.gaps ?? 0} gaps
+            </p>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
 function OverviewSkeleton() {
   return (
     <div className="space-y-6" aria-busy>
@@ -422,6 +493,8 @@ export default function OverviewPage() {
       </section>
 
       <Pipeline next={next} />
+
+      <LiveStrip data={data} />
 
       {hasData && (
         <>

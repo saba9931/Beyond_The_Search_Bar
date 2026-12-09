@@ -9,7 +9,7 @@ export type Status = {
   db: { ok: boolean; message: string };
   project: { name: string; market: string; target: string; competitors: string[] };
   providers: Provider[];
-  analysis: { model: string; has_key: boolean };
+  analysis: { model: string; has_key: boolean; scheduler?: boolean };
 };
 
 export type HistoryRow = {
@@ -70,7 +70,7 @@ export type Overview = {
     review: string | null;
   }[];
   ops: OpsRow[];
-};
+} & Partial<LiveOverview>;
 
 export type PromptRow = {
   prompt_id: string;
@@ -484,4 +484,262 @@ export type ModelInsights = {
   main: ModelRun | null;
   strict: ModelRun | null;
   robustness: { status: "no_run" | "unchecked" | "agrees" | "disagrees"; note: string; same_data?: boolean };
+};
+
+
+// ---------------------------------------------------------------- live insights (every round)
+
+export type Severity = "high" | "medium" | "low" | "info";
+
+export type Insight = {
+  kind: string;
+  severity: Severity;
+  title: string;
+  detail: string;
+  brand: string | null;
+  category: string | null;
+  value: number | null;
+  evidence_response_ids: string[];
+  data: Record<string, unknown>;
+};
+
+export type Headline = {
+  provider: string;
+  target: string;
+  target_rate: number | null;
+  leader: string | null;
+  leader_rate: number | null;
+  rates: Record<string, number | null>;
+  n: number;
+};
+
+export type FactorEffect = {
+  factor: string;
+  level: string;
+  n: number;
+  named: number;
+  rate: number;
+  ci_low: number | null;
+  ci_high: number | null;
+};
+
+export type NearMiss = {
+  prompt_id: string;
+  prompt_text: string;
+  category: string;
+  expected: number;
+  observed: number;
+  n: number;
+};
+
+export type LiveModel = {
+  status: "trained" | "descriptive" | "no_data";
+  reason: string;
+  n_answers: number;
+  n_named: number;
+  n_questions: number;
+  chosen: string | null;
+  scores: { model: string; pr_auc_mean: number; pr_auc_sd: number; wins_vs_baseline: number }[];
+  drivers: FactorEffect[];
+  odds_ratios: Record<string, unknown>[];
+  near_misses?: NearMiss[];
+};
+
+export type SentimentMix = {
+  brand: string;
+  named: number;
+  labelled: number;
+  positive: number;
+  neutral: number;
+  negative: number;
+  mixed: number;
+};
+
+export type InsightReport = {
+  report_id: string;
+  run_id: string;
+  provider: string;
+  run_type: string;
+  started_at: string;
+  engine_version: string;
+  n_answers: number;
+  n_answers_all: number;
+  headline: Headline;
+  insights: Insight[];
+  model: LiveModel;
+  sentiment: SentimentMix[];
+  created_at: string;
+};
+
+export type InsightReportRow = Omit<InsightReport, "insights" | "model" | "sentiment" | "engine_version"> & {
+  n_insights: number;
+  model_status: LiveModel["status"];
+};
+
+export type LiveOverview = {
+  insights: {
+    report_id: string;
+    run_id: string;
+    created_at: string;
+    headline: Headline;
+    n_answers: number;
+    top: Insight[];
+    model_status: LiveModel["status"] | null;
+  } | null;
+  last_pulse: Pulse | null;
+  schedule: Schedule | null;
+};
+
+export type SourceStat = { url: string; domain: string; domain_type: string | null; owner_brand: string | null; citations: number };
+export type QuestionStat = { prompt_id: string; text: string; intent: string; answers: number; target_named: number };
+
+export type Brief = {
+  opportunity_id: string;
+  run_id: string;
+  generator_version: string;
+  headline: string;
+  action: "strengthen" | "create";
+  page: { url: string; title: string | null; score: number; status: string } | null;
+  summary: string;
+  questions: QuestionStat[];
+  must_cover: string[];
+  sources_ai_trusts: SourceStat[];
+  pages_ai_already_cites: SourceStat[];
+  notes: string[];
+};
+
+export type BriefRow = {
+  brief_id: string;
+  opportunity_id: string;
+  run_id: string;
+  brief: Brief;
+  created_at: string;
+  gap_type: string;
+  category: string | null;
+  priority_score: number | null;
+};
+
+// ---------------------------------------------------------------- automation
+
+export type Schedule = {
+  schedule_id: string;
+  cadence: "weekly" | "daily";
+  weekday: number;
+  hour_utc: number;
+  panel_version: string;
+  providers: string[] | null;
+  repeats: number;
+  enabled: boolean;
+  next_run_at: string | null;
+  last_run_at: string | null;
+  last_status: string | null;
+  last_error: string | null;
+  updated_by: string | null;
+  updated_at: string;
+};
+
+export type Pulse = {
+  pulse_id: string;
+  schedule_id: string | null;
+  run_ids: string[];
+  report_ids: string[];
+  summary: { engines?: string[]; rounds?: number; headlines?: Headline[]; gaps?: number; insights?: number };
+  status: "completed" | "partial" | "failed";
+  error: string | null;
+  created_at: string;
+};
+
+export type SitePageRow = {
+  page_id: string;
+  url: string;
+  title: string | null;
+  preview: string;
+  n_chars: number;
+  status: "pending" | "approved" | "rejected";
+  reviewed_by: string | null;
+  fetched_at: string;
+  reviewed_at: string | null;
+};
+
+export type Webhook = {
+  webhook_id: string;
+  name: string;
+  url: string;
+  events: string[];
+  enabled: boolean;
+  created_by: string;
+  created_at: string;
+  last_status: number | null;
+  last_error: string | null;
+  last_sent_at: string | null;
+};
+
+export type Delivery = {
+  delivery_id: number;
+  webhook_id: string;
+  name: string;
+  event: string;
+  status_code: number | null;
+  error: string | null;
+  created_at: string;
+};
+
+// ---------------------------------------------------------------- business numbers
+
+export type WeekPoint = { week: string; sessions: number; ai_sessions: number; ai_conversions: number; ai_revenue: number };
+
+export type TrafficSummary = {
+  has_data: boolean;
+  first_day: string | null;
+  last_day: string | null;
+  sessions: number;
+  ai_sessions: number;
+  ai_conversions: number;
+  ai_revenue: number;
+  weeks: WeekPoint[];
+  by_engine: { engine: string; sessions: number; conversions: number; revenue: number }[];
+  top_pages: { page: string; ai_sessions: number }[];
+};
+
+export type Change = {
+  change_id: string;
+  title: string;
+  url: string | null;
+  category: string | null;
+  opportunity_id: string | null;
+  live_on: string;
+  created_by: string;
+  created_at: string;
+};
+
+type Cell = { n: number; named: number };
+
+export type ChangeImpact = {
+  change: Change;
+  answers: {
+    status: "measured" | "not_enough_data" | "no_category";
+    reason: string;
+    treated_before: Cell | null;
+    treated_after: Cell | null;
+    control_before: Cell | null;
+    control_after: Cell | null;
+    effect: number | null;
+    ci_low: number | null;
+    ci_high: number | null;
+    significant: boolean | null;
+  };
+  traffic: {
+    status: "measured" | "not_enough_data";
+    reason: string;
+    days_before: number;
+    days_after: number;
+    sessions_before: number;
+    sessions_after: number;
+    per_day_before: number | null;
+    per_day_after: number | null;
+    ratio: number | null;
+    ci_low: number | null;
+    ci_high: number | null;
+    page_filter: string | null;
+  };
 };

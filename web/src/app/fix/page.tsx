@@ -1,9 +1,10 @@
 "use client";
 
-import { Bot, FilePenLine, Flag, ShieldCheck, Target, Wrench } from "lucide-react";
+import { Bot, ClipboardList, FilePenLine, Flag, ShieldCheck, Target, Wrench } from "lucide-react";
 
 import { Section } from "@/components/section";
 import AgentView from "@/views/agent";
+import BriefsView from "@/views/briefs";
 import GapsView from "@/views/gaps";
 import WriteView from "@/views/write";
 
@@ -28,6 +29,13 @@ export default function FixPage() {
           description: "Where Sephora loses to competitors, most important first.",
           icon: Flag,
           content: <GapsView />,
+        },
+        {
+          id: "briefs",
+          label: "Content briefs",
+          description: "What to publish for each gap, from what the AI cites instead.",
+          icon: ClipboardList,
+          content: <BriefsView />,
         },
         {
           id: "write",

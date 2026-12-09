@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
+  Brain,
   ChevronsUpDown,
   Compass,
   LayoutDashboard,
@@ -15,6 +16,7 @@ import {
   Settings,
   ShieldCheck,
   Users,
+  Workflow,
   Wrench,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -43,6 +45,8 @@ const PAGE_TITLE: [string, string][] = [
   ["/fix", "Fix gaps"],
   ["/check", "Check it worked"],
   ["/models", "What drives visibility"],
+  ["/insights", "AI insights"],
+  ["/automation", "Automation"],
   ["/settings", "Settings"],
   ["/team", "Team"],
   ["/workspaces/new", "New workspace"],
@@ -125,6 +129,11 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
           <LayoutDashboard className="size-4 shrink-0" />
           Overview
         </Link>
+        <Link href="/insights" onClick={onNavigate} className={navItem(path.startsWith("/insights"))} data-tour="nav-insights">
+          <ActiveMark on={path.startsWith("/insights")} />
+          <Brain className="size-4 shrink-0" />
+          AI insights
+        </Link>
       </div>
 
       <div>
@@ -159,6 +168,11 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
             <ActiveMark on={path.startsWith("/settings")} />
             <Settings className="size-4 shrink-0" />
             Brands and settings
+          </Link>
+          <Link href="/automation" onClick={onNavigate} className={navItem(path.startsWith("/automation"))} data-tour="nav-automation">
+            <ActiveMark on={path.startsWith("/automation")} />
+            <Workflow className="size-4 shrink-0" />
+            Automation
           </Link>
           {required && (
             <Link href="/team" onClick={onNavigate} className={navItem(path.startsWith("/team"))} data-tour="nav-team">

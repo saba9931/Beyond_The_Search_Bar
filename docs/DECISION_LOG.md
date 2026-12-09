@@ -240,3 +240,9 @@ text, and that a non-analyst can read at a glance. Changes:
   table stays folded away.
 - **Type.** Sora replaces Bricolage Grotesque for headings and numbers; Geist stays for body.
   Both load through next/font, so there are no new packages. Motion respects reduced-motion.
+
+## 2026-12-09 — Live analysis after every round; automation and integrations
+- **Decision:** Every round (manual, panel or scheduled) now runs measure → sentiment → gaps → source-gap briefs → insights (rules + visibility model retrained on all stored answers) → webhooks. A weekly pulse scheduler runs inside the API process. Business numbers come from an analytics CSV import; "did it work" uses difference-in-differences on answers and a rate ratio on AI-referred visits. CRM integration is signed webhooks plus CSV exports.
+- **Alternatives:** A separate worker service and queue (more to deploy); native Salesforce / HubSpot / GA4 API connectors (new external services, need approval and OAuth apps); LLM-written briefs (not traceable).
+- **Reason:** No new dependency or external service. Each step logs its own failure so a quota error never loses the rest. The model only trains past a data gate (60 answers, 8 questions, 10 per class); below it the report is descriptive and says how much more data is needed. Sentiment labelling falls back to Gemini when no OpenAI key is set.
+- **Owner:** _TODO_

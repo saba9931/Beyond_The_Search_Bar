@@ -34,6 +34,9 @@ class AnalysisConfig(BaseModel):
     """LLM used as a tool (labelling, drafting) — not one of the engines being measured."""
 
     model: str = "gpt-5-mini"
+    # Used for labelling when only GEMINI_API_KEY is set. Flash-Lite has its own free quota,
+    # so labelling does not use up the measured engine's (gemini-2.5-flash) daily requests.
+    gemini_model: str = "gemini-2.5-flash-lite"
     timeout_s: float = 60.0
     embedding_model: str = "text-embedding-3-small"  # 1536 dims, matches vector(1536)
 
@@ -82,6 +85,9 @@ class Settings(BaseModel):
     # Off: no sign-in, everyone is the local owner (local use, demos). Turn on for any
     # deployment other people can reach.
     auth_required: bool = False
+    # The weekly pulse scheduler inside the API process (src/automation). Safe with several
+    # API instances: due schedules are claimed with FOR UPDATE SKIP LOCKED.
+    scheduler_enabled: bool = True
     project: ProjectConfig
 
     def require(self, field: str) -> str:
@@ -125,5 +131,6 @@ def get_settings(config_path: str = str(DEFAULT_CONFIG_PATH)) -> Settings:
         cors_origins=_origins(os.getenv("CORS_ORIGINS")),
         app_env=os.getenv("APP_ENV", "development"),
         auth_required=_flag(os.getenv("AUTH_REQUIRED")),
+        scheduler_enabled=_flag(os.getenv("SCHEDULER_ENABLED", "true")),
         project=load_project_config(config_path),
     )

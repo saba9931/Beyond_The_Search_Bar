@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Literal
 from uuid import UUID
@@ -16,7 +18,7 @@ from uuid import UUID
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
 from src import reporting, services, tenancy
@@ -58,7 +60,25 @@ from src.opportunities.repository import (
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="Beyond the Search Bar API", version="0.2.0")
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Start the weekly-pulse scheduler with the API (SCHEDULER_ENABLED=0 turns it off, e.g.
+    in tests or on extra replicas; claiming is atomic, so several replicas are also safe)."""
+    s = get_settings()
+    started = False
+    if s.scheduler_enabled and s.supabase_db_url:
+        try:
+            scheduler.start()
+            started = True
+        except Exception:
+            logger.exception("Scheduler did not start; the API runs without it")
+    yield
+    if started:
+        scheduler.stop()
+
+
+app = FastAPI(title="Beyond the Search Bar API", version="0.3.0", lifespan=_lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_settings().cors_origins,
@@ -238,8 +258,16 @@ def status(settings: Settings = Cfg, conn: psycopg.Connection = Conn) -> dict[st
             }  # fmt: skip
             for c in p.providers
         ],
-        "analysis": {"model": p.analysis.model, "has_key": bool(settings.openai_api_key)},
+        "analysis": _analysis_status(settings),
     }
+
+
+def _analysis_status(settings: Settings) -> dict[str, Any]:
+    from src.diagnostics.classifier import labeller
+
+    lab = labeller(settings)
+    return {"model": lab[0] if lab else settings.project.analysis.model, "has_key": bool(lab),
+            "scheduler": scheduler.running}  # fmt: skip
 
 
 @app.get("/api/overview", dependencies=[Viewer])
@@ -254,7 +282,30 @@ def overview(conn: psycopg.Connection = Conn) -> dict[str, Any]:
         "categories": reporting.category_matrix(conn),
         "top_opportunities": reporting.top_opportunities(conn, 6),
         "ops": reporting.ops_stats(conn),
+        **_live_overview(conn),
     }
+
+
+def _live_overview(conn: psycopg.Connection) -> dict[str, Any]:
+    """The latest live-analysis report and pulse. Optional: before migration 011 is applied
+    the overview still loads, just without them."""
+    from src.automation.schedule import get_schedule, list_pulses
+    from src.insights.repository import load_report
+
+    try:
+        rep = load_report(conn)
+        insights = None
+        if rep:
+            insights = {k: rep.get(k) for k in ("report_id", "run_id", "created_at", "headline",
+                                                "n_answers")}  # fmt: skip
+            insights["top"] = (rep.get("insights") or [])[:4]
+            insights["model_status"] = (rep.get("model") or {}).get("status")
+        pulse = (list_pulses(conn, 1) or [None])[0]
+        return {"insights": insights, "last_pulse": pulse, "schedule": get_schedule(conn)}
+    except psycopg.errors.UndefinedTable:
+        conn.rollback()
+        logger.warning("Live analysis tables missing: apply migration 011")
+        return {"insights": None, "last_pulse": None, "schedule": None}
 
 
 # ---------------------------------------------------------------- discovery
@@ -307,7 +358,11 @@ def start_discovery(body: DiscoveryBody, settings: Settings = Cfg, access: Acces
 
         ids = services.discover(body.panel_version, body.providers, body.repeats, body.limit,
                                 body.prompt_ids, on_progress=on_progress)  # fmt: skip
-        return {"run_ids": ids}
+        analyses = []
+        for i, run_id in enumerate(ids, 1):
+            progress({"stage": "analysing", "done": i, "total": len(ids)})
+            analyses.append(services.analyse_run(run_id))
+        return {"run_ids": ids, "analyses": analyses}
 
     return jobs.submit("discovery", body.model_dump(), run, workspace_id=access.workspace_id)
 
@@ -381,8 +436,8 @@ def start_ask(
         ids = services.discover(CUSTOM_PANEL, body.providers, body.repeats, run_type="adhoc",
                                 custom_prompts=prompts, on_progress=on_progress)  # fmt: skip
         for i, run_id in enumerate(ids, 1):
-            progress({"stage": "measuring", "done": i, "total": len(ids)})
-            services.diagnose_run(run_id)
+            progress({"stage": "analysing", "done": i, "total": len(ids)})
+            services.analyse_run(run_id)
         return {"run_ids": ids, "prompt_ids": [p.prompt_id for p in prompts]}
 
     return jobs.submit("ask", body.model_dump(), run, workspace_id=access.workspace_id)
@@ -442,8 +497,12 @@ class DiagnoseBody(BaseModel):
 
 @app.post("/api/jobs/diagnose")
 def start_diagnose(body: DiagnoseBody, settings: Settings = Cfg, access: Access = Editor) -> Job:
-    if (body.label_sentiment or body.check_accuracy) and not settings.openai_api_key:
-        raise HTTPException(400, "LLM labelling needs OPENAI_API_KEY.")
+    from src.diagnostics.classifier import labeller
+
+    if body.label_sentiment and not labeller(settings):
+        raise HTTPException(400, "Sentiment labelling needs OPENAI_API_KEY or GEMINI_API_KEY.")
+    if body.check_accuracy and not settings.openai_api_key:
+        raise HTTPException(400, "The accuracy check needs OPENAI_API_KEY.")
 
     def run(progress: ProgressFn) -> dict[str, Any]:
         return services.diagnose_run(body.run_id, body.label_sentiment, body.check_accuracy)
@@ -811,6 +870,392 @@ def download_report(name: str, access: Access = Viewer) -> FileResponse:
         raise HTTPException(404, "Report not found")
     media = "application/pdf" if name.endswith(".pdf") else "text/html"
     return FileResponse(path, media_type=media, filename=name)
+
+
+# ---------------------------------------------------------------- live insights
+
+
+@app.post("/api/jobs/analyse")
+def start_analyse(body: RunBody, access: Access = Editor) -> Job:
+    """Re-run the full live analysis (measure, sentiment, gaps, briefs, insights) for a round."""
+
+    def run(progress: ProgressFn) -> dict[str, Any]:
+        return services.analyse_run(body.run_id, on_stage=lambda s: progress({"stage": s}))
+
+    return jobs.submit("analyse", body.model_dump(), run, workspace_id=access.workspace_id)
+
+
+@app.get("/api/insights", dependencies=[Viewer])
+def insight_reports(conn: psycopg.Connection = Conn) -> list[dict[str, Any]]:
+    from src.insights.repository import list_reports as list_insight_reports
+
+    return list_insight_reports(conn)
+
+
+@app.get("/api/insights/latest", dependencies=[Viewer])
+def insight_latest(conn: psycopg.Connection = Conn) -> dict[str, Any] | None:
+    from src.insights.repository import load_report
+
+    return load_report(conn)
+
+
+@app.get("/api/insights/{report_id}", dependencies=[Viewer])
+def insight_report(report_id: UUID, conn: psycopg.Connection = Conn) -> dict[str, Any]:
+    from src.insights.repository import load_report
+
+    rep = load_report(conn, str(report_id))
+    if not rep:
+        raise HTTPException(404, "Report not found")
+    return rep
+
+
+@app.get("/api/briefs", dependencies=[Viewer])
+def briefs(run_id: UUID | None = None, conn: psycopg.Connection = Conn) -> list[dict]:
+    from src.insights.briefs import list_briefs
+
+    return list_briefs(conn, str(run_id) if run_id else None)
+
+
+@app.post("/api/briefs/{opportunity_id}")
+def rebuild_brief(opportunity_id: UUID, access: Access = Editor,
+                  conn: psycopg.Connection = Conn) -> dict[str, Any]:  # fmt: skip
+    from src.insights.briefs import brief_for
+
+    try:
+        return brief_for(conn, str(opportunity_id)).model_dump()
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+
+
+# ---------------------------------------------------------------- weekly pulse
+
+
+@app.get("/api/schedule", dependencies=[Viewer])
+def schedule(conn: psycopg.Connection = Conn) -> dict[str, Any]:
+    from src.automation.schedule import get_schedule
+
+    return {"schedule": get_schedule(conn), "scheduler_running": scheduler.running}
+
+
+@app.put("/api/schedule")
+def put_schedule(body: dict[str, Any], access: Access = Owner,
+                 conn: psycopg.Connection = Conn) -> dict[str, Any]:  # fmt: skip
+    from src.automation.schedule import ScheduleInput, save_schedule
+
+    try:
+        inp = ScheduleInput.model_validate(body)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    accounts.record(conn, access.workspace_id, access.principal, "schedule.saved", inp.cadence)
+    return save_schedule(conn, inp, access.principal.email)
+
+
+class PulseBody(BaseModel):
+    panel_version: str = Field("v0", max_length=20)
+    providers: list[str] | None = None
+    repeats: int = Field(1, ge=1, le=5)
+
+
+@app.post("/api/jobs/pulse")
+def start_pulse(body: PulseBody, settings: Settings = Cfg, access: Access = Editor) -> Job:
+    """Run a pulse now: ask the panel on every keyed engine, then analyse each round."""
+    if not services_keyed(settings, access.workspace_id, body.providers):
+        raise HTTPException(400, "No engine has an API key; add one in .env.")
+
+    def run(progress: ProgressFn) -> dict[str, Any]:
+        return services.run_pulse(None, body.panel_version, body.providers, body.repeats,
+                                  progress)  # fmt: skip
+
+    return jobs.submit("pulse", body.model_dump(), run, workspace_id=access.workspace_id)
+
+
+def services_keyed(settings: Settings, workspace_id: str, names: list[str] | None) -> list[str]:
+    with tenancy.use_workspace(workspace_id):
+        try:
+            return services.keyed_providers(settings, names)
+        except ValueError as exc:  # a workspace without brands yet
+            raise HTTPException(400, str(exc)) from exc
+
+
+@app.get("/api/pulses", dependencies=[Viewer])
+def pulses(conn: psycopg.Connection = Conn) -> list[dict]:
+    from src.automation.schedule import list_pulses
+
+    return list_pulses(conn)
+
+
+# ---------------------------------------------------------------- brand website (onboarding)
+
+
+class SiteBody(BaseModel):
+    base_url: str = Field(min_length=4, max_length=500)
+    max_pages: int = Field(25, ge=1, le=100)
+
+
+@app.post("/api/jobs/site-read")
+def start_site_read(body: SiteBody, access: Access = Editor) -> Job:
+    """Read the brand's own website (robots.txt respected) so briefs can point at real pages.
+    New and changed pages wait for review before they count as approved material."""
+    from src.integrations.http import UnsafeURLError, check_url
+    from src.integrations.site import SiteReadInput, read_site, save_pages
+
+    url = body.base_url.strip()
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+    try:
+        check_url(url)
+    except UnsafeURLError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+    def run(progress: ProgressFn) -> dict[str, Any]:
+        progress({"stage": "reading"})
+        out = read_site(SiteReadInput(base_url=url, max_pages=body.max_pages))
+        with get_conn() as conn:
+            saved = save_pages(conn, out.pages)
+        return {"base_url": out.base_url, "candidates": out.candidates, "saved": saved,
+                "skipped": out.skipped}  # fmt: skip
+
+    return jobs.submit("site-read", body.model_dump(), run, workspace_id=access.workspace_id)
+
+
+@app.get("/api/site-pages", dependencies=[Viewer])
+def site_pages(conn: psycopg.Connection = Conn) -> list[dict]:
+    from src.integrations.site import list_pages
+
+    return list_pages(conn)
+
+
+class PageReviewBody(BaseModel):
+    status: Literal["approved", "rejected", "pending"]
+
+
+@app.post("/api/site-pages/{page_id}/review")
+def review_site_page(page_id: UUID, body: PageReviewBody, access: Access = Editor,
+                     conn: psycopg.Connection = Conn) -> dict[str, str]:  # fmt: skip
+    from src.integrations.site import review_page
+
+    try:
+        review_page(conn, str(page_id), body.status, access.principal.email)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    return {"status": body.status}
+
+
+# ---------------------------------------------------------------- business numbers
+
+
+class TrafficBody(BaseModel):
+    csv: str = Field(min_length=10, max_length=5_000_000)
+    filename: str | None = Field(None, max_length=200)
+
+
+@app.post("/api/traffic/import")
+def import_traffic(body: TrafficBody, access: Access = Editor,
+                   conn: psycopg.Connection = Conn) -> dict[str, Any]:  # fmt: skip
+    """A GA4 (or any analytics) export: date, source, landing page, sessions, conversions."""
+    from src.business.traffic import import_csv
+
+    try:
+        return import_csv(conn, body.csv, body.filename, access.principal.email).model_dump()
+    except ValueError as exc:
+        conn.rollback()
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.get("/api/traffic/summary", dependencies=[Viewer])
+def traffic_summary(conn: psycopg.Connection = Conn) -> dict[str, Any]:
+    from src.business.traffic import summary
+
+    return summary(conn).model_dump(mode="json")
+
+
+@app.get("/api/changes", dependencies=[Viewer])
+def changes(conn: psycopg.Connection = Conn) -> list[dict]:
+    from src.business.impact import list_changes
+
+    return list_changes(conn)
+
+
+@app.post("/api/changes")
+def add_change(body: dict[str, Any], access: Access = Editor,
+               conn: psycopg.Connection = Conn) -> dict[str, str]:  # fmt: skip
+    from src.business.impact import ChangeInput
+    from src.business.impact import add_change as add
+
+    try:
+        inp = ChangeInput.model_validate(body)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"change_id": add(conn, inp, access.principal.email)}
+
+
+@app.delete("/api/changes/{change_id}")
+def delete_change(change_id: UUID, access: Access = Editor,
+                  conn: psycopg.Connection = Conn) -> dict[str, str]:  # fmt: skip
+    from src.business.impact import delete_change as delete
+
+    try:
+        delete(conn, str(change_id))
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    return {"deleted": str(change_id)}
+
+
+@app.get("/api/changes/{change_id}/impact", dependencies=[Viewer])
+def change_impact(change_id: UUID, settings: Settings = Cfg,
+                  conn: psycopg.Connection = Conn) -> dict[str, Any]:  # fmt: skip
+    """Did it work? AI answers: difference-in-differences (changed category vs the rest, before
+    vs after go-live). Business: AI-referred sessions per day, after vs before."""
+    from datetime import date
+
+    from src.business.impact import did, get_change, traffic_impact
+    from src.business.traffic import load_rows
+    from src.insights.repository import PostgresInsightRepository
+
+    try:
+        ch = get_change(conn, str(change_id))
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    live_on = ch["live_on"] if isinstance(ch["live_on"], date) else date.fromisoformat(
+        str(ch["live_on"]))  # fmt: skip
+    target = tenancy.project_for(conn, settings.project).target.name
+    answers = PostgresInsightRepository(conn).all_answers()
+    return {
+        "change": ch,
+        "answers": did(answers, target, ch.get("category"), live_on).model_dump(),
+        "traffic": traffic_impact(load_rows(conn), live_on, ch.get("url")).model_dump(),
+    }
+
+
+# ---------------------------------------------------------------- integrations (CRM, BI)
+
+
+@app.get("/api/webhooks", dependencies=[Owner])
+def webhooks_list(conn: psycopg.Connection = Conn) -> dict[str, Any]:
+    from src.integrations import webhooks as wh
+
+    return {"webhooks": wh.list_webhooks(conn), "events": list(wh.EVENTS)}
+
+
+@app.post("/api/webhooks")
+def webhooks_create(body: dict[str, Any], access: Access = Owner,
+                    conn: psycopg.Connection = Conn) -> dict[str, Any]:  # fmt: skip
+    from src.integrations import webhooks as wh
+    from src.integrations.http import UnsafeURLError
+
+    try:
+        out = wh.create(conn, wh.WebhookInput.model_validate(body), access.principal.email)
+    except (ValueError, UnsafeURLError) as exc:
+        conn.rollback()
+        raise HTTPException(400, str(exc)) from exc
+    accounts.record(conn, access.workspace_id, access.principal, "webhook.created",
+                    out["webhook_id"])  # fmt: skip
+    return out
+
+
+@app.delete("/api/webhooks/{webhook_id}")
+def webhooks_delete(webhook_id: UUID, access: Access = Owner,
+                    conn: psycopg.Connection = Conn) -> dict[str, str]:  # fmt: skip
+    from src.integrations import webhooks as wh
+
+    try:
+        wh.delete(conn, str(webhook_id))
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    accounts.record(conn, access.workspace_id, access.principal, "webhook.deleted",
+                    str(webhook_id))  # fmt: skip
+    return {"deleted": str(webhook_id)}
+
+
+@app.post("/api/webhooks/{webhook_id}/test")
+def webhooks_test(webhook_id: UUID, access: Access = Owner,
+                  conn: psycopg.Connection = Conn) -> dict[str, Any]:  # fmt: skip
+    from src.integrations import webhooks as wh
+
+    sent = wh.dispatch(conn, "webhook.test", {"message": "Test delivery"},
+                       workspace_id=access.workspace_id, only=str(webhook_id))  # fmt: skip
+    return {"deliveries": sent}
+
+
+@app.get("/api/webhooks/deliveries", dependencies=[Owner])
+def webhooks_deliveries(conn: psycopg.Connection = Conn) -> list[dict]:
+    from src.integrations import webhooks as wh
+
+    return wh.deliveries(conn)
+
+
+EXPORTS: dict[str, str] = {
+    "opportunities": """
+        SELECT o.opportunity_id::text, o.run_id::text, o.title, o.gap_type, o.category,
+               o.priority_score::float AS priority, o.status, o.created_at
+        FROM opportunities o ORDER BY o.created_at DESC, o.priority_score DESC NULLS LAST""",
+    "visibility": """
+        SELECT * FROM gold_visibility ORDER BY 1""",
+    "insights": """
+        SELECT r.report_id::text, r.run_id::text, r.created_at, i->>'severity' AS severity,
+               i->>'kind' AS kind, i->>'title' AS title, i->>'detail' AS detail,
+               i->>'brand' AS brand, i->>'category' AS category
+        FROM insight_reports r, jsonb_array_elements(r.insights) i
+        ORDER BY r.created_at DESC""",
+    "pulses": """
+        SELECT pulse_id::text, status, created_at, run_ids::text, summary::text, error
+        FROM pulse_reports ORDER BY created_at DESC""",
+}
+
+
+@app.get("/api/export/{dataset}", dependencies=[Viewer])
+def export(dataset: str, conn: psycopg.Connection = Conn) -> Response:
+    """CSV for a CRM, BI tool or spreadsheet import (Salesforce Data Import, HubSpot, Sheets)."""
+    import csv
+    import io
+
+    sql = EXPORTS.get(dataset)
+    if not sql:
+        raise HTTPException(404, f"Unknown dataset; choose one of {sorted(EXPORTS)}")
+    cur = conn.execute(sql)
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow([d.name for d in cur.description or []])
+    w.writerows(cur.fetchall())
+    return Response(
+        buf.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="{dataset}.csv"'},
+    )
+
+
+# ---------------------------------------------------------------- scheduler
+
+
+def _start_scheduled_pulse(d: Any) -> None:
+    def run(progress: ProgressFn) -> dict[str, Any]:
+        return services.run_pulse(d.schedule_id, d.panel_version, d.providers, d.repeats,
+                                  progress)  # fmt: skip
+
+    jobs.submit("pulse", {"schedule_id": d.schedule_id, "scheduled": True}, run,
+                workspace_id=d.workspace_id)  # fmt: skip
+
+
+class _SchedulerHandle:
+    def __init__(self) -> None:
+        self._s: Any = None
+
+    @property
+    def running(self) -> bool:
+        return bool(self._s and self._s._thread and self._s._thread.is_alive())
+
+    def start(self) -> None:
+        from src.automation.scheduler import Scheduler
+
+        self._s = Scheduler(_start_scheduled_pulse)
+        self._s.start()
+
+    def stop(self) -> None:
+        if self._s:
+            self._s.stop()
+
+
+scheduler = _SchedulerHandle()
 
 
 # ---------------------------------------------------------------- jobs

@@ -128,6 +128,7 @@ def test_overview_uses_reporting(client: TestClient, monkeypatch) -> None:
     monkeypatch.setattr(main.reporting, "category_matrix", lambda c: [])
     monkeypatch.setattr(main.reporting, "top_opportunities", lambda c, n: [])
     monkeypatch.setattr(main.reporting, "ops_stats", lambda c: [])
+    monkeypatch.setattr(main, "_live_overview", lambda c: {"insights": None})
     body = client.get("/api/overview").json()
     assert body["kpis"][0]["value"] == 0.4 and body["leaders"] == {"gemini": "Sephora India"}
 
@@ -143,10 +144,12 @@ def test_discovery_job_runs_with_progress(client: TestClient, monkeypatch) -> No
         return ["run-1"]
 
     monkeypatch.setattr(main.services, "discover", fake_discover)
+    monkeypatch.setattr(main.services, "analyse_run", lambda rid: {"run_id": rid, "errors": {}})
     job = client.post("/api/jobs/discovery", json={"providers": ["gemini"], "limit": 1}).json()
     done = wait(main.jobs, job["job_id"])
-    assert done.result == {"run_ids": ["run-1"]}
-    assert done.progress == {"provider": "gemini", "done": 1, "total": 1}
+    assert done.result == {"run_ids": ["run-1"],
+                           "analyses": [{"run_id": "run-1", "errors": {}}]}  # fmt: skip
+    assert done.progress == {"stage": "analysing", "done": 1, "total": 1}
     assert client.get(f"/api/jobs/{job['job_id']}").json()["status"] == "done"
 
 
@@ -155,8 +158,9 @@ def test_unknown_job_is_404(client: TestClient) -> None:
 
 
 def test_llm_steps_need_openai_key(client: TestClient) -> None:
-    r = client.post("/api/jobs/diagnose", json={"run_id": "r", "label_sentiment": True})
-    assert r.status_code == 400
+    # Sentiment can use Gemini (the test settings have a Gemini key); the accuracy check cannot.
+    r = client.post("/api/jobs/diagnose", json={"run_id": "r", "check_accuracy": True})
+    assert r.status_code == 400 and "OPENAI_API_KEY" in r.json()["detail"]
     assert client.post("/api/jobs/draft", json={"opportunity_id": "o"}).status_code == 400
 
 
@@ -190,7 +194,7 @@ def test_ask_custom_questions_runs_then_measures(client: TestClient, monkeypatch
 
     measured: list[str] = []
     monkeypatch.setattr(main.services, "discover", fake_discover)
-    monkeypatch.setattr(main.services, "diagnose_run", lambda r: measured.append(r))
+    monkeypatch.setattr(main.services, "analyse_run", lambda r: measured.append(r))
     body = {"questions": ["Is Sephora India legit?", "Is Sephora India legit?"],
             "providers": ["gemini"]}  # fmt: skip
     plan = client.post("/api/ask/plan", json=body).json()
@@ -290,3 +294,42 @@ def test_models_hide_another_brands_results(client: TestClient, monkeypatch) -> 
     other = [Brand(name="Nykaa", is_target=True, aliases=["Nykaa"])]
     monkeypatch.setattr(main.tenancy, "load_brands", lambda conn: other)
     assert client.get("/api/models").json()["main"] is None
+
+
+# ---------------------------------------------------------------- live analysis, pulse, business
+
+
+def test_export_rejects_unknown_dataset(client: TestClient) -> None:
+    r = client.get("/api/export/passwords")
+    assert r.status_code == 404 and "opportunities" in r.json()["detail"]
+
+
+def test_site_read_refuses_internal_addresses(client: TestClient) -> None:
+    r = client.post("/api/jobs/site-read", json={"base_url": "http://127.0.0.1:8000"})
+    assert r.status_code == 400 and "private" in r.json()["detail"]
+
+
+def test_traffic_import_explains_a_bad_file(client: TestClient) -> None:
+    r = client.post("/api/traffic/import", json={"csv": "date,sessions\n20261101,3\n"})
+    assert r.status_code == 400 and "Missing column" in r.json()["detail"]
+
+
+def test_schedule_validation(client: TestClient) -> None:
+    r = client.put("/api/schedule", json={"cadence": "hourly"})
+    assert r.status_code == 422
+
+
+def test_analyse_job_runs_the_chain(client: TestClient, monkeypatch) -> None:
+    def fake(run_id, on_stage=None):
+        on_stage("insights")
+        return {"run_id": run_id, "report_id": "rep"}
+
+    monkeypatch.setattr(main.services, "analyse_run", fake)
+    job = client.post("/api/jobs/analyse", json={"run_id": "run-1"}).json()
+    done = wait(main.jobs, job["job_id"])
+    assert done.result == {"run_id": "run-1", "report_id": "rep"}
+
+
+def test_pulse_needs_a_keyed_engine(client: TestClient, monkeypatch) -> None:
+    monkeypatch.setattr(main.services, "keyed_providers", lambda s, names=None: [])
+    assert client.post("/api/jobs/pulse", json={}).status_code == 400

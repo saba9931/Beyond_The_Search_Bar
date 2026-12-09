@@ -125,10 +125,14 @@ NOT_TENANT = {"schema_migrations", "organizations", "workspaces", "memberships",
 
 
 def _tenant_tables() -> set[str]:
-    sql = (MIGRATIONS / "009_workspace_tenancy.sql").read_text(encoding="utf-8")
-    block = re.search(r"tenant_tables text\[\] := ARRAY\[(.*?)\];", sql, re.S)
-    assert block
-    return set(re.findall(r"'([a-z_]+)'", block.group(1)))
+    """Tables put under row-level security by any migration's tenant_tables array."""
+    out: set[str] = set()
+    for f in sorted(MIGRATIONS.glob("*.sql")):
+        text = f.read_text("utf-8")
+        for block in re.findall(r"tenant_tables text\[\] := ARRAY\[(.*?)\];", text, re.S):
+            out |= set(re.findall(r"'([a-z_]+)'", block))
+    assert out
+    return out
 
 
 def test_every_table_is_either_workspace_scoped_or_deliberately_shared() -> None:

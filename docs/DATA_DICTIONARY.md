@@ -341,3 +341,49 @@ Reports made before 009 stay in the parent folders and are no longer listed.
 # Migration 010 — workspace sessions may read `schema_migrations`
 `app_tenant` gets read access to `schema_migrations` (platform bookkeeping, no workspace data),
 so the dashboard's pipeline counts can show how many migrations are applied.
+
+# Migration 011 — live insights, automation, business numbers, integrations
+Every table below has `workspace_id` with row-level security (same policy as 009).
+
+## insight_reports
+One analysis per round, written automatically after every round's answers are stored.
+| Column | Type | Meaning |
+|---|---|---|
+| report_id | uuid PK | |
+| run_id | uuid → bronze_runs | The round analysed |
+| engine_version | text | `insights_v1`; unique with run_id (re-analysis overwrites) |
+| n_answers / n_answers_all | int | Usable answers in this round / stored in the workspace |
+| headline | jsonb | Target and leader mention rates, per-brand rates |
+| insights | jsonb | Findings (kind, severity, title, detail, evidence response ids) |
+| model | jsonb | Live visibility model: status (trained / descriptive / no_data), drivers, scores, near misses, data fingerprint |
+| sentiment | jsonb | Per-brand counts of positive / neutral / mixed / negative mentions |
+
+## content_briefs
+Source-gap brief per opportunity (`brief_v1`, unique with opportunity_id). Built from the
+round's answers, citations and approved `site_pages`; no LLM text.
+
+## site_pages
+The brand's own pages read during onboarding: url (unique), title, body_text (as fetched),
+sha256, http_status, status (pending / approved / rejected), reviewed_by, reviewed_at.
+Changed text sends a page back to pending.
+
+## schedules / pulse_reports
+`schedules`: one per workspace. cadence (weekly / daily), weekday (0 = Monday), hour_utc,
+panel_version, providers (null = every engine with a key), repeats, enabled, next_run_at,
+last_run_at, last_status, last_error. `pulse_reports`: one per pulse, with run_ids,
+report_ids, summary (rounds, headlines, gaps, findings), status (completed / partial / failed).
+
+## traffic_imports / traffic_daily
+Imported analytics (e.g. GA4 CSV). `traffic_daily` is unique on (workspace, day, source,
+landing_page): sessions, conversions, revenue, ai_engine (chatgpt, perplexity, gemini, … or
+null), import_id → traffic_imports (filename, sha256, n_rows, imported_by).
+
+## change_log
+Pages published or changed: title, url, category (question category it targets),
+opportunity_id, live_on. Used by the before/after tests (difference-in-differences on answers,
+rate ratio on AI-referred visits).
+
+## webhooks / webhook_deliveries
+Outbound endpoints (https only): name, url, secret (HMAC-SHA256 signing key, shown once),
+events, enabled, last_status, last_error, last_sent_at. Every attempt is logged in
+`webhook_deliveries` (event, payload, status_code, error).
